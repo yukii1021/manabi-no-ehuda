@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "rarities": {
+    "N": {
+      "name": "N",
+      "crit": 0.0,
+      "label": "常"
+    },
+    "R": {
+      "name": "R",
+      "crit": 0.08,
+      "label": "良"
+    },
+    "SR": {
+      "name": "SR",
+      "crit": 0.18,
+      "label": "極"
+    }
+  },
+  "maxLevel": 10,
+  "levelPowerStep": 0.18,
+  "cards": [
+    {
+      "id": "en-n",
+      "name": "ことばの見習い",
+      "subject": "english",
+      "rarity": "N",
+      "glyph": "英",
+      "power": 8,
+      "flavor": "一語ずつ、拾い集める。",
+      "hint": "英語の札"
+    },
+    {
+      "id": "en-r",
+      "name": "綴りの騎士",
+      "subject": "english",
+      "rarity": "R",
+      "glyph": "綴",
+      "power": 16,
+      "flavor": "正しい綴りだけが刃になる。",
+      "hint": "英語の札"
+    },
+    {
+      "id": "en-sr",
+      "name": "万語の魔導師",
+      "subject": "english",
+      "rarity": "SR",
+      "glyph": "語",
+      "power": 26,
+      "flavor": "一万のことばを操る者。",
+      "hint": "英語の札"
+    },
+    {
+      "id": "math-n",
+      "name": "数の見習い",
+      "subject": "math",
+      "rarity": "N",
+      "glyph": "数",
+      "power": 8,
+      "flavor": "数え上げから始めよう。",
+      "hint": "数学の札"
+    },
+    {
+      "id": "math-r",
+      "name": "計算の騎士",
+      "subject": "math",
+      "rarity": "R",
+      "glyph": "算",
+      "power": 16,
+      "flavor": "答えは、いつも道の先にある。",
+      "hint": "数学の札"
+    },
+    {
+      "id": "math-sr",
+      "name": "幾何の魔導師",
+      "subject": "math",
+      "rarity": "SR",
+      "glyph": "幾",
+      "power": 26,
+      "flavor": "図形の奥に真理を描く。",
+      "hint": "数学の札"
+    },
+    {
+      "id": "his-n",
+      "name": "年号の見習い",
+      "subject": "history",
+      "rarity": "N",
+      "glyph": "史",
+      "power": 8,
+      "flavor": "昨日より前のすべてが武器。",
+      "hint": "歴史の札"
+    },
+    {
+      "id": "his-r",
+      "name": "歴史の騎士",
+      "subject": "history",
+      "rarity": "R",
+      "glyph": "歴",
+      "power": 16,
+      "flavor": "古戦場の記憶を背負う。",
+      "hint": "歴史の札"
+    },
+    {
+      "id": "his-sr",
+      "name": "時代の語り部",
+      "subject": "history",
+      "rarity": "SR",
+      "glyph": "時",
+      "power": 26,
+      "flavor": "千年をひと息に語る。",
+      "hint": "歴史の札"
+    },
+    {
+      "id": "sci-n",
+      "name": "観察の見習い",
+      "subject": "science",
+      "rarity": "N",
+      "glyph": "理",
+      "power": 8,
+      "flavor": "ふしぎと思ったら、まず見る。",
+      "hint": "理科の札"
+    },
+    {
+      "id": "sci-r",
+      "name": "実験の騎士",
+      "subject": "science",
+      "rarity": "R",
+      "glyph": "験",
+      "power": 16,
+      "flavor": "仮説をたしかめる者。",
+      "hint": "理科の札"
+    },
+    {
+      "id": "sci-sr",
+      "name": "法則の解き手",
+      "subject": "science",
+      "rarity": "SR",
+      "glyph": "法",
+      "power": 26,
+      "flavor": "自然のしくみを読み解く。",
+      "hint": "理科の札"
+    },
+    {
+      "id": "it-n",
+      "name": "コードの見習い",
+      "subject": "it",
+      "rarity": "N",
+      "glyph": "技",
+      "power": 8,
+      "flavor": "まず一歩、入力から。",
+      "hint": "IT用語の札"
+    },
+    {
+      "id": "it-r",
+      "name": "論理の騎士",
+      "subject": "it",
+      "rarity": "R",
+      "glyph": "論",
+      "power": 16,
+      "flavor": "順序立てれば、迷わない。",
+      "hint": "IT用語の札"
+    },
+    {
+      "id": "it-sr",
+      "name": "情報の魔導師",
+      "subject": "it",
+      "rarity": "SR",
+      "glyph": "情",
+      "power": 26,
+      "flavor": "情報の奔流を手なずける。",
+      "hint": "IT用語の札"
+    }
+  ]
+}

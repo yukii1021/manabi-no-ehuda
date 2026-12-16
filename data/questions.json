@@ -1,0 +1,1152 @@
+{
+  "version": 1,
+  "subjects": [
+    {
+      "id": "english",
+      "name": "英語",
+      "short": "英"
+    },
+    {
+      "id": "math",
+      "name": "数学",
+      "short": "数"
+    },
+    {
+      "id": "history",
+      "name": "歴史",
+      "short": "史"
+    },
+    {
+      "id": "science",
+      "name": "理科",
+      "short": "理"
+    },
+    {
+      "id": "it",
+      "name": "IT用語",
+      "short": "技"
+    }
+  ],
+  "questions": [
+    {
+      "id": "eng-01",
+      "subject": "english",
+      "difficulty": 1,
+      "q": "「apple」の意味は？",
+      "choices": [
+        "りんご",
+        "みかん",
+        "ぶどう",
+        "いちご"
+      ],
+      "answer": 0,
+      "explain": "apple は「りんご」。果物の基本単語です。"
+    },
+    {
+      "id": "eng-02",
+      "subject": "english",
+      "difficulty": 1,
+      "q": "「library」の意味は？",
+      "choices": [
+        "博物館",
+        "図書館",
+        "美術館",
+        "映画館"
+      ],
+      "answer": 1,
+      "explain": "library は「図書館」。lib（本）から覚えると忘れにくいです。"
+    },
+    {
+      "id": "eng-03",
+      "subject": "english",
+      "difficulty": 1,
+      "q": "「dangerous」の意味は？",
+      "choices": [
+        "安全な",
+        "静かな",
+        "危険な",
+        "にぎやかな"
+      ],
+      "answer": 2,
+      "explain": "danger（危険）＋ous で「危険な」。"
+    },
+    {
+      "id": "eng-04",
+      "subject": "english",
+      "difficulty": 2,
+      "q": "「improve」の意味は？",
+      "choices": [
+        "悪化させる",
+        "遅らせる",
+        "借りる",
+        "改善する"
+      ],
+      "answer": 3,
+      "explain": "improve は「改善する・上達する」。"
+    },
+    {
+      "id": "eng-05",
+      "subject": "english",
+      "difficulty": 1,
+      "q": "「borrow」の意味は？",
+      "choices": [
+        "借りる",
+        "貸す",
+        "返す",
+        "買う"
+      ],
+      "answer": 0,
+      "explain": "borrow は「借りる」、貸すは lend。"
+    },
+    {
+      "id": "eng-06",
+      "subject": "english",
+      "difficulty": 1,
+      "q": "「future」の意味は？",
+      "choices": [
+        "過去",
+        "未来",
+        "現在",
+        "永遠"
+      ],
+      "answer": 1,
+      "explain": "future は「未来」、過去は past。"
+    },
+    {
+      "id": "eng-07",
+      "subject": "english",
+      "difficulty": 1,
+      "q": "「decide」の意味は？",
+      "choices": [
+        "疑う",
+        "説明する",
+        "決める",
+        "招待する"
+      ],
+      "answer": 2,
+      "explain": "decide は「決める」。名詞は decision。"
+    },
+    {
+      "id": "eng-08",
+      "subject": "english",
+      "difficulty": 2,
+      "q": "「invite」の意味は？",
+      "choices": [
+        "断る",
+        "訪問する",
+        "約束する",
+        "招待する"
+      ],
+      "answer": 3,
+      "explain": "invite は「招待する」。名詞は invitation。"
+    },
+    {
+      "id": "eng-09",
+      "subject": "english",
+      "difficulty": 2,
+      "q": "「necessary」の意味は？",
+      "choices": [
+        "必要な",
+        "不可能な",
+        "十分な",
+        "珍しい"
+      ],
+      "answer": 0,
+      "explain": "necessary は「必要な」。"
+    },
+    {
+      "id": "eng-10",
+      "subject": "english",
+      "difficulty": 2,
+      "q": "「environment」の意味は？",
+      "choices": [
+        "政府",
+        "環境",
+        "経験",
+        "実験"
+      ],
+      "answer": 1,
+      "explain": "environment は「環境」。environmental は「環境の」。"
+    },
+    {
+      "id": "eng-11",
+      "subject": "english",
+      "difficulty": 1,
+      "q": "「forget」の意味は？",
+      "choices": [
+        "覚える",
+        "思い出す",
+        "忘れる",
+        "理解する"
+      ],
+      "answer": 2,
+      "explain": "forget は「忘れる」、反対語は remember。"
+    },
+    {
+      "id": "eng-12",
+      "subject": "english",
+      "difficulty": 1,
+      "q": "「promise」の意味は？",
+      "choices": [
+        "約束を破る",
+        "提案する",
+        "記録する",
+        "約束する"
+      ],
+      "answer": 3,
+      "explain": "promise は「約束（する）」。"
+    },
+    {
+      "id": "eng-13",
+      "subject": "english",
+      "difficulty": 1,
+      "q": "「arrive」の意味は？",
+      "choices": [
+        "到着する",
+        "出発する",
+        "通過する",
+        "滞在する"
+      ],
+      "answer": 0,
+      "explain": "arrive は「到着する」。到着は arrival。"
+    },
+    {
+      "id": "eng-14",
+      "subject": "english",
+      "difficulty": 2,
+      "q": "「suggest」の意味は？",
+      "choices": [
+        "拒否する",
+        "提案する",
+        "要求する",
+        "報告する"
+      ],
+      "answer": 1,
+      "explain": "suggest は「提案する」。名詞は suggestion。"
+    },
+    {
+      "id": "eng-15",
+      "subject": "english",
+      "difficulty": 1,
+      "q": "「important」の意味は？",
+      "choices": [
+        "便利な",
+        "ひまな",
+        "重要な",
+        "親切な"
+      ],
+      "answer": 2,
+      "explain": "important は「重要な・大切な」。"
+    },
+    {
+      "id": "eng-16",
+      "subject": "english",
+      "difficulty": 2,
+      "q": "「increase」の意味は？",
+      "choices": [
+        "減る",
+        "保つ",
+        "測る",
+        "増える"
+      ],
+      "answer": 3,
+      "explain": "increase は「増える・増やす」、反対語は decrease。"
+    },
+    {
+      "id": "mat-01",
+      "subject": "math",
+      "difficulty": 1,
+      "q": "2x + 3 = 11 のとき、x の値は？",
+      "choices": [
+        "4",
+        "3",
+        "5",
+        "7"
+      ],
+      "answer": 0,
+      "explain": "2x = 11 − 3 = 8 なので x = 4。"
+    },
+    {
+      "id": "mat-02",
+      "subject": "math",
+      "difficulty": 1,
+      "q": "三角形の内角の和は？",
+      "choices": [
+        "90°",
+        "180°",
+        "360°",
+        "270°"
+      ],
+      "answer": 1,
+      "explain": "三角形の3つの角の和は 180°。四角形は 360°。"
+    },
+    {
+      "id": "mat-03",
+      "subject": "math",
+      "difficulty": 1,
+      "q": "√16 の値は？",
+      "choices": [
+        "8",
+        "16",
+        "4",
+        "256"
+      ],
+      "answer": 2,
+      "explain": "4 × 4 = 16 なので √16 = 4。"
+    },
+    {
+      "id": "mat-04",
+      "subject": "math",
+      "difficulty": 1,
+      "q": "3³（3の3乗）は？",
+      "choices": [
+        "9",
+        "81",
+        "6",
+        "27"
+      ],
+      "answer": 3,
+      "explain": "3 × 3 × 3 = 27。"
+    },
+    {
+      "id": "mat-05",
+      "subject": "math",
+      "difficulty": 2,
+      "q": "半径 r の円の面積は？",
+      "choices": [
+        "πr²",
+        "2πr",
+        "πr",
+        "2πr²"
+      ],
+      "answer": 0,
+      "explain": "円の面積は πr²、円周は 2πr。"
+    },
+    {
+      "id": "mat-06",
+      "subject": "math",
+      "difficulty": 1,
+      "q": "税込 1100 円、消費税 10% のときの税抜価格は？",
+      "choices": [
+        "990 円",
+        "1000 円",
+        "1100 円",
+        "1210 円"
+      ],
+      "answer": 1,
+      "explain": "1000 × 1.1 = 1100 なので、税抜は 1000 円。"
+    },
+    {
+      "id": "mat-07",
+      "subject": "math",
+      "difficulty": 2,
+      "q": "2点 (1, 2) と (5, 6) を結ぶ線分の中点は？",
+      "choices": [
+        "(2, 3)",
+        "(4, 5)",
+        "(3, 4)",
+        "(6, 8)"
+      ],
+      "answer": 2,
+      "explain": "中点はそれぞれの座標の平均：( (1+5)/2, (2+6)/2 ) = (3, 4)。"
+    },
+    {
+      "id": "mat-08",
+      "subject": "math",
+      "difficulty": 2,
+      "q": "六角形の内角の和は？",
+      "choices": [
+        "360°",
+        "540°",
+        "900°",
+        "720°"
+      ],
+      "answer": 3,
+      "explain": "n角形の内角の和は (n−2)×180°。(6−2)×180 = 720°。"
+    },
+    {
+      "id": "mat-09",
+      "subject": "math",
+      "difficulty": 2,
+      "q": "sin 30° の値は？",
+      "choices": [
+        "1/2",
+        "1",
+        "√3/2",
+        "0"
+      ],
+      "answer": 0,
+      "explain": "sin 30° = 1/2。60° は √3/2、90° は 1。"
+    },
+    {
+      "id": "mat-10",
+      "subject": "math",
+      "difficulty": 1,
+      "q": "等差数列 2, 5, 8, 11 の次の項は？",
+      "choices": [
+        "13",
+        "14",
+        "15",
+        "12"
+      ],
+      "answer": 1,
+      "explain": "3ずつ増えるので次の項は 11 + 3 = 14。"
+    },
+    {
+      "id": "mat-11",
+      "subject": "math",
+      "difficulty": 1,
+      "q": "1 から 10 までの整数の和は？",
+      "choices": [
+        "50",
+        "45",
+        "55",
+        "60"
+      ],
+      "answer": 2,
+      "explain": "1+10=11 の組が5個 → 11 × 5 = 55。"
+    },
+    {
+      "id": "mat-12",
+      "subject": "math",
+      "difficulty": 1,
+      "q": "さいころを1回投げて偶数の目が出る確率は？",
+      "choices": [
+        "1/3",
+        "1/6",
+        "2/3",
+        "1/2"
+      ],
+      "answer": 3,
+      "explain": "偶数は 2・4・6 の3つなので 3/6 = 1/2。"
+    },
+    {
+      "id": "mat-13",
+      "subject": "math",
+      "difficulty": 1,
+      "q": "底辺 6cm・高さ 4cm の三角形の面積は？",
+      "choices": [
+        "12cm²",
+        "24cm²",
+        "10cm²",
+        "48cm²"
+      ],
+      "answer": 0,
+      "explain": "面積 = 底辺 × 高さ ÷ 2 = 6 × 4 ÷ 2 = 12cm²。"
+    },
+    {
+      "id": "mat-14",
+      "subject": "math",
+      "difficulty": 2,
+      "q": "x² − 5x + 6 を因数分解すると？",
+      "choices": [
+        "(x−1)(x−6)",
+        "(x−2)(x−3)",
+        "(x+2)(x+3)",
+        "(x−5)(x−1)"
+      ],
+      "answer": 1,
+      "explain": "かけて 6、たして −5 になるのは −2 と −3。"
+    },
+    {
+      "id": "mat-15",
+      "subject": "math",
+      "difficulty": 1,
+      "q": "次のうち素数はどれ？",
+      "choices": [
+        "9",
+        "15",
+        "7",
+        "21"
+      ],
+      "answer": 2,
+      "explain": "素数は 1 とその数自身しか割り切れない数。7 が素数です。"
+    },
+    {
+      "id": "mat-16",
+      "subject": "math",
+      "difficulty": 2,
+      "q": "円柱の体積を求める式は？",
+      "choices": [
+        "底面積 × 高さ ÷ 3",
+        "底面の円周 × 高さ",
+        "半径 × 半径 × 高さ",
+        "底面積 × 高さ"
+      ],
+      "answer": 3,
+      "explain": "円柱の体積は 底面積 × 高さ。÷3 になるのは角錐・円錐です。"
+    },
+    {
+      "id": "his-01",
+      "subject": "history",
+      "difficulty": 2,
+      "q": "日本で最初の元号は？",
+      "choices": [
+        "大化",
+        "明治",
+        "貞観",
+        "白雉"
+      ],
+      "answer": 0,
+      "explain": "645 年前後に使われた「大化」が日本最初の元号です。"
+    },
+    {
+      "id": "his-02",
+      "subject": "history",
+      "difficulty": 1,
+      "q": "1600年の関ヶ原の戦いで勝利したのは？",
+      "choices": [
+        "石田三成",
+        "徳川家康",
+        "豊臣秀吉",
+        "織田信長"
+      ],
+      "answer": 1,
+      "explain": "関ヶ原の戦いは徳川家康（東軍）が石田三成（西軍）に勝利しました。"
+    },
+    {
+      "id": "his-03",
+      "subject": "history",
+      "difficulty": 1,
+      "q": "鎌倉幕府を開いた人物は？",
+      "choices": [
+        "源義経",
+        "足利尊氏",
+        "源頼朝",
+        "平清盛"
+      ],
+      "answer": 2,
+      "explain": "1192年（諸説あり）、源頼朝が鎌倉幕府を開きました。"
+    },
+    {
+      "id": "his-04",
+      "subject": "history",
+      "difficulty": 1,
+      "q": "1853年に来航し開国を求めたアメリカの提督は？",
+      "choices": [
+        "ハリス",
+        "リンカーン",
+        "マッカーサー",
+        "ペリー"
+      ],
+      "answer": 3,
+      "explain": "1853年にペリーが浦賀に来航し、翌年日米和親条約を結びました。"
+    },
+    {
+      "id": "his-05",
+      "subject": "history",
+      "difficulty": 2,
+      "q": "平安京に都が移されたのは何年？",
+      "choices": [
+        "794年",
+        "710年",
+        "1192年",
+        "1603年"
+      ],
+      "answer": 0,
+      "explain": "794年、桓武天皇が平安京（京都）に都を移しました。"
+    },
+    {
+      "id": "his-06",
+      "subject": "history",
+      "difficulty": 1,
+      "q": "室町幕府を開いた人物は？",
+      "choices": [
+        "足利義満",
+        "足利尊氏",
+        "北条時宗",
+        "徳川家光"
+      ],
+      "answer": 1,
+      "explain": "1338年、足利尊氏が室町幕府を開きました。義満は金閣寺を建てた3代将軍。"
+    },
+    {
+      "id": "his-07",
+      "subject": "history",
+      "difficulty": 1,
+      "q": "フランス革命が始まったのは何年？",
+      "choices": [
+        "1776年",
+        "1804年",
+        "1789年",
+        "1868年"
+      ],
+      "answer": 2,
+      "explain": "1789年、バスティーユ牢獄の襲撃からフランス革命が始まりました。"
+    },
+    {
+      "id": "his-08",
+      "subject": "history",
+      "difficulty": 2,
+      "q": "大政奉還を行った江戸幕府の将軍は？",
+      "choices": [
+        "徳川家茂",
+        "徳川家康",
+        "徳川吉宗",
+        "徳川慶喜"
+      ],
+      "answer": 3,
+      "explain": "1867年、15代将軍・徳川慶喜が政権を天皇に返しました。"
+    },
+    {
+      "id": "his-09",
+      "subject": "history",
+      "difficulty": 1,
+      "q": "日本国憲法が施行されたのは何年？",
+      "choices": [
+        "1947年",
+        "1945年",
+        "1889年",
+        "1952年"
+      ],
+      "answer": 0,
+      "explain": "日本国憲法は 1946 年に公布、1947 年に施行されました。"
+    },
+    {
+      "id": "his-10",
+      "subject": "history",
+      "difficulty": 2,
+      "q": "聖徳太子が定めたとされる法は？",
+      "choices": [
+        "大宝律令",
+        "十七条の憲法",
+        "御成敗式目",
+        "五箇条の御誓文"
+      ],
+      "answer": 1,
+      "explain": "十七条の憲法は、聖徳太子が定めたとされる役人の心得です。"
+    },
+    {
+      "id": "his-11",
+      "subject": "history",
+      "difficulty": 2,
+      "q": "奈良の大仏を造ったことで知られる天皇は？",
+      "choices": [
+        "桓武天皇",
+        "推古天皇",
+        "聖武天皇",
+        "明治天皇"
+      ],
+      "answer": 2,
+      "explain": "聖武天皇が奈良に東大寺の大仏を造らせました。"
+    },
+    {
+      "id": "his-12",
+      "subject": "history",
+      "difficulty": 2,
+      "q": "第一次世界大戦が始まったのは何年？",
+      "choices": [
+        "1939年",
+        "1904年",
+        "1945年",
+        "1914年"
+      ],
+      "answer": 3,
+      "explain": "1914年に第一次世界大戦が始まり、1918年に終わりました。"
+    },
+    {
+      "id": "his-13",
+      "subject": "history",
+      "difficulty": 1,
+      "q": "ルネサンスが最初に花開いた国は？",
+      "choices": [
+        "イタリア",
+        "フランス",
+        "イギリス",
+        "ドイツ"
+      ],
+      "answer": 0,
+      "explain": "ルネサンスはイタリアのフィレンツェなどで始まりました。"
+    },
+    {
+      "id": "his-14",
+      "subject": "history",
+      "difficulty": 2,
+      "q": "大宝律令が制定されたのは何年？",
+      "choices": [
+        "645年",
+        "701年",
+        "794年",
+        "1185年"
+      ],
+      "answer": 1,
+      "explain": "701年、大宝律令が制定され、本格的な律令国家の仕組みが整いました。"
+    },
+    {
+      "id": "his-15",
+      "subject": "history",
+      "difficulty": 1,
+      "q": "第二次世界大戦が終わったのは何年？",
+      "choices": [
+        "1918年",
+        "1939年",
+        "1945年",
+        "1950年"
+      ],
+      "answer": 2,
+      "explain": "1945年8月、日本が降伏し第二次世界大戦が終わりました。"
+    },
+    {
+      "id": "his-16",
+      "subject": "history",
+      "difficulty": 2,
+      "q": "明治政府が「五箇条の御誓文」を出したのは？",
+      "choices": [
+        "徳川慶喜",
+        "聖武天皇",
+        "後鳥羽天皇",
+        "明治天皇"
+      ],
+      "answer": 3,
+      "explain": "1868年、明治天皇が五箇条の御誓文を示し、新しい政治の方針を定めました。"
+    },
+    {
+      "id": "sci-01",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "水の化学式は？",
+      "choices": [
+        "H₂O",
+        "CO₂",
+        "O₂",
+        "NaCl"
+      ],
+      "answer": 0,
+      "explain": "水は水素 H が2つ、酸素 O が1つで H₂O。"
+    },
+    {
+      "id": "sci-02",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "植物が光合成で吸収する気体は？",
+      "choices": [
+        "酸素",
+        "二酸化炭素",
+        "窒素",
+        "水素"
+      ],
+      "answer": 1,
+      "explain": "光合成では二酸化炭素と水から、酸素を出して養分を作ります。"
+    },
+    {
+      "id": "sci-03",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "力の大きさを表す単位は？",
+      "choices": [
+        "ジュール",
+        "ワット",
+        "ニュートン",
+        "アンペア"
+      ],
+      "answer": 2,
+      "explain": "力の単位はニュートン（N）、エネルギーの単位はジュール（J）。"
+    },
+    {
+      "id": "sci-04",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "地球が太陽のまわりを1周するのにかかる時間は？",
+      "choices": [
+        "約1か月",
+        "約24時間",
+        "約10年",
+        "約1年"
+      ],
+      "answer": 3,
+      "explain": "地球は約1年（365日余り）かけて太陽を1周します。"
+    },
+    {
+      "id": "sci-05",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "生物の設計図ともいわれる物質は？",
+      "choices": [
+        "DNA",
+        "デンプン",
+        "脂肪",
+        "鉄"
+      ],
+      "answer": 0,
+      "explain": "DNA には遺伝情報が入っていて、生物の設計図とも呼ばれます。"
+    },
+    {
+      "id": "sci-06",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "音が伝わらない場所は？",
+      "choices": [
+        "水の中",
+        "真空",
+        "空気の中",
+        "金属の中"
+      ],
+      "answer": 1,
+      "explain": "音は空気や水などの「もの」のふるえで伝わるため、真空では伝わりません。"
+    },
+    {
+      "id": "sci-07",
+      "subject": "science",
+      "difficulty": 2,
+      "q": "酸とアルカリを混ぜると起きる反応は？",
+      "choices": [
+        "燃焼",
+        "蒸発",
+        "中和",
+        "分解"
+      ],
+      "answer": 2,
+      "explain": "酸とアルカリを混ぜると中和が起き、水と塩ができます。"
+    },
+    {
+      "id": "sci-08",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "太陽系で最も大きい惑星は？",
+      "choices": [
+        "地球",
+        "土星",
+        "火星",
+        "木星"
+      ],
+      "answer": 3,
+      "explain": "木星が最も大きく、次いで土星です。"
+    },
+    {
+      "id": "sci-09",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "電流の大きさを表す単位は？",
+      "choices": [
+        "アンペア",
+        "ボルト",
+        "オーム",
+        "ワット"
+      ],
+      "answer": 0,
+      "explain": "電流はアンペア（A）、電圧はボルト（V）、抵抗はオーム（Ω）。"
+    },
+    {
+      "id": "sci-10",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "血液を全身に送り出す器官は？",
+      "choices": [
+        "肺",
+        "心臓",
+        "胃",
+        "肝臓"
+      ],
+      "answer": 1,
+      "explain": "心臓はポンプのように血液を全身に送り出します。"
+    },
+    {
+      "id": "sci-11",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "地球の唯一の衛星は？",
+      "choices": [
+        "火星",
+        "金星",
+        "月",
+        "木星"
+      ],
+      "answer": 2,
+      "explain": "地球のまわりを回る衛星は月だけです。"
+    },
+    {
+      "id": "sci-12",
+      "subject": "science",
+      "difficulty": 2,
+      "q": "鉄がさびるのに必要なものは？",
+      "choices": [
+        "窒素と水",
+        "二酸化炭素だけ",
+        "光だけ",
+        "酸素と水"
+      ],
+      "answer": 3,
+      "explain": "鉄は酸素と水にふれると反応して赤さびになります。"
+    },
+    {
+      "id": "sci-13",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "磁石の同じ極どうしを近づけるとどうなる？",
+      "choices": [
+        "反発しあう",
+        "引きつけあう",
+        "変化しない",
+        "消磁する"
+      ],
+      "answer": 0,
+      "explain": "同じ極（NとN、SとS）は反発し、ちがう極は引きつけあいます。"
+    },
+    {
+      "id": "sci-14",
+      "subject": "science",
+      "difficulty": 2,
+      "q": "台風の中心「台風の目」の付近の天気は？",
+      "choices": [
+        "強い雨と風",
+        "風が弱く晴れている",
+        "雪が降る",
+        "雷が続く"
+      ],
+      "answer": 1,
+      "explain": "台風の目では下降気流のため、風が弱く晴れていることが多いです。"
+    },
+    {
+      "id": "sci-15",
+      "subject": "science",
+      "difficulty": 1,
+      "q": "二酸化炭素を吸って酸素を出すはたらきは？",
+      "choices": [
+        "呼吸",
+        "蒸散",
+        "光合成",
+        "発酵"
+      ],
+      "answer": 2,
+      "explain": "植物は光合成で二酸化炭素を吸い、酸素を出します。"
+    },
+    {
+      "id": "sci-16",
+      "subject": "science",
+      "difficulty": 2,
+      "q": "一定の面積あたりにはたらく力を何という？",
+      "choices": [
+        "浮力",
+        "弾性",
+        "慣性",
+        "圧力"
+      ],
+      "answer": 3,
+      "explain": "圧力 = 力 ÷ 面積。単位はパスカル（Pa）です。"
+    },
+    {
+      "id": "it-01",
+      "subject": "it",
+      "difficulty": 1,
+      "q": "WWW の W は何の略？",
+      "choices": [
+        "World Wide Web",
+        "Web World Wide",
+        "Wide World Web",
+        "World Web Wide"
+      ],
+      "answer": 0,
+      "explain": "WWW は World Wide Web の略。"
+    },
+    {
+      "id": "it-02",
+      "subject": "it",
+      "difficulty": 1,
+      "q": "コンピュータの計算や処理を担う部品は？",
+      "choices": [
+        "メモリ",
+        "CPU",
+        "ハードディスク",
+        "モニター"
+      ],
+      "answer": 1,
+      "explain": "CPU は中央処理装置とも呼ばれ、計算や命令の実行を担当します。"
+    },
+    {
+      "id": "it-03",
+      "subject": "it",
+      "difficulty": 1,
+      "q": "AI の日本語での意味は？",
+      "choices": [
+        "自動改札",
+        "国際規格",
+        "人工知能",
+        "情報技術"
+      ],
+      "answer": 2,
+      "explain": "AI は Artificial Intelligence、日本語では人工知能です。"
+    },
+    {
+      "id": "it-04",
+      "subject": "it",
+      "difficulty": 1,
+      "q": "ホームページを見るために使うソフトは？",
+      "choices": [
+        "エディタ",
+        "コンパイラ",
+        "プリンタ",
+        "ブラウザ"
+      ],
+      "answer": 3,
+      "explain": "ブラウザは Web ページを表示するためのソフトです。"
+    },
+    {
+      "id": "it-05",
+      "subject": "it",
+      "difficulty": 1,
+      "q": "URL が表すものは？",
+      "choices": [
+        "インターネット上の住所",
+        "パソコンの名前",
+        "ファイルの重さ",
+        "通信の速さ"
+      ],
+      "answer": 0,
+      "explain": "URL は Web ページなどの場所を示す「インターネット上の住所」です。"
+    },
+    {
+      "id": "it-06",
+      "subject": "it",
+      "difficulty": 1,
+      "q": "プログラムの中の誤りのことを何という？",
+      "choices": [
+        "ログ",
+        "バグ",
+        "タグ",
+        "ドッグ"
+      ],
+      "answer": 1,
+      "explain": "プログラムの誤りや不具合はバグと呼ばれます。"
+    },
+    {
+      "id": "it-07",
+      "subject": "it",
+      "difficulty": 1,
+      "q": "データを保存しておく装置は？",
+      "choices": [
+        "CPU",
+        "キーボード",
+        "ハードディスク",
+        "モニター"
+      ],
+      "answer": 2,
+      "explain": "ハードディスクや SSD はデータを保存する記憶装置です。"
+    },
+    {
+      "id": "it-08",
+      "subject": "it",
+      "difficulty": 1,
+      "q": "OS はどれ？",
+      "choices": [
+        "HTML",
+        "JPEG",
+        "USB",
+        "Windows"
+      ],
+      "answer": 3,
+      "explain": "Windows は OS（基本ソフト）の代表例。HTML は Web ページの記述言語です。"
+    },
+    {
+      "id": "it-09",
+      "subject": "it",
+      "difficulty": 1,
+      "q": "「入力」の反対の言葉は？",
+      "choices": [
+        "出力",
+        "記憶",
+        "通信",
+        "処理"
+      ],
+      "answer": 0,
+      "explain": "入力の反対は出力。input の反対は output。"
+    },
+    {
+      "id": "it-10",
+      "subject": "it",
+      "difficulty": 2,
+      "q": "2進数の 1010 を10進数にすると？",
+      "choices": [
+        "8",
+        "10",
+        "12",
+        "20"
+      ],
+      "answer": 1,
+      "explain": "1×8 + 0×4 + 1×2 + 0×1 = 10。"
+    },
+    {
+      "id": "it-11",
+      "subject": "it",
+      "difficulty": 1,
+      "q": "コンピュータの情報量の最小単位は？",
+      "choices": [
+        "バイト",
+        "ファイル",
+        "ビット",
+        "ピクセル"
+      ],
+      "answer": 2,
+      "explain": "最小単位はビット。8ビットで1バイトになります。"
+    },
+    {
+      "id": "it-12",
+      "subject": "it",
+      "difficulty": 1,
+      "q": "拡張子「.html」のファイルは何？",
+      "choices": [
+        "画像",
+        "音声",
+        "表計算",
+        "Webページ"
+      ],
+      "answer": 3,
+      "explain": "HTML は Web ページを記述するための言語です。"
+    },
+    {
+      "id": "it-13",
+      "subject": "it",
+      "difficulty": 2,
+      "q": "インターネットでデータを暗号化してやり取りする仕組みは？",
+      "choices": [
+        "HTTPS",
+        "HTTP",
+        "FTP",
+        "USB"
+      ],
+      "answer": 0,
+      "explain": "HTTPS は HTTPS 通信を暗号化する仕組み（TLS）を使うプロトコルです。"
+    },
+    {
+      "id": "it-14",
+      "subject": "it",
+      "difficulty": 2,
+      "q": "インターネット上のサービスを、ソフトを入れずに使う仕組みは？",
+      "choices": [
+        "メール",
+        "クラウド",
+        "キャッシュ",
+        "ルーター"
+      ],
+      "answer": 1,
+      "explain": "クラウドはネット経由でサービスや保存場所を借りる仕組みです。"
+    },
+    {
+      "id": "it-15",
+      "subject": "it",
+      "difficulty": 2,
+      "q": "通信でデータを小さく分割して送る単位は？",
+      "choices": [
+        "ピクセル",
+        "ブロック",
+        "パケット",
+        "フォルダ"
+      ],
+      "answer": 2,
+      "explain": "データはパケットに分けて送られ、届いた順に組み立てます。"
+    },
+    {
+      "id": "it-16",
+      "subject": "it",
+      "difficulty": 2,
+      "q": "「PDCA」の D が表すのは？",
+      "choices": [
+        "計画する（Plan）",
+        "確認する（Check）",
+        "改善する（Action）",
+        "実行する（Do）"
+      ],
+      "answer": 3,
+      "explain": "PDCA は Plan（計画）→ Do（実行）→ Check（確認）→ Action（改善）の繰り返しです。"
+    }
+  ]
+}
