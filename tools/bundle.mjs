@@ -45,7 +45,19 @@ for (const [id, f] of Object.entries(cardManifest)) {
 const a = js.indexOf('  async function loadFiles() {');
 let b = js.indexOf('  async function loadAssets() {');
 if (b < 0) b = js.indexOf('  function setupData(q, c, g) {');
-const jsInline = (a >= 0 && b > a) ? js.slice(0, a) + "  async function loadFiles() { throw new Error('inline data only'); }\n\n" + js.slice(b) : js;
+let jsInline = (a >= 0 && b > a) ? js.slice(0, a) + "  async function loadFiles() { throw new Error('inline data only'); }\n\n" + js.slice(b) : js;
+// 1ファイル版では manifest も読み込まない（埋め込みデータだけを使う）
+const la = jsInline.indexOf('  async function loadAssets() {');
+const lb = jsInline.indexOf('  function setupData(q, c, g) {');
+if (la >= 0 && lb > la) {
+  jsInline = jsInline.slice(0, la)
+    + "  async function loadAssets() {\n"
+    + "    const inline = window.__INLINE_DATA__ || {};\n"
+    + "    Object.assign(ASSETS.character, inline.character || {});\n"
+    + "    Object.assign(ASSETS.cardArt, inline.cardArt || {});\n"
+    + "  }\n\n"
+    + jsInline.slice(lb);
+}
 
 const safeJson = (obj) => JSON.stringify(obj).replace(/<\/script/gi, '<\\/script');
 const inline = `window.__INLINE_DATA__ = ${safeJson({

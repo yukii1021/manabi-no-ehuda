@@ -1238,20 +1238,9 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
   async function loadFiles() { throw new Error('inline data only'); }
 
   async function loadAssets() {
-    const inline = window.__INLINE_DATA__;
-    if (inline) {
-      Object.assign(ASSETS.character, inline.character || {});
-      Object.assign(ASSETS.cardArt, inline.cardArt || {});
-      return;
-    }
-    try {
-      const m = await fetch('assets/character/manifest.json').then(r => r.ok ? r.json() : {});
-      ['normal', 'happy', 'sad'].forEach(k => { if (m && m[k]) ASSETS.character[k] = `assets/character/${m[k]}`; });
-    } catch (e) { /* no character art yet */ }
-    try {
-      const m = await fetch('assets/cards/manifest.json').then(r => r.ok ? r.json() : {});
-      Object.entries(m || {}).forEach(([id, file]) => { ASSETS.cardArt[id] = `assets/cards/${file}`; });
-    } catch (e) { /* no card art yet */ }
+    const inline = window.__INLINE_DATA__ || {};
+    Object.assign(ASSETS.character, inline.character || {});
+    Object.assign(ASSETS.cardArt, inline.cardArt || {});
   }
 
   function setupData(q, c, g) {
