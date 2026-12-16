@@ -3,31 +3,27 @@
 (() => {
   'use strict';
 
-  const SAVE_KEY = 'manabi-ehuda-v1';
+  const SAVE_KEY = 'manabi-ehuda-v2';
   const appEl = document.getElementById('app');
   const modalEl = document.getElementById('modal-root');
   const toastEl = document.getElementById('toast-root');
 
   const ICON = {
-    coin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.2 10.2h5.6M9.2 13.8h5.6"/></svg>',
     stone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 18 8.5 12 20.5 6 8.5Z"/><path d="M6 8.5h12"/></svg>',
     cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="11" height="15" rx="2"/><path d="M5 7v11a2 2 0 0 0 2 2h9"/></svg>',
     dungeon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V9.5a7 7 0 0 1 14 0V20"/><path d="M3 20h18"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/></svg>',
-    gacha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9Z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg>',
-    deposit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><path d="M16.5 14.5h1.5"/></svg>'
+    gacha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9Z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg>'
   };
 
   const D = { questions: [], qMap: {}, subjects: [], subjectMap: {}, cards: [], cardMap: {}, cardsCfg: null, game: null };
+  const ASSETS = { character: {}, cardArt: {} };
   let state = null;
   let battle = null;
   let view = 'cards';
   let modal = null;
   let ui = { filter: 'all' };
-  let notice = null;
   let resetScroll = false;
   let toastTimer = null;
-  const CHAR = { normal: false, happy: false, sad: false };
-  const CHAR_SRC = { normal: 'assets/character/girl-normal.png', happy: 'assets/character/girl-happy.png', sad: 'assets/character/girl-sad.png' };
 
   /* ---------------- utils ---------------- */
   function esc(s) {
@@ -41,21 +37,8 @@
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
   function pad2(n) { return String(n).padStart(2, '0'); }
   function todayKey() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
-  function fmtDateTime(ts) {
-    const d = new Date(ts);
-    const w = ['日', '月', '火', '水', '木', '金', '土'][d.getDay()];
-    return `${d.getMonth() + 1}/${d.getDate()}(${w}) ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-  }
-  function fmtRemain(ms) {
-    if (ms <= 0) return '0分';
-    const h = Math.floor(ms / 3600000);
-    const m = Math.floor((ms % 3600000) / 60000);
-    if (h >= 24) { const d = Math.floor(h / 24); const hh = h % 24; return `${d}日${hh ? `と${hh}時間` : ''}`; }
-    if (h > 0) return `${h}時間${m ? `${m}分` : ''}`;
-    return `${Math.max(1, m)}分`;
-  }
 
-  /* ---------------- data & state ---------------- */
+  /* ---------------- data & assets & state ---------------- */
   async function init() {
     try {
       if (window.__INLINE_DATA__) {
@@ -69,29 +52,11 @@
       appEl.innerHTML = '<div class="loading"><p>問題データを読み込めませんでした。<br>このページは HTTP サーバー経由で開いてください（例: <code>python3 -m http.server</code>）。<br>GitHub Pages ではそのまま動きます。</p></div>';
       return;
     }
-    await probeCharacter();
+    await loadAssets();
     loadState();
-    checkDepositExpiry();
     document.addEventListener('click', onClick);
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && modal) closeModal();
-    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal) closeModal(); });
     render();
-  }
-
-  async function probeCharacter() {
-    const inline = window.__INLINE_DATA__ && window.__INLINE_DATA__.character;
-    const moods = ['normal', 'happy', 'sad'];
-    if (inline) {
-      moods.forEach(m => { if (inline[m]) { CHAR[m] = true; CHAR_SRC[m] = inline[m]; } });
-      return;
-    }
-    await Promise.all(moods.map(async m => {
-      try {
-        const r = await fetch(CHAR_SRC[m], { method: 'HEAD', cache: 'no-store' });
-        CHAR[m] = r.ok;
-      } catch (e) { CHAR[m] = false; }
-    }));
   }
 
   async function loadFiles() {
@@ -101,6 +66,23 @@
       fetch('data/game.json').then(r => { if (!r.ok) throw new Error('game'); return r.json(); })
     ]);
     return { q, c, g };
+  }
+
+  async function loadAssets() {
+    const inline = window.__INLINE_DATA__;
+    if (inline) {
+      Object.assign(ASSETS.character, inline.character || {});
+      Object.assign(ASSETS.cardArt, inline.cardArt || {});
+      return;
+    }
+    try {
+      const m = await fetch('assets/character/manifest.json').then(r => r.ok ? r.json() : {});
+      ['normal', 'happy', 'sad'].forEach(k => { if (m && m[k]) ASSETS.character[k] = `assets/character/${m[k]}`; });
+    } catch (e) { /* no character art yet */ }
+    try {
+      const m = await fetch('assets/cards/manifest.json').then(r => r.ok ? r.json() : {});
+      Object.entries(m || {}).forEach(([id, file]) => { ASSETS.cardArt[id] = `assets/cards/${file}`; });
+    } catch (e) { /* no card art yet */ }
   }
 
   function setupData(q, c, g) {
@@ -119,9 +101,8 @@
     const owned = {};
     Object.keys(s.owned).forEach(id => { owned[id] = { level: s.owned[id], exp: 0 }; });
     return {
-      v: 1, coins: s.coins, stones: s.stones, owned, deck: [...s.deck],
-      unlockedFloor: 1, cleared: {}, deposit: null, depositHistory: [],
-      stats: {}, review: [], daily: '', seenTutorial: false
+      v: 2, stones: s.stones, owned, deck: [...s.deck],
+      unlockedFloor: 1, cleared: {}, stats: {}, review: [], daily: '', seenTutorial: false
     };
   }
   function loadState() {
@@ -129,7 +110,12 @@
       const raw = localStorage.getItem(SAVE_KEY);
       if (raw) {
         const s = JSON.parse(raw);
-        if (s && s.v === 1) { state = Object.assign(defaultState(), s); return; }
+        if (s && (s.v === 2 || s.v === 1)) {
+          const base = defaultState();
+          state = Object.assign(base, s, { v: 2 });
+          delete state.coins; delete state.deposit; delete state.depositHistory;
+          return;
+        }
       }
     } catch (e) { /* ignore broken save */ }
     state = defaultState();
@@ -143,7 +129,6 @@
   function deckMax() { return D.game.start.deckBonusSlots; }
   function subjectSetComplete(subject) { return D.cards.filter(c => c.subject === subject).every(c => !!state.owned[c.id]); }
   function cracksOfSubject(subject) { return state.review.filter(id => D.qMap[id] && D.qMap[id].subject === subject).length; }
-  function planName(id) { const p = D.game.depositPlans.find(x => x.id === id); return p ? p.name : '預金'; }
   function expNeeded(level) { return level + 1; }
 
   function gainExp(cardId) {
@@ -172,42 +157,14 @@
     return q;
   }
 
-  function applyCorrect(q, opts = {}) {
-    const out = { stones: 1, deposit: null, reviewCleared: false };
+  function applyCorrect(q) {
+    const out = { stones: 1, reviewCleared: false };
     state.stones += 1;
     const st = state.stats[q.id] || (state.stats[q.id] = { right: 0, wrong: 0 });
     st.right += 1;
     if (state.review.includes(q.id)) {
       state.review = state.review.filter(id => id !== q.id);
       out.reviewCleared = true;
-    }
-    const dep = state.deposit;
-    if (dep) {
-      if (Date.now() > dep.deadline) {
-        expireDeposit();
-      } else {
-        dep.progress += 1;
-        const refund = Math.min(dep.perCorrect, Math.max(0, dep.amount - dep.returned));
-        dep.returned += refund;
-        let extra = 0;
-        if (dep.collateral) {
-          const cd = cardDef(dep.collateral);
-          if (cd && cd.subject === q.subject) extra = D.game.depositCollateralBonus;
-        }
-        dep.collateralGot = (dep.collateralGot || 0) + extra;
-        state.coins += refund + extra;
-        const ev = { refund, extra, progress: dep.progress, goal: dep.goal };
-        if (dep.progress >= dep.goal) {
-          state.coins += dep.bonus;
-          ev.completed = true; ev.bonus = dep.bonus;
-          state.depositHistory.unshift({
-            planId: dep.planId, name: planName(dep.planId), amount: dep.amount, returned: dep.amount,
-            bonus: dep.bonus, status: 'complete', date: Date.now()
-          });
-          state.deposit = null;
-        }
-        out.deposit = ev;
-      }
     }
     return out;
   }
@@ -216,42 +173,6 @@
     const st = state.stats[q.id] || (state.stats[q.id] = { right: 0, wrong: 0 });
     st.wrong += 1;
     if (!state.review.includes(q.id)) state.review.push(q.id);
-  }
-
-  /* ---------------- deposit ---------------- */
-  function expireDeposit() {
-    const d = state.deposit;
-    if (!d) return;
-    const lost = Math.max(0, d.amount - d.returned);
-    state.depositHistory.unshift({
-      planId: d.planId, name: planName(d.planId), amount: d.amount, returned: d.returned,
-      bonus: 0, status: 'expired', date: Date.now(), lost
-    });
-    state.deposit = null;
-    notice = `預金の期限が切れました。残りの${lost}コインは戻りませんでした。`;
-    save();
-  }
-  function checkDepositExpiry() {
-    const d = state.deposit;
-    if (d && Date.now() > d.deadline) expireDeposit();
-  }
-  function startDeposit(planId, collateralId) {
-    const plan = D.game.depositPlans.find(p => p.id === planId);
-    if (!plan) return;
-    if (state.coins < plan.amount) { toast('コインが足りません'); return; }
-    state.coins -= plan.amount;
-    state.deposit = {
-      planId, amount: plan.amount, goal: plan.goal,
-      perCorrect: Math.floor(plan.amount / plan.goal), bonus: plan.bonus,
-      progress: 0, returned: 0, collateralGot: 0, collateral: collateralId || null,
-      startedAt: Date.now(), deadline: Date.now() + plan.days * 86400000
-    };
-    state.seenTutorial = true;
-    modal = null;
-    save();
-    view = 'deposit'; resetScroll = true;
-    render();
-    toast('預金を預けました');
   }
 
   /* ---------------- gacha ---------------- */
@@ -266,7 +187,7 @@
   }
   function handlePull(n) {
     const g = D.game.gacha;
-    const cost = n === 10 ? g.tenCost : g.singleCost;
+    const cost = n >= 10 ? g.tenCost : g.singleCost;
     if (state.stones < cost) { toast(`知識の石が足りません（あと${cost - state.stones}個）`); return; }
     state.stones -= cost;
     const draws = [];
@@ -289,7 +210,7 @@
       name: t.namePattern || '知識の塔',
       theme: null,
       rooms: t.rooms.map(r => ({ name: r.name, glyph: r.glyph, hp: r.hpBase + r.hpStep * k, atk: r.atkBase + r.atkStep * k, boss: !!r.boss })),
-      rewards: { coins: t.coinsBase + t.coinsStep * k, stones: t.stonesBase + t.stonesStep * k }
+      rewards: { stones: t.stonesBase + t.stonesStep * k }
     };
   }
 
@@ -304,8 +225,9 @@
       player: { hp: g.maxHp, maxHp: g.maxHp }, combo: 0,
       drawPile: shuffle(deck), discard: [], hand: [], usedQuestions: new Set(),
       reviewQueue: cfg.reviewQueue ? [...cfg.reviewQueue] : null,
-      rewards: cfg.rewards || { coins: 0, stones: 0 }, firstClearCard: cfg.firstClearCard || null,
-      phase: 'choose', stats: { correct: 0, wrong: 0 }, note: '', hitFx: false, result: null
+      rewards: cfg.rewards || { stones: 0 }, firstClearCard: cfg.firstClearCard || null,
+      phase: 'choose', stats: { correct: 0, wrong: 0 }, note: '',
+      hitFx: false, float: null, pendingFloat: null, result: null
     };
     refillHand();
     modal = null;
@@ -363,12 +285,10 @@
     if (!battle.hand.includes(cardId)) return;
     const def = cardDef(cardId);
     let q;
-    if (battle.reviewQueue && battle.reviewQueue.length) {
-      q = D.qMap[battle.reviewQueue.pop()];
-    } else {
-      q = pickQuestionForSubject(def.subject, battle.usedQuestions);
-    }
+    if (battle.reviewQueue && battle.reviewQueue.length) q = D.qMap[battle.reviewQueue.pop()];
+    else q = pickQuestionForSubject(def.subject, battle.usedQuestions);
     battle.phase = 'question';
+    battle.float = null;
     modal = { type: 'question', mode: 'battle', cardId, q, chosen: null, outcome: null };
     render();
   }
@@ -395,10 +315,11 @@
         enemy.hp = Math.max(0, enemy.hp - dmg);
         battle.combo += 1;
         battle.stats.correct += 1;
-        const rc = applyCorrect(q, { cardId: m.cardId });
+        const rc = applyCorrect(q);
         let expGain = null;
         if (rc.reviewCleared) expGain = gainExp(m.cardId);
-        m.outcome = { correct: true, dmg, crit, themeHit, setHit, deposit: rc.deposit, reviewCleared: rc.reviewCleared, expGain };
+        battle.pendingFloat = { amount: dmg, crit };
+        m.outcome = { correct: true, dmg, crit, themeHit, setHit, reviewCleared: rc.reviewCleared, expGain };
       } else {
         const enemy = curEnemy();
         const dmg = enemy.atk;
@@ -406,6 +327,7 @@
         battle.stats.wrong += 1;
         battle.player.hp = Math.max(0, battle.player.hp - dmg);
         applyWrong(q);
+        battle.pendingFloat = null;
         m.outcome = { correct: false, dmg, answerText: q.choices[q.answer] };
       }
       save();
@@ -415,9 +337,9 @@
 
     if (m.mode === 'training') {
       if (correct) {
-        const rc = applyCorrect(q, { cardId: m.cardId });
+        const rc = applyCorrect(q);
         const g = gainExp(m.cardId);
-        m.outcome = { correct: true, deposit: rc.deposit, reviewCleared: rc.reviewCleared, gain: g, expGain: null };
+        m.outcome = { correct: true, reviewCleared: rc.reviewCleared, gain: g };
       } else {
         applyWrong(q);
         m.outcome = { correct: false, answerText: q.choices[q.answer] };
@@ -432,12 +354,14 @@
 
     if (modal.mode === 'battle') {
       const cardId = modal.cardId;
+      const pf = battle.pendingFloat;
+      battle.pendingFloat = null;
       modal = null;
       battle.hand = battle.hand.filter(id => id !== cardId);
       battle.discard.push(cardId);
       refillHand();
       const enemy = curEnemy();
-      if (battle.player.hp <= 0) { battle.phase = 'defeat'; battle.note = ''; render(); return; }
+      if (battle.player.hp <= 0) { battle.phase = 'defeat'; battle.note = ''; battle.float = null; render(); return; }
       if (enemy.hp <= 0) {
         if (battle.roomIndex >= battle.rooms.length - 1) { finishVictory(); render(); return; }
         battle.roomIndex += 1;
@@ -445,12 +369,13 @@
         battle.player.hp = Math.min(battle.player.maxHp, battle.player.hp + D.game.player.healBetweenRooms);
         battle.note = `つぎの部屋へ。HPが${D.game.player.healBetweenRooms}回復した。`;
         battle.phase = 'choose';
+        battle.float = null;
         render();
         return;
       }
       battle.phase = 'choose';
       battle.note = '';
-      battle.hitFx = true;
+      battle.float = pf;
       render();
       return;
     }
@@ -465,22 +390,21 @@
   function finishVictory() {
     battle.phase = 'victory';
     battle.combo = 0;
-    const res = { coins: 0, stones: 0, card: null, firstClear: false, nextFloor: null };
+    battle.float = null;
+    const res = { stones: 0, card: null, firstClear: false, nextFloor: null };
     if (battle.kind === 'floor') {
-      const f = floorDef(battle.floor);
       res.firstClear = !state.cleared[battle.floor];
-      res.coins = battle.rewards.coins; res.stones = battle.rewards.stones;
+      res.stones = battle.rewards.stones || 0;
       state.cleared[battle.floor] = (state.cleared[battle.floor] || 0) + 1;
       if (res.firstClear && battle.firstClearCard) res.card = grantCard(cardDef(battle.firstClearCard));
       state.unlockedFloor = Math.max(state.unlockedFloor, battle.floor + 1);
       res.nextFloor = battle.floor + 1;
     } else if (battle.kind === 'daily') {
-      res.coins = battle.rewards.coins; res.stones = battle.rewards.stones;
+      res.stones = battle.rewards.stones || 0;
       state.daily = todayKey();
     } else if (battle.kind === 'review') {
-      res.coins = battle.rewards.coins; res.stones = battle.rewards.stones;
+      res.stones = battle.rewards.stones || 0;
     }
-    state.coins += res.coins;
     state.stones += res.stones;
     battle.result = res;
     save();
@@ -527,23 +451,11 @@
     modal = { type: 'question', mode: 'training', cardId, q, chosen: null, outcome: null };
     render();
   }
-  function setCollateralOnDeposit(cardId) {
-    if (!state.deposit || !state.owned[cardId]) return;
-    state.deposit.collateral = cardId;
-    save();
-    toast('担保をこの札に変えました');
-    render();
-  }
-  function confirmDeposit() {
-    if (!modal || modal.type !== 'collateral') return;
-    if (!modal.selected) { toast('担保にする絵札を選んでください'); return; }
-    startDeposit(modal.planId, modal.selected);
-  }
   function handleReset() {
     if (!window.confirm('セーブデータをすべて消して、最初からにしますか？')) return;
     try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* ignore */ }
     state = defaultState();
-    notice = null; modal = null; battle = null; view = 'cards'; resetScroll = true;
+    modal = null; battle = null; view = 'cards'; resetScroll = true;
     save();
     render();
   }
@@ -566,9 +478,7 @@
     const action = t.dataset.action;
     switch (action) {
       case 'tab': go(t.dataset.tab); break;
-      case 'backdrop':
-        if (e.target === t && modal && modal.type !== 'question') closeModal();
-        break;
+      case 'backdrop': if (e.target === t && modal && modal.type !== 'question') closeModal(); break;
       case 'close-modal': closeModal(); break;
       case 'filter': ui.filter = t.dataset.filter; render(); break;
       case 'open-card': openCard(t.dataset.id); break;
@@ -576,10 +486,6 @@
       case 'deck-toggle': toggleDeck(t.dataset.id); break;
       case 'train': startTraining(t.dataset.id); break;
       case 'review-card': startReviewBattle(t.dataset.subject); break;
-      case 'collateral-set': setCollateralOnDeposit(t.dataset.id); break;
-      case 'open-collateral': modal = { type: 'collateral', planId: t.dataset.plan, selected: null }; render(); break;
-      case 'select-collateral': if (modal) { modal.selected = t.dataset.id; render(); } break;
-      case 'confirm-deposit': confirmDeposit(); break;
       case 'start-floor': startFloorBattle(parseInt(t.dataset.floor, 10)); break;
       case 'start-daily': startDailyBattle(); break;
       case 'start-review': startReviewBattle(null); break;
@@ -593,13 +499,12 @@
       case 'next-floor': startFloorBattle(parseInt(t.dataset.floor, 10)); break;
       case 'pull': handlePull(parseInt(t.dataset.n, 10)); break;
       case 'dismiss-tutorial': state.seenTutorial = true; save(); render(); break;
-      case 'dismiss-notice': notice = null; render(); break;
       case 'reset': handleReset(); break;
       default: break;
     }
   }
   function go(v) {
-    if (!['cards', 'dungeon', 'gacha', 'deposit'].includes(v)) return;
+    if (!['cards', 'dungeon', 'gacha'].includes(v)) return;
     battle = null;
     view = v; resetScroll = true;
     render();
@@ -623,7 +528,6 @@
       if (view === 'cards') body = homeHTML();
       else if (view === 'dungeon') body = dungeonHTML();
       else if (view === 'gacha') body = gachaHTML();
-      else if (view === 'deposit') body = depositHTML();
       appEl.innerHTML = headerHTML() + `<main class="main">${body}</main>` + tabbarHTML();
     }
     renderModal();
@@ -645,7 +549,6 @@
       case 'card': html = cardModalHTML(modal); break;
       case 'deck': html = deckModalHTML(); break;
       case 'question': html = questionModalHTML(modal); break;
-      case 'collateral': html = collateralModalHTML(modal); break;
       case 'gacha': html = gachaResultHTML(modal); break;
       default: break;
     }
@@ -659,14 +562,13 @@
         <div><h1 class="brand__name">学びの絵札</h1><span class="brand__sub">知識のダンジョン</span></div>
       </div>
       <div class="resources">
-        <span class="pill pill--coin" aria-label="コイン ${state.coins}">${ICON.coin}<span>${state.coins}</span></span>
         <span class="pill pill--stone" aria-label="知識の石 ${state.stones}">${ICON.stone}<span>${state.stones}</span></span>
       </div>
     </header>`;
   }
 
   function tabbarHTML() {
-    const tabs = [['cards', '絵札', ICON.cards], ['dungeon', 'ダンジョン', ICON.dungeon], ['gacha', '召喚', ICON.gacha], ['deposit', '預金', ICON.deposit]];
+    const tabs = [['cards', '絵札', ICON.cards], ['dungeon', 'ダンジョン', ICON.dungeon], ['gacha', '召喚', ICON.gacha]];
     return `<nav class="tabbar" aria-label="メインメニュー"><div class="tabbar__inner">` +
       tabs.map(([id, label, icon]) => `<button type="button" class="tab ${view === id ? 'is-active' : ''}" data-action="tab" data-tab="${id}" ${view === id ? 'aria-current="page"' : ''}>${icon}<span>${label}</span></button>`).join('') +
       `</div></nav>`;
@@ -680,10 +582,11 @@
     const subj = D.subjectMap[d.subject];
     const inDeck = state.deck.includes(d.id);
     const cracks = cracksOfSubject(d.subject);
+    const art = ASSETS.cardArt[d.id];
     const classes = ['ehuda', 'ehuda--' + d.rarity.toLowerCase(), 'sub-' + d.subject];
+    if (art) classes.push('has-art');
     if (locked) classes.push('is-locked');
     if (own && inDeck && !opts.noDeckMark && !opts.lg) classes.push('is-in-deck');
-    if (opts.selected) classes.push('is-selected');
     if (opts.lg) classes.push('ehuda--lg');
     const isBtn = opts.asButton !== false;
     const tag = isBtn ? 'button' : 'div';
@@ -693,44 +596,40 @@
     if (opts.i !== undefined) attrs.push(`style="--i:${opts.i}"`);
     const label = locked ? `${d.hint}（未所持）` : `${d.name} Lv.${own.level} 攻撃力${cardPower(d, own.level)}`;
     if (isBtn) attrs.push(`aria-label="${esc(label)}"`);
-    const glyph = locked ? '？' : d.glyph;
     const name = locked ? d.hint : d.name;
-    const foot = locked ? '<span>未所持</span>' : `<span>Lv.${own.level}</span><span>・</span><span>攻${cardPower(d, own.level)}</span>`;
-    const crackBadge = (!locked && cracks > 0) ? `<span class="ehuda__crack" title="復習待ちのひび">ひび${cracks}</span>` : '';
+    const foot = locked ? '未所持' : `Lv.${own.level} ・ 攻${cardPower(d, own.level)}`;
+    const artHTML = art
+      ? `<img src="${art}" alt="" loading="lazy">`
+      : `<span class="ehuda__medallion"><span class="ehuda__glyph">${esc(locked ? '？' : d.glyph)}</span></span>`;
     return `<${tag} class="${classes.join(' ')}" ${attrs.join(' ')}>
+      <span class="ehuda__art" aria-hidden="true">${artHTML}</span>
+      <span class="ehuda__shade" aria-hidden="true"></span>
       <span class="ehuda__top"><span class="ehuda__sub">${esc(subj.short)}</span><span class="ehuda__rar">${locked ? '？' : d.rarity}</span></span>
-      <span class="ehuda__glyphwrap"><span class="ehuda__glyph">${esc(glyph)}</span></span>
-      <span class="ehuda__name">${esc(name)}</span>
-      <span class="ehuda__foot">${foot}</span>
-      ${crackBadge}
+      ${(own && inDeck && !opts.lg && !opts.noDeckMark) ? '<span class="ehuda__deckmark">デッキ</span>' : ''}
+      ${(!locked && cracks > 0) ? `<span class="ehuda__crack">ひび${cracks}</span>` : ''}
+      <span class="ehuda__plaque">
+        <span class="ehuda__name">${esc(name)}</span>
+        <span class="ehuda__foot">${foot}</span>
+      </span>
     </${tag}>`;
   }
 
   /* ---------------- home (絵札帖) ---------------- */
   function girlState() {
-    const d = state.deposit;
     const rv = state.review.length;
-    if (notice) return { line: '期限が切れちゃった…こんどは期限内にいっしょにクリアしようね。', mood: 'sad' };
-    if (d) {
-      const rem = d.goal - d.progress;
-      const left = d.deadline - Date.now();
-      if (rem <= 1) return { line: 'あと1問で預金がぜんぶ戻るよ！あの一問、いっしょに答えよう。', mood: 'happy' };
-      if (left < 6 * 3600 * 1000) return { line: `預金の期限まであと${fmtRemain(left)}。残り${rem}問、いそごう。`, mood: 'sad' };
-      if (rem <= 3) return { line: `あと${rem}問で預金がぜんぶ戻るよ。`, mood: 'happy' };
-      return { line: `いま${d.progress}問正解。マイペースでいこうね。`, mood: 'normal' };
-    }
+    if (!state.seenTutorial) return { line: 'はじめまして。絵札をえらんで、いっしょに問題をといていこう。', mood: 'normal' };
     if (rv > 0) return { line: `ひびのついた問題が${rv}問あるよ。復習でなおしてあげて。`, mood: 'normal' };
     if (state.stones >= D.game.gacha.singleCost) return { line: `知識の石が${state.stones}個たまったよ。召喚してみる？`, mood: 'happy' };
-    if (!state.seenTutorial) return { line: 'はじめまして。まずは預金を預けて、ダンジョンへいっしょに行こう。', mood: 'normal' };
+    if (state.unlockedFloor > 1 && !state.cleared[state.unlockedFloor]) return { line: 'つぎの階の扉が開いてるよ。いってみる？', mood: 'normal' };
     return { line: 'おかえりなさい。今日もいっしょにがんばろうね。', mood: 'normal' };
   }
 
   function tutorialHTML() {
     return `<section class="tutorial" aria-label="はじめかた">
       <ol class="tutorial__steps">
-        <li><span class="tutorial__num">1</span><div><b>預金する</b>コインを預けて、正解するたびに返してもらおう。</div></li>
-        <li><span class="tutorial__num">2</span><div><b>ダンジョンへ</b>絵札をえらぶと問題が出る。正解で攻撃、まちがえると被ダメージ。</div></li>
-        <li><span class="tutorial__num">3</span><div><b>札を育てる</b>正解で石が貯まり、召喚で新しい絵札が仲間に。</div></li>
+        <li><span class="tutorial__num">1</span><div><b>絵札で出陣</b>ダンジョンで札をタップすると問題が出る。正解で攻撃、まちがえると被ダメージ。</div></li>
+        <li><span class="tutorial__num">2</span><div><b>踏破で仲間を増やす</b>階をクリアすると知識の石と新しい絵札が手に入る。</div></li>
+        <li><span class="tutorial__num">3</span><div><b>育てて組む</b>修行でレベルアップ、召喚で新しい札、デッキを組んで次の階へ。</div></li>
       </ol>
       <button type="button" class="btn btn--gold btn--block" data-action="dismiss-tutorial">わかった、はじめる</button>
     </section>`;
@@ -776,26 +675,15 @@
 
   function homeHTML() {
     const gs = girlState();
-    const d = state.deposit;
     const ownedCount = Object.keys(state.owned).length;
-    const fallback = '<div class="char-fallback"><span>絵札師の立ち絵<br>（画像をお待ち中）</span></div>';
-    const mood = CHAR[gs.mood] ? gs.mood : (CHAR.normal ? 'normal' : null);
+    const fallback = '<div class="char-fallback"><span>絵札師の立ち絵<br><small>画像をお待ち中</small></span></div>';
+    const mood = ASSETS.character[gs.mood] ? gs.mood : (ASSETS.character.normal ? 'normal' : null);
     const chars = mood
       ? `<div class="hero__char">
-          <img src="${CHAR_SRC[mood]}" alt="絵札師の女の子" onerror="this.parentNode.classList.add('is-empty');this.remove();">
+          <img src="${ASSETS.character[mood]}" alt="絵札師の女の子" onerror="this.parentNode.classList.add('is-empty');this.remove();">
           ${fallback}
         </div>`
       : `<div class="hero__char is-empty">${fallback}</div>`;
-    let depositMini;
-    if (d) {
-      const pct = Math.round(d.progress / d.goal * 100);
-      depositMini = `<button type="button" class="mini-bar" data-action="tab" data-tab="deposit">
-        <span class="mini-bar__row"><span>預け中 <b>${d.amount}</b> コイン</span><span>あと <b>${d.goal - d.progress}</b> 問</span></span>
-        <span class="bar"><span class="bar__fill" style="width:${pct}%"></span></span>
-      </button>`;
-    } else {
-      depositMini = `<button type="button" class="btn btn--sm btn--ghost" data-action="tab" data-tab="deposit">学習預金を預ける</button>`;
-    }
     const list = D.cards.filter(c => ui.filter === 'all' || c.subject === ui.filter);
     return `
       <section class="hero" aria-label="絵札師の部屋">
@@ -804,15 +692,13 @@
           <p class="hero__title">学びの絵札</p>
           <span class="hero__sub">知識のダンジョン</span>
           <div class="bubble">${esc(gs.line)}</div>
-          ${depositMini}
         </div>
         ${chars}
       </section>
-      ${notice ? `<div class="notice"><span>${esc(notice)}</span><button type="button" class="btn btn--sm btn--ghost" data-action="dismiss-notice">とじる</button></div>` : ''}
       ${!state.seenTutorial ? tutorialHTML() : ''}
       <div class="section-head"><h2>絵札帖</h2><span class="section-head__sub">所持 ${ownedCount}/${D.cards.length} ・ 札をタップで修行やデッキ編成</span></div>
       ${deckStripHTML()}
-      <div style="height:14px"></div>
+      <div style="height:16px"></div>
       ${filterChipsHTML()}
       <div class="cards-grid">${list.map((c, i) => ehudaHTML(c.id, { i })).join('')}</div>
       <p class="foot-note">問題と絵札は data/ のJSONで差し替えられます。</p>
@@ -821,6 +707,10 @@
   }
 
   /* ---------------- dungeon ---------------- */
+  function floorFoesHTML(fd) {
+    return `<span class="floor-card__foes" aria-hidden="true">${fd.rooms.map(r => `<i class="${r.boss ? 'is-boss' : ''}">${esc(r.glyph)}</i>`).join('')}</span>`;
+  }
+
   function dungeonHTML() {
     const cards = [];
     for (let f = 1; f <= state.unlockedFloor; f++) {
@@ -833,8 +723,9 @@
         <span class="floor-card__num">${f <= 5 ? `第${f}階` : '塔'}<small>${f <= 5 ? '' : `第${f}階`}</small></span>
         <span class="floor-card__body">
           <span class="floor-card__name">${esc(fd.name)}</span>
-          <span class="floor-card__meta">${themeChip}<span>${cleared ? `踏破 ${cleared}回` : '未踏破'}</span><span>報酬 コイン${fd.rewards.coins}・石${fd.rewards.stones}</span></span>
+          <span class="floor-card__meta">${themeChip}<span>${cleared ? `踏破 ${cleared}回` : '未踏破'}</span><span>報酬 石${fd.rewards.stones}</span></span>
         </span>
+        ${floorFoesHTML(fd)}
         <span class="floor-card__go">潜る</span>
       </button>`);
     }
@@ -845,6 +736,7 @@
         <span class="floor-card__name">${esc(nf.name)}</span>
         <span class="floor-card__meta"><span>いまの階を踏破すると開放</span></span>
       </span>
+      ${floorFoesHTML(nf)}
       <span class="floor-card__go">未開放</span>
     </div>`);
 
@@ -853,8 +745,9 @@
       <span class="floor-card__num">日替わり<small>1日1回</small></span>
       <span class="floor-card__body">
         <span class="floor-card__name">${esc(D.game.daily.name)}</span>
-        <span class="floor-card__meta"><span>敵 ${esc(D.game.daily.enemy.name)}</span><span>報酬 コイン${D.game.daily.rewards.coins}・石${D.game.daily.rewards.stones}</span></span>
+        <span class="floor-card__meta"><span>敵 ${esc(D.game.daily.enemy.name)}</span><span>報酬 石${D.game.daily.rewards.stones}</span></span>
       </span>
+      <span class="floor-card__foes" aria-hidden="true"><i>${esc(D.game.daily.enemy.glyph)}</i></span>
       <span class="floor-card__go">${dailyDone ? '今日は済み' : '挑む'}</span>
     </button>`;
     const rvCount = state.review.length;
@@ -864,6 +757,7 @@
         <span class="floor-card__name">${esc(D.game.review.name)}</span>
         <span class="floor-card__meta">${rvCount ? `<span>まちがえた問題 ${rvCount}問</span><span>正解するとひびが消えて札が育つ</span>` : `<span>まちがえた問題がたまると挑戦できます</span>`}</span>
       </span>
+      <span class="floor-card__foes" aria-hidden="true"><i>${esc(D.game.review.enemyGlyph)}</i></span>
       <span class="floor-card__go">${rvCount ? '挑む' : '問題なし'}</span>
     </button>`;
 
@@ -874,61 +768,6 @@
       <p class="foot-note">階ごとに得意な教科があります。同じ教科の絵札はダメージが上がります。</p>`;
   }
 
-  /* ---------------- deposit tab ---------------- */
-  function depositHTML() {
-    const d = state.deposit;
-    let top;
-    if (d) {
-      const pct = Math.round(d.progress / d.goal * 100);
-      const leftMs = d.deadline - Date.now();
-      const col = d.collateral ? cardDef(d.collateral) : null;
-      top = `<section class="deposit-panel" aria-label="預け中の学習預金">
-        <div class="deposit-panel__head">
-          <span class="deposit-panel__name">${esc(planName(d.planId))}</span>
-          <span class="deposit-panel__amount">${d.amount}<small>コインを預け中</small></span>
-        </div>
-        <div class="deposit-panel__row"><span>返還まで あと <b>${d.goal - d.progress}</b> 問</span><span>期限 <b>${fmtDateTime(d.deadline)}</b>（のこり ${fmtRemain(leftMs)}）</span></div>
-        <div class="bar"><div class="bar__fill" style="width:${pct}%"></div></div>
-        <div class="deposit-panel__grid">
-          <div class="deposit-stat">正解数<b>${d.progress} / ${d.goal} 問</b></div>
-          <div class="deposit-stat">返戻済み<b>${d.returned} コイン</b></div>
-          <div class="deposit-stat">達成ボーナス<b>+${d.bonus} コイン</b></div>
-          <div class="deposit-stat">担保ボーナス累計<b>+${d.collateralGot || 0} コイン</b></div>
-        </div>
-        <p class="deposit-panel__foot">${col
-          ? `担保の絵札：<b>${esc(col.name)}</b>（${esc(D.subjectMap[col.subject].name)}）。${esc(D.subjectMap[col.subject].name)}の問題に正解するごとに、返戻とは別に +${D.game.depositCollateralBonus} コイン。<br>`
-          : ''}期限内に目標の ${d.goal} 問に届くと、残り全額とボーナスが戻ります。届かないと残りは戻りません。</p>
-      </section>`;
-    } else {
-      top = `<div class="plan-list">` + D.game.depositPlans.map(p => {
-        const affordable = state.coins >= p.amount;
-        const per = Math.floor(p.amount / p.goal);
-        return `<section class="plan">
-          <div class="plan__head"><h3 class="plan__name">${esc(p.name)}</h3><span class="plan__amount">${p.amount}<small>コイン</small></span></div>
-          <p class="plan__desc">${esc(p.desc)}</p>
-          <ul class="plan__nums">
-            <li>目標 <b>${p.goal}問正解</b></li>
-            <li>期限 <b>${p.days}日</b></li>
-            <li>1問ごとに <b>${per}コイン</b> 戻る</li>
-            <li>達成ボーナス <b>+${p.bonus}コイン</b></li>
-          </ul>
-          <button type="button" class="btn btn--gold btn--block" data-action="open-collateral" data-plan="${p.id}" ${affordable ? '' : 'disabled'}>${affordable ? 'このプランで預ける' : `コインが足りません（あと${p.amount - state.coins}）`}</button>
-        </section>`;
-      }).join('') + `</div>`;
-    }
-    const hist = state.depositHistory.length
-      ? `<div class="section-head"><h2>これまでの預金</h2></div><ul class="history">` + state.depositHistory.slice(0, 8).map(h => `<li>
-          <span><b>${esc(h.name)}</b> ・ ${fmtDateTime(h.date)}</span>
-          <span class="${h.status === 'complete' ? 'ok' : 'ng'}">${h.status === 'complete' ? `達成 +${h.bonus}コイン` : `期限切れ ・ ${h.lost || 0}コイン没収`}</span>
-        </li>`).join('') + `</ul>`
-      : '';
-    return `<div class="section-head"><h2>学習預金</h2><span class="section-head__sub">コイン ${state.coins}</span></div>
-      ${top}
-      <p class="deposit-note"><b>学習預金のしくみ</b><br>ゲーム内コインを先に預けます。問題に正解するごとに預けた分が少しずつ戻り、期限内に目標問数に届くと全額＋ボーナスで戻ります。届かずに期限を過ぎると、残りのコインは戻りません。実際のお金は一切使いません。</p>
-      ${hist}
-      <div class="settings-row"><button type="button" class="link-btn" data-action="reset">セーブデータを消して最初から</button></div>`;
-  }
-
   /* ---------------- gacha tab ---------------- */
   function gachaHTML() {
     const g = D.game.gacha;
@@ -937,12 +776,13 @@
     const can10 = state.stones >= g.tenCost;
     return `<div class="section-head"><h2>絵札師の工房</h2><span class="section-head__sub">所持 ${ownedCount}/${D.cards.length}</span></div>
       <section class="gacha-panel">
+        <span class="gacha-panel__kanji" aria-hidden="true">召</span>
         <h3 class="gacha-panel__title">絵札召喚</h3>
         <p class="gacha-panel__sub">知識の石で、新しい絵札を召喚します。同じ絵札はレベルアップになります。</p>
         <div class="rates">
-          <span><b class="r-sr">SR</b> ${Math.round(g.rates.SR * 100)}%</span>
-          <span><b class="r-r">R</b> ${Math.round(g.rates.R * 100)}%</span>
-          <span><b class="r-n">N</b> ${Math.round(g.rates.N * 100)}%</span>
+          <span class="rate rate--sr"><b>SR</b> ${Math.round(g.rates.SR * 100)}%</span>
+          <span class="rate rate--r"><b>R</b> ${Math.round(g.rates.R * 100)}%</span>
+          <span class="rate rate--n"><b>N</b> ${Math.round(g.rates.N * 100)}%</span>
         </div>
         <div class="gacha-actions">
           <button type="button" class="btn btn--block" data-action="pull" data-n="1" ${can1 ? '' : 'disabled'}>1回召喚<span class="cost">${ICON.stone} ${g.singleCost}</span></button>
@@ -965,6 +805,9 @@
     const phpPct = Math.max(0, Math.min(100, Math.round(battle.player.hp / battle.player.maxHp * 100)));
     const comboMult = 1 + Math.min(battle.combo * g.comboStep, g.comboCap);
     const handHTML = battle.hand.map((id, i) => ehudaHTML(id, { i, noDeckMark: true, action: `data-action="play-card" data-id="${id}"` })).join('');
+    const floatHTML = battle.float
+      ? `<span class="float-num ${battle.float.crit ? 'is-crit' : ''}" aria-hidden="true">-${battle.float.amount}</span>`
+      : '';
     return `<div class="battle">
       <div class="battle__top">
         <button type="button" class="btn btn--sm btn--ghost" data-action="flee">← にげる</button>
@@ -972,6 +815,7 @@
         <div class="room-dots" aria-label="部屋 ${battle.roomIndex + 1} / ${battle.rooms.length}">${dots}</div>
       </div>
       <div class="battle__stage">
+        ${floatHTML}
         <div class="seal ${enemy.boss ? 'seal--boss' : ''} ${battle.hitFx ? 'is-hit' : ''}"><span>${esc(enemy.glyph)}</span></div>
         <div class="enemy__name">${esc(enemy.name)}</div>
         <div class="enemy__tags">${enemy.boss ? '<span class="boss-tag">ボス</span>' : ''}${themeChip}</div>
@@ -1003,10 +847,9 @@
         </div>
       </div>`;
     }
-    const res = battle.result || { coins: 0, stones: 0, card: null, firstClear: false };
+    const res = battle.result || { stones: 0, card: null, firstClear: false };
     const correct = battle.stats.correct, total = battle.stats.correct + battle.stats.wrong;
     const lines = [];
-    lines.push(`<li><span>コイン</span><b>+${res.coins}</b></li>`);
     lines.push(`<li><span>知識の石</span><b>+${res.stones}</b></li>`);
     if (res.card) {
       const def = cardDef(res.card.cardId);
@@ -1058,17 +901,10 @@
       const nextPw = own.level < D.cardsCfg.maxLevel ? cardPower(def, own.level + 1) : null;
       const need = expNeeded(own.level);
       const expPct = Math.min(100, Math.round(own.exp / need * 100));
-      const activeDep = state.deposit && state.deposit.collateral === def.id;
-      const depActive = !!state.deposit;
       const actions = [];
       actions.push(`<button type="button" class="btn btn--block ${inDeck ? '' : 'btn--gold'}" data-action="deck-toggle" data-id="${def.id}">${inDeck ? 'デッキから外す' : 'デッキに入れる'}</button>`);
       actions.push(`<button type="button" class="btn btn--block" data-action="train" data-id="${def.id}">修行する（正解で経験値+1）</button>`);
       if (cracks > 0) actions.push(`<button type="button" class="btn btn--block" data-action="review-card" data-subject="${def.subject}">${esc(subj.name)}の復習ダンジョンへ（ひび ${cracks}問）</button>`);
-      if (depActive) {
-        actions.push(activeDep
-          ? `<span class="chip chip--gold" style="align-self:flex-start">いま預金の担保中 ・ ${esc(subj.name)}に正解ごと +${D.game.depositCollateralBonus}コイン</span>`
-          : `<button type="button" class="btn btn--block" data-action="collateral-set" data-id="${def.id}">預金の担保にする</button>`);
-      }
       body = `<div class="card-detail">
           ${ehudaHTML(def.id, { lg: true, action: '', asButton: false })}
           <div class="card-detail__info">
@@ -1107,21 +943,6 @@
     </div>`;
   }
 
-  function collateralModalHTML(m) {
-    const plan = D.game.depositPlans.find(p => p.id === m.planId);
-    if (!plan) return '';
-    const ownedCards = D.cards.filter(c => state.owned[c.id]).sort((a, b) => ownedPower(b.id) - ownedPower(a.id));
-    if (!m.selected) m.selected = ownedCards[0] ? ownedCards[0].id : null;
-    const selDef = m.selected ? cardDef(m.selected) : null;
-    return `<div class="sheet" role="dialog" aria-modal="true" aria-label="預金の担保を選ぶ">
-      <div class="sheet__head"><h2 class="sheet__title">担保の絵札を選ぶ</h2><button type="button" class="icon-btn" data-action="close-modal" aria-label="とじる">×</button></div>
-      <p class="collateral-summary"><b>${esc(plan.name)}</b>：${plan.amount}コインを預けて、${plan.days}日以内に${plan.goal}問正解で全額返還＋ボーナス${plan.bonus}コイン。<br>担保に選んだ札の教科に正解すると、返戻とは別に <b>+${D.game.depositCollateralBonus}コイン</b> がもらえます。</p>
-      <div class="collateral-grid">${ownedCards.map(c => ehudaHTML(c.id, { selected: c.id === m.selected, action: `data-action="select-collateral" data-id="${c.id}"` })).join('')}</div>
-      <button type="button" class="btn btn--gold btn--block" data-action="confirm-deposit" ${m.selected ? '' : 'disabled'}>${plan.amount}コインを預ける${selDef ? `（担保：${esc(selDef.name)}）` : ''}</button>
-      <div class="sheet__close-row"><button type="button" class="btn btn--block btn--ghost" data-action="close-modal">やめる</button></div>
-    </div>`;
-  }
-
   function gachaResultHTML(m) {
     const items = m.results.map((r, i) => {
       const def = cardDef(r.cardId);
@@ -1129,7 +950,7 @@
       if (r.isNew) tag = `<span class="gacha-res__tag">新札</span>`;
       else if (r.leveled) tag = `<span class="gacha-res__tag gacha-res__tag--up">Lv.${r.newLevel}へ</span>`;
       else if (r.stonesBack) tag = `<span class="gacha-res__tag gacha-res__tag--stone">石+${r.stonesBack}</span>`;
-      return `<div class="gacha-res">${tag}${ehudaHTML(def.id, { i, asButton: false, action: '' })}</div>`;
+      return `<div class="gacha-res">${tag}${ehudaHTML(def.id, { i, asButton: false, action: '', noDeckMark: true })}</div>`;
     }).join('');
     return `<div class="sheet" role="dialog" aria-modal="true" aria-label="召喚結果">
       <div class="sheet__head"><h2 class="sheet__title">召喚結果</h2><button type="button" class="icon-btn" data-action="close-modal" aria-label="とじる">×</button></div>
@@ -1164,12 +985,6 @@
           lines.push(`<li><span>${out.crit ? '会心の一撃！' : esc(def.name) + 'の一撃'}${noteBits.length ? `（${noteBits.join('・')}）` : ''}</span><b class="plus">${out.dmg} ダメージ</b></li>`);
         }
         lines.push(`<li><span>知識の石</span><b class="plus">+1</b></li>`);
-        if (out.deposit) {
-          const d = out.deposit;
-          lines.push(`<li><span>学習預金 ${d.progress}/${d.goal}問</span><b class="plus">+${d.refund} コイン</b></li>`);
-          if (d.extra) lines.push(`<li><span>担保ボーナス</span><b class="plus">+${d.extra} コイン</b></li>`);
-          if (d.completed) lines.push(`<li><span>預金 達成！ボーナス</span><b class="plus">+${d.bonus} コイン</b></li>`);
-        }
         if (out.reviewCleared) lines.push(`<li><span>ひびが1つ消えた</span><b class="plus">復習クリア</b></li>`);
         if (m.mode === 'battle' && out.expGain) lines.push(`<li><span>絵札の経験値</span><b class="plus">+1${out.expGain.leveled ? ` → Lv.${out.expGain.newLevel}` : out.expGain.maxed ? '（最大Lv）' : ''}</b></li>`);
         if (m.mode === 'training' && out.gain) lines.push(`<li><span>絵札の経験値</span><b class="plus">+1${out.gain.leveled ? ` → Lv.${out.gain.newLevel} に上がった！` : out.gain.maxed ? '（最大Lv）' : ''}</b></li>`);
