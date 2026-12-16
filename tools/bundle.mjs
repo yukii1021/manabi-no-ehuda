@@ -54,6 +54,15 @@ if (homeManifest.bg && existsSync(path.join(root, 'assets/home', homeManifest.bg
   homeBg = await dataUri(path.join(root, 'assets/home', homeManifest.bg));
 }
 
+// ロビー・タブのアイコン（assets/icons/manifest.json）
+const icons = {};
+const iconManifest = await readJson('assets/icons/manifest.json', {});
+for (const [k, f] of Object.entries(iconManifest)) {
+  if (f && existsSync(path.join(root, 'assets/icons', f))) {
+    icons[k] = await dataUri(path.join(root, 'assets/icons', f));
+  }
+}
+
 // 1ファイル版ではファイル読み込み（loadFiles）を使わないので取り除く
 const a = js.indexOf('  async function loadFiles() {');
 let b = js.indexOf('  async function loadAssets() {');
@@ -68,6 +77,8 @@ if (la >= 0 && lb > la) {
     + "    const inline = window.__INLINE_DATA__ || {};\n"
     + "    Object.assign(ASSETS.character, inline.character || {});\n"
     + "    Object.assign(ASSETS.cardArt, inline.cardArt || {});\n"
+    + "    Object.assign(ASSETS.icons, inline.icons || {});\n"
+    + "    if (inline.homeBg) ASSETS.homeBg = inline.homeBg;\n"
     + "  }\n\n"
     + jsInline.slice(lb);
 }
@@ -79,6 +90,7 @@ const inline = `window.__INLINE_DATA__ = ${safeJson({
   game: JSON.parse(game),
   character,
   cardArt,
+  icons,
   homeBg
 })};`;
 

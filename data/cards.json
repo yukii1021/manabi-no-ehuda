@@ -17,14 +17,47 @@
       "label": "極"
     }
   },
-  "maxLevel": 10,
-  "levelPowerStep": 0.18,
+  "maxLevel": 60,
+  "levelPowerStep": 0.06,
   "evolveLevels": [
     1,
-    4,
-    7
+    11,
+    21,
+    31,
+    41,
+    51
   ],
   "cards": [
+    {
+      "id": "ja-n",
+      "name": "ことの葉の見習い",
+      "subject": "japanese",
+      "rarity": "N",
+      "glyph": "言",
+      "power": 8,
+      "flavor": "一語ずつ、言葉を集める。",
+      "hint": "国語の札"
+    },
+    {
+      "id": "ja-r",
+      "name": "語彙の騎士",
+      "subject": "japanese",
+      "rarity": "R",
+      "glyph": "語",
+      "power": 16,
+      "flavor": "正しい言葉が、刃になる。",
+      "hint": "国語の札"
+    },
+    {
+      "id": "ja-sr",
+      "name": "万葉の魔導師",
+      "subject": "japanese",
+      "rarity": "SR",
+      "glyph": "詞",
+      "power": 26,
+      "flavor": "古の歌も今の言葉も操る。",
+      "hint": "国語の札"
+    },
     {
       "id": "en-n",
       "name": "ことばの見習い",
@@ -86,34 +119,34 @@
       "hint": "数学の札"
     },
     {
-      "id": "his-n",
-      "name": "年号の見習い",
-      "subject": "history",
+      "id": "geo-n",
+      "name": "地図の見習い",
+      "subject": "geography",
       "rarity": "N",
-      "glyph": "史",
+      "glyph": "地",
       "power": 8,
-      "flavor": "昨日より前のすべてが武器。",
-      "hint": "歴史の札"
+      "flavor": "まず、足もとの地図から。",
+      "hint": "地理の札"
     },
     {
-      "id": "his-r",
-      "name": "歴史の騎士",
-      "subject": "history",
+      "id": "geo-r",
+      "name": "大陸の騎士",
+      "subject": "geography",
       "rarity": "R",
-      "glyph": "歴",
+      "glyph": "陸",
       "power": 16,
-      "flavor": "古戦場の記憶を背負う。",
-      "hint": "歴史の札"
+      "flavor": "海を渡り、山を越えて。",
+      "hint": "地理の札"
     },
     {
-      "id": "his-sr",
-      "name": "時代の語り部",
-      "subject": "history",
+      "id": "geo-sr",
+      "name": "世界の魔導師",
+      "subject": "geography",
       "rarity": "SR",
-      "glyph": "時",
+      "glyph": "世",
       "power": 26,
-      "flavor": "千年をひと息に語る。",
-      "hint": "歴史の札"
+      "flavor": "地球のすべてを一望する。",
+      "hint": "地理の札"
     },
     {
       "id": "sci-n",

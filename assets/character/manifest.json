@@ -1,1 +1,5 @@
-{}
+{
+  "normal": "girl-normal.png",
+  "happy": "girl-happy.png",
+  "sad": "girl-sad.png"
+}

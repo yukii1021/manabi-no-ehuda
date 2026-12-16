@@ -17,7 +17,7 @@
   };
 
   const D = { questions: [], qMap: {}, subjects: [], subjectMap: {}, cards: [], cardMap: {}, cardsCfg: null, game: null };
-  const ASSETS = { character: {}, cardArt: {}, homeBg: null };
+  const ASSETS = { character: {}, cardArt: {}, homeBg: null, icons: {} };
   let state = null;
   let battle = null;
   let view = 'home';
@@ -75,6 +75,7 @@
     if (inline) {
       Object.assign(ASSETS.character, inline.character || {});
       Object.assign(ASSETS.cardArt, inline.cardArt || {});
+      Object.assign(ASSETS.icons, inline.icons || {});
       if (inline.homeBg) ASSETS.homeBg = inline.homeBg;
       return;
     }
@@ -94,6 +95,10 @@
       const m = await fetch('assets/home/manifest.json').then(r => r.ok ? r.json() : {});
       if (m && m.bg) ASSETS.homeBg = `assets/home/${m.bg}`;
     } catch (e) { /* no home bg yet */ }
+    try {
+      const m = await fetch('assets/icons/manifest.json').then(r => r.ok ? r.json() : {});
+      Object.entries(m || {}).forEach(([k, f]) => { if (f) ASSETS.icons[k] = `assets/icons/${f}`; });
+    } catch (e) { /* no icons yet */ }
   }
 
   function setupData(q, c, g) {
@@ -125,6 +130,10 @@
           const base = defaultState();
           state = Object.assign(base, s, { v: 2 });
           delete state.coins; delete state.deposit; delete state.depositHistory;
+          if (Array.isArray(state.review)) {
+            const known = new Set(D.questions.map(q => q.id));
+            state.review = state.review.filter(id => known.has(id));
+          }
           return;
         }
       }
@@ -135,12 +144,17 @@
 
   /* ---------------- game helpers ---------------- */
   function cardDef(id) { return D.cardMap[id]; }
+  function ownLevelOf(id) { return state.owned[id] ? state.owned[id].level : 1; }
   function cardPower(def, level) { return Math.round(def.power * (1 + D.cardsCfg.levelPowerStep * (level - 1))); }
   function ownedPower(id) { const def = cardDef(id); const own = state.owned[id]; return own ? cardPower(def, own.level) : 0; }
   function deckMax() { return D.game.start.deckBonusSlots; }
   function subjectSetComplete(subject) { return D.cards.filter(c => c.subject === subject).every(c => !!state.owned[c.id]); }
   function cracksOfSubject(subject) { return state.review.filter(id => D.qMap[id] && D.qMap[id].subject === subject).length; }
-  function expNeeded(level) { return level + 1; }
+  function expNeeded(level) { return Math.max(1, Math.ceil(level / 10)); }
+  function difficultyOfLevel(level) {
+    const maxD = D.questions.reduce((m, q) => Math.max(m, q.difficulty || 1), 1);
+    return Math.min(maxD, Math.max(1, Math.ceil((level || 1) / 10)));
+  }
 
   function artStageOf(level) {
     const levels = D.cardsCfg.evolveLevels || [1];
@@ -179,9 +193,19 @@
     return r;
   }
 
-  function pickQuestionForSubject(subject, used) {
-    let pool = D.questions.filter(q => q.subject === subject && !used.has(q.id));
+  function pickQuestionForSubject(subject, used, level) {
+    const d = difficultyOfLevel(level || 1);
+    let pool = D.questions.filter(q => q.subject === subject && (q.difficulty || 1) === d && !used.has(q.id));
+    if (!pool.length) pool = D.questions.filter(q => q.subject === subject && (q.difficulty || 1) === d);
+    if (!pool.length) {
+      // その難易度帯に問題が無い場合は、近い難易度から選ぶ
+      const all = D.questions.filter(q => q.subject === subject);
+      const best = all.reduce((m, q) => Math.min(m, Math.abs((q.difficulty || 1) - d)), 99);
+      pool = all.filter(q => Math.abs((q.difficulty || 1) - d) === best);
+    }
     if (!pool.length) { used.clear(); pool = D.questions.filter(q => q.subject === subject); }
+    const fresh = pool.filter(q => !used.has(q.id));
+    if (fresh.length) pool = fresh; else used.clear();
     const q = pick(pool);
     used.add(q.id);
     return q;
@@ -316,7 +340,7 @@
     const def = cardDef(cardId);
     let q;
     if (battle.reviewQueue && battle.reviewQueue.length) q = D.qMap[battle.reviewQueue.pop()];
-    else q = pickQuestionForSubject(def.subject, battle.usedQuestions);
+    else q = pickQuestionForSubject(def.subject, battle.usedQuestions, ownLevelOf(cardId));
     battle.phase = 'question';
     battle.float = null;
     modal = { type: 'question', mode: 'battle', cardId, q, chosen: null, outcome: null };
@@ -346,8 +370,7 @@
         battle.combo += 1;
         battle.stats.correct += 1;
         const rc = applyCorrect(q);
-        let expGain = null;
-        if (rc.reviewCleared) expGain = gainExp(m.cardId);
+        const expGain = gainExp(m.cardId);
         battle.pendingFloat = { amount: dmg, crit };
         m.outcome = { correct: true, dmg, crit, themeHit, setHit, reviewCleared: rc.reviewCleared, expGain };
       } else {
@@ -477,7 +500,7 @@
   function startTraining(cardId) {
     if (!state.owned[cardId]) return;
     const def = cardDef(cardId);
-    const q = pickQuestionForSubject(def.subject, new Set());
+    const q = pickQuestionForSubject(def.subject, new Set(), ownLevelOf(cardId));
     modal = { type: 'question', mode: 'training', cardId, q, chosen: null, outcome: null };
     render();
   }
@@ -589,6 +612,19 @@
     modalEl.innerHTML = `<div class="modal-backdrop" data-action="backdrop">${html}</div>`;
   }
 
+  function assetIcon(name) { return ASSETS.icons[name] || null; }
+  function tabIconHTML(kind, label) {
+    if (kind === 'home' && ASSETS.character.normal) return `<img class="tab__img" src="${ASSETS.character.normal}" alt="">`;
+    const map = { home: null, cards: 'cards', dungeon: 'dungeon', gacha: 'summon' };
+    const src = assetIcon(map[kind]);
+    return src ? `<img class="tab__img" src="${src}" alt="">` : ICON[kind];
+  }
+  function lobbyIconHTML(name, glyph, label, attrs) {
+    const src = assetIcon(name);
+    const inner = src ? `<img src="${src}" alt="">` : esc(glyph);
+    return `<button type="button" class="lobby-icon" ${attrs}><span class="lobby-icon__b ${src ? 'has-img' : ''}">${inner}</span><span class="lobby-icon__l">${esc(label)}</span></button>`;
+  }
+
   function headerHTML() {
     return `<header class="app-header">
       <div class="brand">
@@ -604,7 +640,7 @@
   function tabbarHTML() {
     const tabs = [['home', 'ホーム', ICON.home], ['cards', '絵札帖', ICON.cards], ['dungeon', 'ダンジョン', ICON.dungeon], ['gacha', '召喚', ICON.gacha]];
     return `<nav class="tabbar" aria-label="メインメニュー"><div class="tabbar__inner">` +
-      tabs.map(([id, label, icon]) => `<button type="button" class="tab ${view === id ? 'is-active' : ''}" data-action="tab" data-tab="${id}" ${view === id ? 'aria-current="page"' : ''}>${icon}<span>${label}</span></button>`).join('') +
+      tabs.map(([id, label, icon]) => `<button type="button" class="tab ${view === id ? 'is-active' : ''}" data-action="tab" data-tab="${id}" ${view === id ? 'aria-current="page"' : ''}>${tabIconHTML(id, label)}<span>${label}</span></button>`).join('') +
       `</div></nav>`;
   }
 
@@ -618,6 +654,7 @@
     const cracks = cracksOfSubject(d.subject);
     const art = cardArtOf(d, own ? own.level : 1);
     const classes = ['ehuda', 'ehuda--' + d.rarity.toLowerCase(), 'sub-' + d.subject];
+    if (own) classes.push('stage-' + (artStageOf(own.level) + 1));
     if (art) classes.push('has-art');
     if (locked) classes.push('is-locked');
     if (own && inDeck && !opts.noDeckMark && !opts.lg) classes.push('is-in-deck');
@@ -641,6 +678,7 @@
       <span class="ehuda__top"><span class="ehuda__sub">${esc(subj.short)}</span><span class="ehuda__rar">${locked ? '？' : d.rarity}</span></span>
       ${(own && inDeck && !opts.lg && !opts.noDeckMark) ? '<span class="ehuda__deckmark">デッキ</span>' : ''}
       ${(!locked && cracks > 0) ? `<span class="ehuda__crack">ひび${cracks}</span>` : ''}
+      ${own ? `<span class="ehuda__stage">姿${artStageOf(own.level) + 1}/${(D.cardsCfg.evolveLevels || [1]).length}</span>` : ''}
       <span class="ehuda__plaque">
         <span class="ehuda__name">${esc(name)}</span>
         <span class="ehuda__foot">${foot}</span>
@@ -664,7 +702,7 @@
       <ol class="tutorial__steps">
         <li><span class="tutorial__num">1</span><div><b>絵札で出陣</b>ダンジョンで札をタップすると問題が出る。正解で攻撃、まちがえると被ダメージ。</div></li>
         <li><span class="tutorial__num">2</span><div><b>踏破で仲間を増やす</b>階をクリアすると知識の石と新しい絵札が手に入る。</div></li>
-        <li><span class="tutorial__num">3</span><div><b>育てて組む</b>修行でレベルアップ（Lv.4・Lv.7で姿が変化）、召喚で新しい札、デッキを組んで次の階へ。</div></li>
+        <li><span class="tutorial__num">3</span><div><b>育てて組む</b>正解で経験値が入り、最大Lv.60まで強化。10レベルごとに姿が変わり、出題の難易度も上がる。デッキを組んで次の階へ。</div></li>
       </ol>
       <button type="button" class="btn btn--gold btn--block" data-action="dismiss-tutorial">わかった、はじめる</button>
     </div>`;
@@ -735,14 +773,14 @@
         </button>
       </div>
       <div class="lobby__side lobby__side--left">
-        <button type="button" class="lobby-icon" data-action="tab" data-tab="dungeon"><span class="lobby-icon__b">塔</span><span class="lobby-icon__l">ダンジョン</span></button>
-        <button type="button" class="lobby-icon" data-action="start-review" ${rv === 0 ? 'disabled' : ''}><span class="lobby-icon__b">復${rv > 0 ? `<span class="lobby-icon__badge">${rv}</span>` : ''}</span><span class="lobby-icon__l">復習</span></button>
-        <button type="button" class="lobby-icon" data-action="start-daily" ${dailyDone ? 'disabled' : ''}><span class="lobby-icon__b">日</span><span class="lobby-icon__l">${dailyDone ? '日替わり済み' : '日替わり'}</span></button>
+        ${lobbyIconHTML('dungeon', '塔', 'ダンジョン', 'data-action="tab" data-tab="dungeon"')}
+        ${lobbyIconHTML('review', '復', '復習', `data-action="start-review" ${rv === 0 ? 'disabled' : ''}`).replace('</span><span class="lobby-icon__l">', (rv > 0 ? `<span class="lobby-icon__badge">${rv}</span></span><span class="lobby-icon__l">` : '</span><span class="lobby-icon__l">'))}
+        ${lobbyIconHTML('daily', '日', dailyDone ? '日替わり済み' : '日替わり', `data-action="start-daily" ${dailyDone ? 'disabled' : ''}`)}
       </div>
       <div class="lobby__side lobby__side--right">
-        <button type="button" class="lobby-icon" data-action="tab" data-tab="cards"><span class="lobby-icon__b">札</span><span class="lobby-icon__l">絵札帖</span></button>
-        <button type="button" class="lobby-icon" data-action="open-deck"><span class="lobby-icon__b">組</span><span class="lobby-icon__l">デッキ</span></button>
-        <button type="button" class="lobby-icon" data-action="tab" data-tab="gacha"><span class="lobby-icon__b">召</span><span class="lobby-icon__l">召喚</span></button>
+        ${lobbyIconHTML('cards', '札', '絵札帖', 'data-action="tab" data-tab="cards"')}
+        ${lobbyIconHTML('deck', '組', 'デッキ', 'data-action="open-deck"')}
+        ${lobbyIconHTML('summon', '召', '召喚', 'data-action="tab" data-tab="gacha"')}
       </div>
       <div class="lobby__char ${mood ? '' : 'is-empty'}">${charHTML}</div>
       <div class="lobby__bubble"><span class="lobby__bubble-name">絵札師</span><p>${esc(gs.line)}</p></div>
@@ -768,14 +806,15 @@
 
   function dungeonHTML() {
     const cards = [];
+    const fixedFloors = D.game.floors.length;
     for (let f = 1; f <= state.unlockedFloor; f++) {
       const fd = floorDef(f);
       const cleared = state.cleared[f] || 0;
       const themeChip = fd.theme
         ? `<span class="chip sub-${fd.theme}">${esc(D.subjectMap[fd.theme].name)}の札 +${Math.round(D.game.player.themeBonus * 100)}%</span>`
-        : `<span class="chip chip--plain">5教科ミックス</span>`;
+        : `<span class="chip chip--plain">6教科ミックス</span>`;
       cards.push(`<button type="button" class="floor-card" data-action="start-floor" data-floor="${f}">
-        <span class="floor-card__num">${f <= 5 ? `第${f}階` : '塔'}<small>${f <= 5 ? '' : `第${f}階`}</small></span>
+        <span class="floor-card__num">${f <= fixedFloors ? `第${f}階` : '塔'}<small>${f <= fixedFloors ? '' : `第${f}階`}</small></span>
         <span class="floor-card__body">
           <span class="floor-card__name">${esc(fd.name)}</span>
           <span class="floor-card__meta">${themeChip}<span>${cleared ? `踏破 ${cleared}回` : '未踏破'}</span><span>報酬 石${fd.rewards.stones}</span></span>
@@ -786,7 +825,7 @@
     }
     const nf = floorDef(state.unlockedFloor + 1);
     cards.push(`<div class="floor-card is-locked">
-      <span class="floor-card__num">${state.unlockedFloor + 1 <= 5 ? `第${state.unlockedFloor + 1}階` : '塔'}<small>${state.unlockedFloor + 1 <= 5 ? '' : `第${state.unlockedFloor + 1}階`}</small></span>
+      <span class="floor-card__num">${state.unlockedFloor + 1 <= fixedFloors ? `第${state.unlockedFloor + 1}階` : '塔'}<small>${state.unlockedFloor + 1 <= fixedFloors ? '' : `第${state.unlockedFloor + 1}階`}</small></span>
       <span class="floor-card__body">
         <span class="floor-card__name">${esc(nf.name)}</span>
         <span class="floor-card__meta"><span>いまの階を踏破すると開放</span></span>
@@ -863,6 +902,11 @@
     const floatHTML = battle.float
       ? `<span class="float-num ${battle.float.crit ? 'is-crit' : ''}" aria-hidden="true">-${battle.float.amount}</span>`
       : '';
+    const stageBg = ASSETS.homeBg ? `<div class="battle__backdrop" style="background-image:url('${ASSETS.homeBg}')" aria-hidden="true"></div>` : '';
+    const monsterNames = ['monster-goblin', 'monster-slime', 'monster-ghost', 'monster-dragon', 'monster-mage'];
+    const monsterKey = enemy.boss ? 'monster-boss' : monsterNames[(battle.roomIndex + (battle.floor || 1)) % monsterNames.length];
+    const monsterImg = assetIcon(monsterKey);
+    const sealInner = monsterImg ? `<img class="seal__img" src="${monsterImg}" alt="">` : `<span>${esc(enemy.glyph)}</span>`;
     return `<div class="battle">
       <div class="battle__top">
         <button type="button" class="btn btn--sm btn--ghost" data-action="flee">← にげる</button>
@@ -870,8 +914,9 @@
         <div class="room-dots" aria-label="部屋 ${battle.roomIndex + 1} / ${battle.rooms.length}">${dots}</div>
       </div>
       <div class="battle__stage">
+        ${stageBg}
         ${floatHTML}
-        <div class="seal ${enemy.boss ? 'seal--boss' : ''} ${battle.hitFx ? 'is-hit' : ''}"><span>${esc(enemy.glyph)}</span></div>
+        <div class="seal ${enemy.boss ? 'seal--boss' : ''} ${monsterImg ? 'seal--art' : ''} ${battle.hitFx ? 'is-hit' : ''}">${sealInner}</div>
         <div class="enemy__name">${esc(enemy.name)}</div>
         <div class="enemy__tags">${enemy.boss ? '<span class="boss-tag">ボス</span>' : ''}${themeChip}</div>
         <div class="hpwrap">
@@ -959,6 +1004,7 @@
       const stages = D.cardsCfg.evolveLevels || [1];
       const stageIdx = artStageOf(own.level);
       const nextStageLv = stages[stageIdx + 1];
+      const diffNow = difficultyOfLevel(own.level);
       const actions = [];
       actions.push(`<button type="button" class="btn btn--block ${inDeck ? '' : 'btn--gold'}" data-action="deck-toggle" data-id="${def.id}">${inDeck ? 'デッキから外す' : 'デッキに入れる'}</button>`);
       actions.push(`<button type="button" class="btn btn--block" data-action="train" data-id="${def.id}">修行する（正解で経験値+1）</button>`);
@@ -975,7 +1021,7 @@
             <p class="card-detail__flavor">${esc(def.flavor)}</p>
             <div class="card-detail__note">攻撃力 <b style="color:var(--gold-strong)">${pw}</b>${nextPw ? `（次のLvで ${nextPw}）` : '（最大Lv）'} ・ Lv.${own.level}/${D.cardsCfg.maxLevel}</div>
             <div class="exp-row"><span>経験値 ${own.exp}/${need}</span><div class="bar"><div class="bar__fill" style="width:${expPct}%"></div></div></div>
-            <p class="card-detail__note">${setDone ? `図鑑コンプ（${esc(subj.name)}の3枚）達成：この教科の絵札の攻撃 +${Math.round(D.game.player.setBonus * 100)}%` : `${esc(subj.name)}の札を3枚集めると図鑑コンプで攻撃 +${Math.round(D.game.player.setBonus * 100)}%`}${cracks ? ` ・ ひび ${cracks}問` : ''}<br>${nextStageLv ? `進化 ${stageIdx + 1}/${stages.length} ・ Lv.${nextStageLv} で姿が変わる` : `進化 ${stageIdx + 1}/${stages.length} ・ 最終形態`}</p>
+            <p class="card-detail__note">${setDone ? `図鑑コンプ（${esc(subj.name)}の3枚）達成：この教科の絵札の攻撃 +${Math.round(D.game.player.setBonus * 100)}%` : `${esc(subj.name)}の札を3枚集めると図鑑コンプで攻撃 +${Math.round(D.game.player.setBonus * 100)}%`}${cracks ? ` ・ ひび ${cracks}問` : ''}<br>${nextStageLv ? `姿 ${stageIdx + 1}/${stages.length} ・ Lv.${nextStageLv} で姿が変わる` : `姿 ${stageIdx + 1}/${stages.length} ・ 最終形態`}<br>出題難易度 ${diffNow}/6（Lv.${(diffNow - 1) * 10 + 1}〜${diffNow * 10}）</p>
           </div>
         </div>
         <div class="action-stack">${actions.join('')}</div>
@@ -1061,7 +1107,7 @@
     return `<div class="sheet" role="dialog" aria-modal="true" aria-label="問題">
       <div class="qhead">
         <span class="chip sub-${q.subject}">${esc(subj.name)}</span>
-        <span class="qhead__card">${m.mode === 'battle' ? `${esc(def.name)}の問い` : `${esc(def.name)}の修行`}</span>
+        <span class="qhead__card">${m.mode === 'battle' ? `${esc(def.name)}の問い` : `${esc(def.name)}の修行`}</span><span class="chip chip--plain">難易度 ${q.difficulty || 1}/6</span>
         ${!answered ? `<button type="button" class="icon-btn" style="margin-left:auto" data-action="close-modal" aria-label="とじる">×</button>` : ''}
       </div>
       <p class="qtext">${esc(q.q)}</p>

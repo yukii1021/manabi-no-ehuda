@@ -14,12 +14,14 @@
     "owned": {
       "en-n": 1,
       "math-n": 1,
-      "sci-n": 1
+      "sci-n": 1,
+      "ja-n": 1
     },
     "deck": [
       "en-n",
       "math-n",
-      "sci-n"
+      "sci-n",
+      "ja-n"
     ],
     "deckBonusSlots": 4
   },
@@ -96,24 +98,24 @@
     },
     {
       "floor": 3,
-      "name": "年表の書庫",
-      "theme": "history",
+      "name": "地図の回廊",
+      "theme": "geography",
       "rooms": [
         {
-          "name": "年号の虫",
-          "glyph": "虫",
+          "name": "等高線の精",
+          "glyph": "図",
           "hp": 28,
           "atk": 8
         },
         {
-          "name": "古戦場の騎士",
-          "glyph": "騎",
+          "name": "気候の旅人",
+          "glyph": "風",
           "hp": 30,
           "atk": 8
         },
         {
-          "name": "歴史の語り部",
-          "glyph": "史",
+          "name": "大陸の番人",
+          "glyph": "陸",
           "hp": 50,
           "atk": 10,
           "boss": true
@@ -122,7 +124,7 @@
       "rewards": {
         "stones": 8
       },
-      "firstClearCard": "his-r"
+      "firstClearCard": "geo-r"
     },
     {
       "floor": 4,
@@ -183,10 +185,40 @@
         "stones": 10
       },
       "firstClearCard": "it-sr"
+    },
+    {
+      "floor": 6,
+      "name": "ことばの書庫",
+      "theme": "japanese",
+      "rooms": [
+        {
+          "name": "ことばの番人",
+          "glyph": "言",
+          "hp": 48,
+          "atk": 11
+        },
+        {
+          "name": "歌の精",
+          "glyph": "歌",
+          "hp": 50,
+          "atk": 11
+        },
+        {
+          "name": "語彙の主",
+          "glyph": "語",
+          "hp": 78,
+          "atk": 13,
+          "boss": true
+        }
+      ],
+      "rewards": {
+        "stones": 11
+      },
+      "firstClearCard": "ja-r"
     }
   ],
   "tower": {
-    "startFloor": 6,
+    "startFloor": 7,
     "namePattern": "知識の塔",
     "rooms": [
       {

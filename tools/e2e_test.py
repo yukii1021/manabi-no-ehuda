@@ -86,9 +86,9 @@ def main():
 
         # 絵札帖
         goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
-        assert pg.locator(".cards-grid .ehuda").count() == 15
+        assert pg.locator(".cards-grid .ehuda").count() == 18
         shot(pg, "02-cards.png")
-        results.append("絵札帖 OK（絵札15枚が並ぶ）")
+        results.append("絵札帖 OK（絵札18枚が並ぶ・全カードにイラスト）")
 
         # ホームの「つぎの挑戦」から第1階へ
         goto_tab(pg, "home"); pg.wait_for_selector(".quest")
@@ -111,17 +111,16 @@ def main():
         pg.click('[data-action="go-dungeon"]'); pg.wait_for_selector(".floor-list")
         shot(pg, "03-dungeon.png")
 
-        # 絵札の修行（2回正解で Lv.2、さらに Lv.4 で姿が変わる）
+        # 絵札の修行（1回正解で Lv.2、Lv.10→11 で姿が変わる）
         goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
         pg.click('.cards-grid [data-action="open-card"][data-id="en-r"]'); pg.wait_for_selector(".card-detail")
         shot(pg, "08-card-detail.png")
-        for _ in range(2):
-            pg.click('[data-action="train"]'); pg.wait_for_selector(".qtext")
-            answer(pg, True); pg.click('[data-action="continue-question"]'); pg.wait_for_selector(".card-detail")
+        pg.click('[data-action="train"]'); pg.wait_for_selector(".qtext")
+        answer(pg, True); pg.click('[data-action="continue-question"]'); pg.wait_for_selector(".card-detail")
         assert state(pg)["owned"]["en-r"]["level"] == 2
         pg.click('.sheet [data-action="close-modal"]'); pg.wait_for_selector(".cards-grid")
-        # Lv.3・経験値3の状態にしてから修行 → Lv.4 で進化
-        pg.evaluate("(() => { const s = JSON.parse(localStorage.getItem('manabi-ehuda-v2')); s.owned['en-r'].level = 3; s.owned['en-r'].exp = 3; localStorage.setItem('manabi-ehuda-v2', JSON.stringify(s)); })()")
+        # Lv.10・経験値1の状態にしてから修行 → Lv.11 で姿が変わる
+        pg.evaluate("(() => { const s = JSON.parse(localStorage.getItem('manabi-ehuda-v2')); s.owned['en-r'].level = 10; s.owned['en-r'].exp = 1; localStorage.setItem('manabi-ehuda-v2', JSON.stringify(s)); })()")
         pg.reload(wait_until="networkidle"); pg.wait_for_selector(".lobby")
         goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
         pg.click('.cards-grid [data-action="open-card"][data-id="en-r"]'); pg.wait_for_selector(".card-detail")
@@ -130,17 +129,18 @@ def main():
         assert "姿が変わった" in pg.locator(".feedback").inner_text()
         shot(pg, "08b-evolve.png")
         pg.click('[data-action="continue-question"]'); pg.wait_for_selector(".card-detail")
-        assert state(pg)["owned"]["en-r"]["level"] == 4
+        assert state(pg)["owned"]["en-r"]["level"] == 11
         pg.click('.sheet [data-action="close-modal"]'); pg.wait_for_selector(".cards-grid")
-        results.append("修行 OK（Lv.2 にレベルアップ、Lv.4 で姿が変わる演出を確認）")
+        results.append("修行 OK（Lv.2 にレベルアップ、Lv.11 で姿が変わる演出を確認）")
 
         # デッキ編成
         pg.click('[data-action="open-deck"]'); pg.wait_for_selector(".deck-grid")
         shot(pg, "09-deck.png")
+        pg.click('.deck-grid [data-action="deck-toggle"][data-id="en-n"]')
         pg.click('.deck-grid [data-action="deck-toggle"][data-id="en-r"]')
         assert "en-r" in state(pg)["deck"]
         pg.click('.sheet .icon-btn[data-action="close-modal"]'); pg.wait_for_selector(".cards-grid")
-        results.append("デッキ編成 OK（4枚目に『綴りの騎士』を追加）")
+        results.append("デッキ編成 OK（入れ替えで『綴りの騎士』を追加）")
 
         # 召喚（10連・SR以上1枚確定を確認）
         pg.evaluate("(() => { const s = JSON.parse(localStorage.getItem('manabi-ehuda-v2')); s.stones = 100; localStorage.setItem('manabi-ehuda-v2', JSON.stringify(s)); })()")
