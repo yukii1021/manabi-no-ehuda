@@ -26,6 +26,11 @@ if (existsSync(charDir)) {
   }
 }
 
+// 1ファイル版ではファイル読み込み（loadFiles）を使わないので取り除く
+const a = js.indexOf('  async function loadFiles() {');
+const b = js.indexOf('  function setupData(q, c, g) {');
+const jsInline = (a >= 0 && b > a) ? js.slice(0, a) + "  async function loadFiles() { throw new Error('inline data only'); }\n\n" + js.slice(b) : js;
+
 const safeJson = (obj) => JSON.stringify(obj).replace(/<\/script/gi, '<\\/script');
 
 const inline = `window.__INLINE_DATA__ = ${safeJson({
@@ -41,7 +46,7 @@ const favicon = existsSync(path.join(root, 'assets/favicon.svg'))
 
 let out = html
   .replace(/<link rel="stylesheet" href="css\/style\.css">/, `<style>\n${css}\n</style>`)
-  .replace('<script src="js/app.js"></script>', `<script>\n${inline}\n</script>\n<script>\n${js}\n</script>`);
+  .replace('<script src="js/app.js"></script>', `<script>\n${inline}\n</script>\n<script>\n${jsInline}\n</script>`);
 if (favicon) out = out.replace('href="assets/favicon.svg"', `href="${favicon}"`);
 
 await mkdir(path.join(root, 'dist'), { recursive: true });

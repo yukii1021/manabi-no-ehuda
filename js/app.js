@@ -62,12 +62,8 @@
         const d = window.__INLINE_DATA__;
         setupData(d.questions, d.cards, d.game);
       } else {
-        const [q, c, g] = await Promise.all([
-          fetch('data/questions.json').then(r => { if (!r.ok) throw new Error('questions'); return r.json(); }),
-          fetch('data/cards.json').then(r => { if (!r.ok) throw new Error('cards'); return r.json(); }),
-          fetch('data/game.json').then(r => { if (!r.ok) throw new Error('game'); return r.json(); })
-        ]);
-        setupData(q, c, g);
+        const d = await loadFiles();
+        setupData(d.q, d.c, d.g);
       }
     } catch (err) {
       appEl.innerHTML = '<div class="loading"><p>問題データを読み込めませんでした。<br>このページは HTTP サーバー経由で開いてください（例: <code>python3 -m http.server</code>）。<br>GitHub Pages ではそのまま動きます。</p></div>';
@@ -96,6 +92,15 @@
         CHAR[m] = r.ok;
       } catch (e) { CHAR[m] = false; }
     }));
+  }
+
+  async function loadFiles() {
+    const [q, c, g] = await Promise.all([
+      fetch('data/questions.json').then(r => { if (!r.ok) throw new Error('questions'); return r.json(); }),
+      fetch('data/cards.json').then(r => { if (!r.ok) throw new Error('cards'); return r.json(); }),
+      fetch('data/game.json').then(r => { if (!r.ok) throw new Error('game'); return r.json(); })
+    ]);
+    return { q, c, g };
   }
 
   function setupData(q, c, g) {

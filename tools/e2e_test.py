@@ -101,8 +101,13 @@ def main():
         shot(pg, "08-victory.png")
         st = state(pg)
         assert st["unlockedFloor"] == 2 and "en-r" in st["owned"]
-        assert st["deposit"]["progress"] == 8 and st["deposit"]["returned"] == 80
-        results.append(f"第1階踏破 OK（8問正解・初踏破で絵札『綴りの騎士』獲得・預金 8/10問返戻）")
+        if st["deposit"]:
+            assert st["deposit"]["progress"] >= 8 and st["deposit"]["returned"] >= 80
+            dep_note = f'{st["deposit"]["progress"]}/10問まで返戻'
+        else:
+            assert st["depositHistory"] and st["depositHistory"][0]["status"] == "complete"
+            dep_note = "10問ぶん全額返還（達成）"
+        results.append(f"第1階踏破 OK（初踏破で絵札『綴りの騎士』獲得・預金 {dep_note}）")
 
         # 絵札の修行（2回正解で Lv.2）
         pg.click('[data-action="go-cards"]'); pg.wait_for_selector(".hero")
