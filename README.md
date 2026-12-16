@@ -184,7 +184,7 @@ node tools/import_images.mjs && node tools/bundle.mjs && git add -A && git commi
 
 - `answer` は `choices` の正解の位置（0始まり）
 - `id` は問題ごとに一意。復習や正答率の記録は `id` で保存されます
-- `difficulty` は 1〜6。絵札のレベル帯に対応します（1＝Lv.1〜10、2＝Lv.11〜20、…、6＝Lv.51〜60）。レベル帯に問題が無い場合は近い難易度から選ばれます
+- `difficulty` は 1〜6。Nの札は1〜2、Rの札は3〜4、SRの札は5〜6の問題から出題されます（同じレア度でもLv.31以上は上の値）。該当が無い場合は近い難易度から選ばれます
 - 科目を増やすには `subjects` に追加し、`cards.json` にその `subject` の絵札、`css/style.css` に配色 `--sub`（`.sub-<id>`）を追加します
 
 ### `data/cards.json` — 絵札
