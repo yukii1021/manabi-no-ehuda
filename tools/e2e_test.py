@@ -105,7 +105,7 @@ def main():
         st = state(pg)
         assert st["unlockedFloor"] == 2 and "en-r" in st["owned"]
         assert st["stones"] >= 6
-        results.append("第1階踏破 OK（ホームのつぎの挑戦から出陣・初踏破で絵札『綴りの騎士』獲得）")
+        results.append("第1階踏破 OK（ホームのつぎの挑戦から出陣・初踏破で絵札『ディケンズ』獲得）")
 
         # ダンジョン画面
         pg.click('[data-action="go-dungeon"]'); pg.wait_for_selector(".floor-list")
@@ -129,7 +129,7 @@ def main():
         pg.click('.deck-grid [data-action="deck-toggle"][data-id="en-r"]')
         assert "en-r" in state(pg)["deck"]
         pg.click('.sheet .icon-btn[data-action="close-modal"]'); pg.wait_for_selector(".cards-grid")
-        results.append("デッキ編成 OK（入れ替えで『綴りの騎士』を追加）")
+        results.append("デッキ編成 OK（入れ替えで『ディケンズ』を追加）")
 
         # 召喚（10連・SR以上1枚確定を確認）
         pg.evaluate("(() => { const s = JSON.parse(localStorage.getItem('manabi-ehuda-v2')); s.stones = 100; localStorage.setItem('manabi-ehuda-v2', JSON.stringify(s)); })()")

@@ -669,20 +669,25 @@
     const label = locked ? `${d.hint}（未所持）` : `${d.name} Lv.${own.level} 攻撃力${cardPower(d, own.level)}`;
     if (isBtn) attrs.push(`aria-label="${esc(label)}"`);
     const name = locked ? d.hint : d.name;
-    const foot = locked ? '未所持' : `Lv.${own.level} ・ 攻${cardPower(d, own.level)}`;
+    const pw = own ? cardPower(d, own.level) : null;
+    const stars = '★'.repeat(d.rarity === 'SR' ? 3 : d.rarity === 'R' ? 2 : 1);
     const artHTML = art
       ? `<img src="${art}" alt="" loading="lazy">`
       : `<span class="ehuda__medallion"><span class="ehuda__glyph">${esc(locked ? '？' : d.glyph)}</span></span>`;
     return `<${tag} class="${classes.join(' ')}" ${attrs.join(' ')}>
       <span class="ehuda__art" aria-hidden="true">${artHTML}</span>
       <span class="ehuda__shade" aria-hidden="true"></span>
-      <span class="ehuda__top"><span class="ehuda__sub">${esc(subj.short)}</span><span class="ehuda__rar">${locked ? '？' : d.rarity}</span></span>
+      <span class="ehuda__ribbon" aria-hidden="true">${locked ? '☆' : stars}</span>
+      <span class="ehuda__badge sub-${d.subject}" aria-hidden="true"><i>${esc(subj.short)}</i></span>
+      <span class="ehuda__rar">${locked ? '？' : d.rarity}</span>
       ${(own && inDeck && !opts.lg && !opts.noDeckMark) ? '<span class="ehuda__deckmark">デッキ</span>' : ''}
       ${(!locked && cracks > 0) ? `<span class="ehuda__crack">ひび${cracks}</span>` : ''}
-      <span class="ehuda__plaque">
-        <span class="ehuda__name">${esc(name)}</span>
-        <span class="ehuda__foot">${foot}</span>
-      </span>
+      <span class="ehuda__plaque"><span class="ehuda__name">${esc(name)}</span></span>
+      ${own ? `<span class="ehuda__emblem" aria-hidden="true">${esc(d.glyph)}</span>
+      <span class="ehuda__stats" aria-hidden="true">
+        <span class="ehuda__stat ehuda__stat--atk"><small>攻</small><b>${pw}</b></span>
+        <span class="ehuda__stat ehuda__stat--lv"><small>Lv</small><b>${own.level}</b></span>
+      </span>` : ''}
     </${tag}>`;
   }
 
@@ -790,7 +795,7 @@
   function cardsHTML() {
     const ownedCount = Object.keys(state.owned).length;
     const list = D.cards.filter(c => ui.filter === 'all' || c.subject === ui.filter);
-    return `<div class="section-head"><h2>絵札帖</h2><span class="section-head__sub">所持 ${ownedCount}/${D.cards.length} ・ 札をタップで修行やデッキ編成</span></div>
+    return `<div class="section-head"><h2>絵札帖</h2><span class="section-head__sub">所持 ${ownedCount}/${D.cards.length} ・ 札をタップで能力・修行・デッキ編成</span></div>
       ${deckStripHTML()}
       <div style="height:16px"></div>
       ${filterChipsHTML()}
@@ -1016,9 +1021,15 @@
               <span class="chip chip--plain">会心 ${Math.round((rar.crit || 0) * 100)}%</span>
             </div>
             <p class="card-detail__flavor">${esc(def.flavor)}</p>
+            <div class="ability-grid">
+              <span><small>攻撃力</small><b>${pw}</b></span>
+              <span><small>レベル</small><b>Lv.${own.level}</b></span>
+              <span><small>会心</small><b>${Math.round((rar.crit || 0) * 100)}%</b></span>
+              <span><small>出題難易度</small><b>${diffRange.min}/6</b></span>
+            </div>
             <div class="card-detail__note">攻撃力 <b style="color:var(--gold-strong)">${pw}</b>${nextPw ? `（次のLvで ${nextPw}）` : '（最大Lv）'} ・ Lv.${own.level}/${D.cardsCfg.maxLevel}</div>
             <div class="exp-row"><span>経験値 ${own.exp}/${need}</span><div class="bar"><div class="bar__fill" style="width:${expPct}%"></div></div></div>
-            <p class="card-detail__note">${setDone ? `図鑑コンプ（${esc(subj.name)}の3枚）達成：この教科の絵札の攻撃 +${Math.round(D.game.player.setBonus * 100)}%` : `${esc(subj.name)}の札を3枚集めると図鑑コンプで攻撃 +${Math.round(D.game.player.setBonus * 100)}%`}${cracks ? ` ・ ひび ${cracks}問` : ''}<br>出題難易度 ${diffRange.min}〜${diffRange.max}/6（${def.rarity}の札）</p>
+            <p class="card-detail__note">${setDone ? `図鑑コンプ（${esc(subj.name)}の6枚）達成：この教科の絵札の攻撃 +${Math.round(D.game.player.setBonus * 100)}%` : `${esc(subj.name)}の札を6枚集めると図鑑コンプで攻撃 +${Math.round(D.game.player.setBonus * 100)}%`}${cracks ? ` ・ ひび ${cracks}問` : ''}<br>出題難易度 ${diffRange.min === diffRange.max ? diffRange.min : `${diffRange.min}〜${diffRange.max}`}/6（${def.rarity}の札）</p>
           </div>
         </div>
         <div class="action-stack">${actions.join('')}</div>

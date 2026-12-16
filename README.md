@@ -22,7 +22,7 @@ HTML / CSS / JavaScript だけで動く静的サイト（ビルド不要）。Gi
 
 ### 絵札（カード）
 
-- 36枚：6教科（国語・英語・数学・地理・理科・情報I）× N / R / SR の2枚ずつ（各教科6枚）
+- 36枚：6教科（国語・英語・数学・地理・理科・情報I）× N / R / SR の2枚ずつ（各教科6枚）。名前は地理＝国名、国語＝人物、数学＝数学者、理科・英語＝偉人、情報I＝IT偉人
 - カード画像はいったんすべて外してあり、届いた画像から差し替えます（未設定の札は仮枠）
 - 絵札をタップすると「デッキに入れる」「修行する」「復習ダンジョンへ」ができます（絵札がメニュー）
 - **修行**：その札の教科の問題に正解すると経験値 +1。必要経験値はレベル帯ごとに 1→2→3→4→5→6（Lv.1〜10 は1、Lv.11〜20 は2…）。攻撃力は1レベルごとに +6%
@@ -97,11 +97,18 @@ node tools/bundle.mjs   # dist/manabi-ehuda-standalone.html ができる
 
 1キャラにつき1枚です（全部で36枚）。ファイル名は `en-n.jpg` のようにカードIDと同じ名前にします。
 
-置いたら manifest を作り直します（ファイル名から自動で対応づけます）。
+置いたら `node tools/import_images.mjs` を実行します。この中で **自動的に軽量化** され、manifest も更新されます。
+
+- 絵札：5:7にセンタークロップして **480×672px / WebP品質76**（1枚およそ50〜80KB）
+- 立ち絵：最大 800×1300px / WebP品質82
+- 背景：最大 1200×2000px / WebP品質80
+- アイコン：最大 320×320px / WebP品質82
 
 ```bash
-node tools/import_images.mjs   # assets/cards/manifest.json を作成/更新
+node tools/import_images.mjs   # 軽量化 → assets/cards/manifest.json を作成/更新
 node tools/bundle.mjs          # 1ファイル版にも画像を埋め込む
+# 軽量化だけを単独で行う場合
+python3 tools/optimize_images.py
 ```
 
 画像を自分で manifest に書く場合は `assets/cards/manifest.json` を直接編集してもOKです：
@@ -200,12 +207,12 @@ node tools/import_images.mjs && node tools/bundle.mjs && git add -A && git commi
   "cards": [
     {
       "id": "en-r",
-      "name": "綴りの騎士",
+      "name": "ディケンズ",
       "subject": "english",
       "rarity": "R",
       "glyph": "綴",
       "power": 16,
-      "flavor": "正しい綴りだけが刃になる。",
+      "flavor": "言葉の力を信じた作家。",
       "hint": "英語の札"
     }
   ]
@@ -242,7 +249,8 @@ assets/home/                ホームとバトルの背景画像
 assets/icons/               ロビー・タブのアイコンと敵モンスター画像
 docs/screenshots/           動作確認の画面写真
 tools/build_data.py         問題データの検証スクリプト
-tools/import_images.mjs     assets の画像から manifest.json を作るスクリプト
+tools/import_images.mjs     assets の画像を軽量化して manifest.json を作るスクリプト
+tools/optimize_images.py   画像を軽量WebPに変換するスクリプト
 tools/bundle.mjs            1ファイル版（dist/）を作るスクリプト
 tools/e2e_test.py           ひととおり遊べるかを確かめる自動テスト
 dist/manabi-ehuda-standalone.html  1ファイル版（オフラインで開ける）
@@ -253,7 +261,7 @@ dist/manabi-ehuda-standalone.html  1ファイル版（オフラインで開け�
 `tools/e2e_test.py` で、実際の Chrome を自動操作して最初から最後まで通しました（すべて通過）。
 
 - ホーム（ロビー）：立ち絵まわりに6アイコン（ダンジョン／復習／日替わり／絵札帖／デッキ／召喚）・つぎの挑戦・タブ4つ。初回は「はじめかた」モーダルが出る
-- ホームの「つぎの挑戦」から第1階へ出陣 → 第1階踏破：初踏破で R「綴りの騎士」を獲得、知識の石が増える
+- ホームの「つぎの挑戦」から第1階へ出陣 → 第1階踏破：初踏破で R「ディケンズ」を獲得、知識の石が増える
 - 修行：正解1回で Lv.1 → Lv.2。イラストは変わらない
 - デッキ編成：入れ替えで新しい札を追加
 - 召喚：10連でSR以上1枚、石90消費

@@ -6,9 +6,17 @@
 import { readdir, writeFile, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+// 先に画像を軽量WebPへ変換する（Pillow が必要）
+try {
+  execFileSync('python3', [path.join(root, 'tools/optimize_images.py')], { stdio: 'inherit' });
+} catch (e) {
+  console.warn('optimize_images.py could not run; using files as they are.');
+}
 const cardsJson = JSON.parse(await readFile(path.join(root, 'data/cards.json'), 'utf8'));
 const ids = cardsJson.cards.map(c => c.id);
 const exts = new Set(['.png', '.jpg', '.jpeg', '.webp']);
