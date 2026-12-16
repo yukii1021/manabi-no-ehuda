@@ -151,9 +151,13 @@
   function subjectSetComplete(subject) { return D.cards.filter(c => c.subject === subject).every(c => !!state.owned[c.id]); }
   function cracksOfSubject(subject) { return state.review.filter(id => D.qMap[id] && D.qMap[id].subject === subject).length; }
   function expNeeded(level) { return Math.max(1, Math.ceil(level / 10)); }
-  function difficultyOfLevel(level) {
-    const maxD = D.questions.reduce((m, q) => Math.max(m, q.difficulty || 1), 1);
-    return Math.min(maxD, Math.max(1, Math.ceil((level || 1) / 10)));
+  function difficultyRangeOfRarity(rarity) {
+    return rarity === 'SR' ? { min: 5, max: 6 } : rarity === 'R' ? { min: 3, max: 4 } : { min: 1, max: 2 };
+  }
+  function difficultyOfRarity(rarity, level) {
+    const r = difficultyRangeOfRarity(rarity);
+    // 同じレア度でも、レベル31以上は上の難易度帯に上がる
+    return (level || 1) >= 31 ? r.max : r.min;
   }
 
   function artStageOf(level) {
@@ -193,8 +197,8 @@
     return r;
   }
 
-  function pickQuestionForSubject(subject, used, level) {
-    const d = difficultyOfLevel(level || 1);
+  function pickQuestionForSubject(subject, used, difficulty) {
+    const d = difficulty || 1;
     let pool = D.questions.filter(q => q.subject === subject && (q.difficulty || 1) === d && !used.has(q.id));
     if (!pool.length) pool = D.questions.filter(q => q.subject === subject && (q.difficulty || 1) === d);
     if (!pool.length) {
@@ -340,7 +344,7 @@
     const def = cardDef(cardId);
     let q;
     if (battle.reviewQueue && battle.reviewQueue.length) q = D.qMap[battle.reviewQueue.pop()];
-    else q = pickQuestionForSubject(def.subject, battle.usedQuestions, ownLevelOf(cardId));
+    else q = pickQuestionForSubject(def.subject, battle.usedQuestions, difficultyOfRarity(def.rarity, ownLevelOf(cardId)));
     battle.phase = 'question';
     battle.float = null;
     modal = { type: 'question', mode: 'battle', cardId, q, chosen: null, outcome: null };
@@ -500,7 +504,7 @@
   function startTraining(cardId) {
     if (!state.owned[cardId]) return;
     const def = cardDef(cardId);
-    const q = pickQuestionForSubject(def.subject, new Set(), ownLevelOf(cardId));
+    const q = pickQuestionForSubject(def.subject, new Set(), difficultyOfRarity(def.rarity, ownLevelOf(cardId)));
     modal = { type: 'question', mode: 'training', cardId, q, chosen: null, outcome: null };
     render();
   }
@@ -654,7 +658,6 @@
     const cracks = cracksOfSubject(d.subject);
     const art = cardArtOf(d, own ? own.level : 1);
     const classes = ['ehuda', 'ehuda--' + d.rarity.toLowerCase(), 'sub-' + d.subject];
-    if (own) classes.push('stage-' + (artStageOf(own.level) + 1));
     if (art) classes.push('has-art');
     if (locked) classes.push('is-locked');
     if (own && inDeck && !opts.noDeckMark && !opts.lg) classes.push('is-in-deck');
@@ -678,7 +681,6 @@
       <span class="ehuda__top"><span class="ehuda__sub">${esc(subj.short)}</span><span class="ehuda__rar">${locked ? '？' : d.rarity}</span></span>
       ${(own && inDeck && !opts.lg && !opts.noDeckMark) ? '<span class="ehuda__deckmark">デッキ</span>' : ''}
       ${(!locked && cracks > 0) ? `<span class="ehuda__crack">ひび${cracks}</span>` : ''}
-      ${own ? `<span class="ehuda__stage">姿${artStageOf(own.level) + 1}/${(D.cardsCfg.evolveLevels || [1]).length}</span>` : ''}
       <span class="ehuda__plaque">
         <span class="ehuda__name">${esc(name)}</span>
         <span class="ehuda__foot">${foot}</span>
@@ -702,7 +704,7 @@
       <ol class="tutorial__steps">
         <li><span class="tutorial__num">1</span><div><b>絵札で出陣</b>ダンジョンで札をタップすると問題が出る。正解で攻撃、まちがえると被ダメージ。</div></li>
         <li><span class="tutorial__num">2</span><div><b>踏破で仲間を増やす</b>階をクリアすると知識の石と新しい絵札が手に入る。</div></li>
-        <li><span class="tutorial__num">3</span><div><b>育てて組む</b>正解で経験値が入り、最大Lv.60まで強化。10レベルごとに姿が変わり、出題の難易度も上がる。デッキを組んで次の階へ。</div></li>
+        <li><span class="tutorial__num">3</span><div><b>育てて組む</b>正解で経験値が入り、最大Lv.60まで強化。レア度が高い札ほど難しい問題が出る（Nは易しめ、SRは超難関）。デッキを組んで次の階へ。</div></li>
       </ol>
       <button type="button" class="btn btn--gold btn--block" data-action="dismiss-tutorial">わかった、はじめる</button>
     </div>`;
@@ -1001,10 +1003,7 @@
       const nextPw = own.level < D.cardsCfg.maxLevel ? cardPower(def, own.level + 1) : null;
       const need = expNeeded(own.level);
       const expPct = Math.min(100, Math.round(own.exp / need * 100));
-      const stages = D.cardsCfg.evolveLevels || [1];
-      const stageIdx = artStageOf(own.level);
-      const nextStageLv = stages[stageIdx + 1];
-      const diffNow = difficultyOfLevel(own.level);
+      const diffRange = difficultyRangeOfRarity(def.rarity);
       const actions = [];
       actions.push(`<button type="button" class="btn btn--block ${inDeck ? '' : 'btn--gold'}" data-action="deck-toggle" data-id="${def.id}">${inDeck ? 'デッキから外す' : 'デッキに入れる'}</button>`);
       actions.push(`<button type="button" class="btn btn--block" data-action="train" data-id="${def.id}">修行する（正解で経験値+1）</button>`);
@@ -1021,7 +1020,7 @@
             <p class="card-detail__flavor">${esc(def.flavor)}</p>
             <div class="card-detail__note">攻撃力 <b style="color:var(--gold-strong)">${pw}</b>${nextPw ? `（次のLvで ${nextPw}）` : '（最大Lv）'} ・ Lv.${own.level}/${D.cardsCfg.maxLevel}</div>
             <div class="exp-row"><span>経験値 ${own.exp}/${need}</span><div class="bar"><div class="bar__fill" style="width:${expPct}%"></div></div></div>
-            <p class="card-detail__note">${setDone ? `図鑑コンプ（${esc(subj.name)}の3枚）達成：この教科の絵札の攻撃 +${Math.round(D.game.player.setBonus * 100)}%` : `${esc(subj.name)}の札を3枚集めると図鑑コンプで攻撃 +${Math.round(D.game.player.setBonus * 100)}%`}${cracks ? ` ・ ひび ${cracks}問` : ''}<br>${nextStageLv ? `姿 ${stageIdx + 1}/${stages.length} ・ Lv.${nextStageLv} で姿が変わる` : `姿 ${stageIdx + 1}/${stages.length} ・ 最終形態`}<br>出題難易度 ${diffNow}/6（Lv.${(diffNow - 1) * 10 + 1}〜${diffNow * 10}）</p>
+            <p class="card-detail__note">${setDone ? `図鑑コンプ（${esc(subj.name)}の3枚）達成：この教科の絵札の攻撃 +${Math.round(D.game.player.setBonus * 100)}%` : `${esc(subj.name)}の札を3枚集めると図鑑コンプで攻撃 +${Math.round(D.game.player.setBonus * 100)}%`}${cracks ? ` ・ ひび ${cracks}問` : ''}<br>出題難易度 ${diffRange.min}〜${diffRange.max}/6（${def.rarity}の札）</p>
           </div>
         </div>
         <div class="action-stack">${actions.join('')}</div>

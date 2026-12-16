@@ -111,27 +111,16 @@ def main():
         pg.click('[data-action="go-dungeon"]'); pg.wait_for_selector(".floor-list")
         shot(pg, "03-dungeon.png")
 
-        # 絵札の修行（1回正解で Lv.2、Lv.10→11 で姿が変わる）
+        # 絵札の修行（1回正解で Lv.2）
         goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
         pg.click('.cards-grid [data-action="open-card"][data-id="en-r"]'); pg.wait_for_selector(".card-detail")
         shot(pg, "08-card-detail.png")
         pg.click('[data-action="train"]'); pg.wait_for_selector(".qtext")
         answer(pg, True); pg.click('[data-action="continue-question"]'); pg.wait_for_selector(".card-detail")
         assert state(pg)["owned"]["en-r"]["level"] == 2
+        assert "姿" not in pg.locator(".card-detail").inner_text()
         pg.click('.sheet [data-action="close-modal"]'); pg.wait_for_selector(".cards-grid")
-        # Lv.10・経験値1の状態にしてから修行 → Lv.11 で姿が変わる
-        pg.evaluate("(() => { const s = JSON.parse(localStorage.getItem('manabi-ehuda-v2')); s.owned['en-r'].level = 10; s.owned['en-r'].exp = 1; localStorage.setItem('manabi-ehuda-v2', JSON.stringify(s)); })()")
-        pg.reload(wait_until="networkidle"); pg.wait_for_selector(".lobby")
-        goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
-        pg.click('.cards-grid [data-action="open-card"][data-id="en-r"]'); pg.wait_for_selector(".card-detail")
-        pg.click('[data-action="train"]'); pg.wait_for_selector(".qtext")
-        answer(pg, True); pg.wait_for_selector(".feedback")
-        assert "姿が変わった" in pg.locator(".feedback").inner_text()
-        shot(pg, "08b-evolve.png")
-        pg.click('[data-action="continue-question"]'); pg.wait_for_selector(".card-detail")
-        assert state(pg)["owned"]["en-r"]["level"] == 11
-        pg.click('.sheet [data-action="close-modal"]'); pg.wait_for_selector(".cards-grid")
-        results.append("修行 OK（Lv.2 にレベルアップ、Lv.11 で姿が変わる演出を確認）")
+        results.append("修行 OK（Lv.2 にレベルアップ、姿の変化なし）")
 
         # デッキ編成
         pg.click('[data-action="open-deck"]'); pg.wait_for_selector(".deck-grid")
