@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>学びの絵札 ～知識のダンジョン～</title>
-<meta name="description" content="問題に正解して絵札を繰り出す、勉強×カードバトルのダンジョンRPG。絵札を集めて育て、知識の塔をのぼろう。">
+<meta name="description" content="問題に正解して絵札を繰り出す、勉強×カードバトルのダンジョンRPG。共通テストレベルの5教科80問、絵札を集めて育てて知識の塔をのぼろう。">
 <meta name="theme-color" content="#0f1629">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE2MjkiLz4KICA8cmVjdCB4PSIxMiIgeT0iOCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTBiNDVjIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSIxOCIgeT0iMTQiIHdpZHRoPSIyOCIgaGVpZ2h0PSIzNiIgcng9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UwYjQ1YyIgc3Ryb2tlLXdpZHRoPSIxLjQiIG9wYWNpdHk9Ii41Ii8+CiAgPHRleHQgeD0iMzIiIHk9IjQzIiBmb250LWZhbWlseT0ic2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNlMGI0NWMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuacrTwvdGV4dD4KPC9zdmc+Cg==" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,108 +268,160 @@ img { max-width: 100%; }
 }
 .chip--gold { border-color: rgba(223, 180, 95, 0.45); background: var(--gold-soft); color: var(--gold-strong); }
 
-/* ---------- hero (絵札師の部屋) ---------- */
-.hero {
+/* ---------- lobby (絵札師の部屋＝ホーム) ---------- */
+.lobby {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(190px, 290px);
-  gap: 10px;
-  min-height: 310px;
-  padding: 28px 28px 0;
-  border: 1px solid rgba(223, 180, 95, 0.26);
+  height: clamp(560px, calc(100dvh - 168px), 880px);
+  min-height: 560px;
+  border: 1px solid rgba(223, 180, 95, 0.24);
   border-radius: 26px;
-  background:
-    radial-gradient(70% 90% at 82% 22%, rgba(223, 180, 95, 0.17), transparent 60%),
-    radial-gradient(60% 80% at 8% 102%, rgba(111, 163, 216, 0.13), transparent 65%),
-    linear-gradient(158deg, #1f2c52 0%, #131b33 72%);
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+  isolation: isolate;
+  background:
+    radial-gradient(70% 52% at 50% 0%, rgba(160, 185, 255, 0.16), transparent 70%),
+    radial-gradient(60% 45% at 50% 100%, rgba(223, 180, 95, 0.18), transparent 70%),
+    linear-gradient(180deg, #1c2a52 0%, #131c36 55%, #0e1528 100%);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-.hero::before {
+.lobby__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.lobby__bg::before {
   content: "";
-  position: absolute; inset: 10px;
-  border-radius: 18px;
-  border: 1px solid rgba(244, 239, 226, 0.07);
-  pointer-events: none;
-  z-index: 2;
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(6px 6px at 16% 30%, rgba(255, 226, 170, 0.35), transparent 60%),
+    radial-gradient(4px 4px at 28% 18%, rgba(255, 226, 170, 0.25), transparent 60%),
+    radial-gradient(5px 5px at 82% 24%, rgba(200, 220, 255, 0.3), transparent 60%),
+    radial-gradient(3px 3px at 70% 12%, rgba(255, 255, 255, 0.25), transparent 60%),
+    radial-gradient(80% 40% at 15% 100%, rgba(223, 150, 80, 0.25), transparent 70%),
+    radial-gradient(70% 36% at 88% 100%, rgba(120, 140, 230, 0.22), transparent 70%);
 }
-.hero::after {
+.lobby__bg::after {
   content: "";
-  position: absolute;
-  right: 2%; bottom: -54px;
-  width: 340px; height: 140px;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.42), transparent 72%);
-  pointer-events: none;
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 100%, rgba(8, 12, 24, 0.55), transparent 60%),
+    linear-gradient(180deg, rgba(8, 12, 24, 0.35) 0%, rgba(8, 12, 24, 0) 22%, rgba(8, 12, 24, 0) 70%, rgba(8, 12, 24, 0.55) 100%);
 }
-.hero__text {
-  position: relative; z-index: 1;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
-  padding-bottom: 26px;
-}
-.hero__kicker {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11.5px; letter-spacing: 0.22em; color: var(--gold-strong);
-}
-.hero__kicker::before { content: ""; width: 18px; height: 1px; background: rgba(223, 180, 95, 0.6); }
-.hero__title {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(32px, 6.4vw, 46px);
-  line-height: 1.08;
-  letter-spacing: 0.05em;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
-}
-.hero__sub { margin-top: -6px; color: var(--muted); font-size: 12.5px; letter-spacing: 0.24em; }
-.bubble {
-  position: relative;
-  margin-top: 14px;
-  max-width: 26em;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #f7f2e6, #ebe4d2);
-  color: #1b2236;
-  font-size: 14px; line-height: 1.7;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-.bubble::after {
-  content: "";
-  position: absolute; right: -5px; top: 22px;
-  width: 12px; height: 12px;
-  background: #ebe4d2;
-  transform: rotate(45deg);
-  border-radius: 2px;
-  box-shadow: 3px -1px 4px rgba(0, 0, 0, 0.08);
-}
+.lobby__bgimg { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.9; }
 
-.hero__char {
-  position: relative; z-index: 1;
-  display: flex; align-items: flex-end; justify-content: center;
-  min-height: 290px;
-}
-.hero__char::before {
-  content: "";
-  position: absolute;
-  width: 78%; aspect-ratio: 1;
-  bottom: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(223, 180, 95, 0.17), transparent 68%);
+.lobby__top {
+  position: absolute; top: 14px; left: 14px; right: 14px; z-index: 3;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
   pointer-events: none;
 }
-.hero__char img {
+.lobby__top > * { pointer-events: auto; }
+
+.profile {
+  display: flex; align-items: center; gap: 9px;
+  min-width: 0;
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  background: rgba(10, 16, 32, 0.62);
+  border: 1px solid rgba(223, 180, 95, 0.3);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.profile__av {
+  width: 44px; height: 44px; flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid; place-items: center;
+  border: 1px solid rgba(223, 180, 95, 0.65);
+  background: linear-gradient(160deg, #2a3a68, #18223f);
+  box-shadow: 0 0 0 2px rgba(10, 16, 32, 0.6);
+}
+.profile__av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.profile__seal { font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--gold-strong); }
+.profile__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.profile__name { font-family: var(--display); font-size: 14.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--ink); white-space: nowrap; }
+.profile__sub { font-size: 10px; color: var(--muted); white-space: nowrap; }
+
+.quest {
   position: relative;
-  display: block;
-  max-height: 350px;
-  max-width: 100%;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  max-width: 48%;
+  padding: 7px 26px 7px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(223, 180, 95, 0.28);
+  background: linear-gradient(180deg, rgba(24, 36, 66, 0.86), rgba(15, 24, 45, 0.86));
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.15s;
+}
+.quest:hover { border-color: rgba(223, 180, 95, 0.6); }
+.quest__tag { font-size: 9.5px; letter-spacing: 0.14em; color: var(--gold-strong); }
+.quest__main { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: 0.03em; line-height: 1.4; }
+.quest__go { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; color: var(--gold-strong); }
+
+.lobby__side {
+  position: absolute; top: 96px; bottom: 96px; z-index: 3;
+  display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  pointer-events: none;
+}
+.lobby__side > * { pointer-events: auto; }
+.lobby__side--left { left: 10px; align-items: flex-start; }
+.lobby__side--right { right: 10px; align-items: flex-end; }
+.lobby-icon {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 62px;
+  padding: 0;
+  border: 0; background: none; color: var(--ink);
+  cursor: pointer;
+  font-size: 10px; font-weight: 500; line-height: 1.25;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+.lobby-icon__b {
+  position: relative;
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 180, 95, 0.55);
+  background: linear-gradient(160deg, rgba(40, 56, 100, 0.95), rgba(16, 26, 50, 0.95));
+  font-family: var(--display); font-size: 22px; font-weight: 800; color: var(--gold-strong);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 3px rgba(10, 16, 32, 0.35);
+  transition: transform 0.18s var(--ease-out), border-color 0.18s;
+}
+.lobby-icon:hover .lobby-icon__b { transform: translateY(-2px); border-color: var(--gold-strong); }
+.lobby-icon:disabled { opacity: 0.45; cursor: not-allowed; }
+.lobby-icon:disabled .lobby-icon__b { transform: none; }
+.lobby-icon__badge {
+  position: absolute; top: -5px; right: -5px;
+  min-width: 18px; padding: 0 5px;
+  border-radius: 999px;
+  background: var(--crimson); color: #fff;
+  font-family: var(--body); font-size: 10px; font-weight: 700; line-height: 18px; text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.lobby-icon__l { white-space: nowrap; }
+
+.lobby__char {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-top: 76px;
+}
+.lobby__char::before {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 12%; transform: translateX(-50%);
+  width: 62%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 180, 95, 0.16), transparent 66%);
+  pointer-events: none;
+}
+.lobby__char img {
+  position: relative;
+  max-height: 95%; max-width: 68%;
   width: auto;
-  object-fit: contain;
-  object-position: bottom;
-  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+  object-fit: contain; object-position: bottom;
+  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.55));
   animation: rise 0.8s var(--ease-out) both;
 }
 .char-fallback {
   display: none;
-  position: absolute; inset: 18px 0 18px 0;
+  position: absolute; inset: 90px 18% 20px;
   align-items: center; justify-content: center;
   padding: 12px;
   border: 1px dashed rgba(223, 180, 95, 0.38);
@@ -379,7 +431,20 @@ img { max-width: 100%; }
   font-size: 12.5px; line-height: 1.8; text-align: center;
 }
 .char-fallback small { font-size: 11px; opacity: 0.75; }
-.hero__char.is-empty .char-fallback { display: flex; }
+.lobby__char.is-empty .char-fallback { display: flex; }
+
+.lobby__bubble {
+  position: absolute; left: 14px; bottom: 14px; z-index: 3;
+  max-width: min(62%, 340px);
+  padding: 9px 14px 11px;
+  border-radius: 16px 16px 16px 4px;
+  background: linear-gradient(180deg, #f7f2e6, #ebe4d2);
+  color: #1b2236;
+  font-size: 12.5px; line-height: 1.65;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+.lobby__bubble-name { display: block; font-family: var(--display); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: #8a6b2c; margin-bottom: 1px; }
+.lobby__bubble p { margin: 0; }
 
 .bar {
   height: 8px;
@@ -394,15 +459,8 @@ img { max-width: 100%; }
   transition: width 0.5s var(--ease-out);
 }
 
-/* tutorial strip */
-.tutorial {
-  margin-top: 16px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(28, 42, 75, 0.72), rgba(22, 34, 61, 0.5));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
+/* tutorial (modal) */
+.sheet--tutorial .tutorial__steps { margin-bottom: 16px; }
 .tutorial__steps {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
   margin: 0 0 14px; padding: 0; list-style: none;
@@ -1100,19 +1158,25 @@ img { max-width: 100%; }
 /* ---------- responsive ---------- */
 @media (max-width: 720px) {
   #app { padding: 0 14px 100px; }
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 16px 16px 0;
-    min-height: 0;
-    gap: 4px;
-    border-radius: 22px;
-  }
-  .hero__char { order: -1; min-height: 190px; margin: 0 -4px; }
-  .hero__char img { max-height: 250px; }
-  .char-fallback { inset: 0 0 4px; }
-  .hero__text { padding-bottom: 18px; gap: 7px; }
-  .hero__kicker { font-size: 11px; }
-  .bubble { font-size: 13.5px; margin-top: 10px; }
+  .lobby { height: clamp(540px, calc(100dvh - 160px), 900px); min-height: 540px; border-radius: 22px; }
+  .lobby__top { top: 10px; left: 10px; right: 10px; gap: 8px; }
+  .profile { padding: 4px 10px 4px 4px; gap: 7px; }
+  .profile__av { width: 38px; height: 38px; }
+  .profile__name { font-size: 13px; }
+  .profile__sub { font-size: 9px; }
+  .quest { padding: 5px 22px 5px 9px; border-radius: 12px; }
+  .quest__tag { font-size: 8.5px; }
+  .quest__main { font-size: 11.5px; }
+  .quest__go { right: 8px; font-size: 17px; }
+  .lobby__side { top: 82px; bottom: 92px; gap: 10px; }
+  .lobby__side--left { left: 6px; }
+  .lobby__side--right { right: 6px; }
+  .lobby-icon { width: 52px; font-size: 9.5px; }
+  .lobby-icon__b { width: 45px; height: 45px; font-size: 19px; }
+  .lobby__char { padding-top: 80px; }
+  .lobby__char img { max-width: 76%; max-height: 93%; }
+  .char-fallback { inset: 94px 15% 16px; }
+  .lobby__bubble { left: 10px; bottom: 10px; max-width: 66%; font-size: 12px; padding: 8px 12px 9px; }
   .tutorial__steps { grid-template-columns: 1fr; gap: 9px; }
   .deck-strip { flex-wrap: wrap; row-gap: 10px; }
   .deck-strip__power { order: 2; margin-left: auto; }
@@ -1171,7 +1235,7 @@ img { max-width: 100%; }
 <div id="modal-root"></div>
 <div id="toast-root" role="status" aria-live="polite"></div>
 <script>
-window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","name":"英語","short":"英"},{"id":"math","name":"数学","short":"数"},{"id":"history","name":"歴史","short":"史"},{"id":"science","name":"理科","short":"理"},{"id":"it","name":"IT用語","short":"技"}],"questions":[{"id":"eng-01","subject":"english","difficulty":1,"q":"「apple」の意味は？","choices":["りんご","みかん","ぶどう","いちご"],"answer":0,"explain":"apple は「りんご」。果物の基本単語です。"},{"id":"eng-02","subject":"english","difficulty":1,"q":"「library」の意味は？","choices":["博物館","図書館","美術館","映画館"],"answer":1,"explain":"library は「図書館」。lib（本）から覚えると忘れにくいです。"},{"id":"eng-03","subject":"english","difficulty":1,"q":"「dangerous」の意味は？","choices":["安全な","静かな","危険な","にぎやかな"],"answer":2,"explain":"danger（危険）＋ous で「危険な」。"},{"id":"eng-04","subject":"english","difficulty":2,"q":"「improve」の意味は？","choices":["悪化させる","遅らせる","借りる","改善する"],"answer":3,"explain":"improve は「改善する・上達する」。"},{"id":"eng-05","subject":"english","difficulty":1,"q":"「borrow」の意味は？","choices":["借りる","貸す","返す","買う"],"answer":0,"explain":"borrow は「借りる」、貸すは lend。"},{"id":"eng-06","subject":"english","difficulty":1,"q":"「future」の意味は？","choices":["過去","未来","現在","永遠"],"answer":1,"explain":"future は「未来」、過去は past。"},{"id":"eng-07","subject":"english","difficulty":1,"q":"「decide」の意味は？","choices":["疑う","説明する","決める","招待する"],"answer":2,"explain":"decide は「決める」。名詞は decision。"},{"id":"eng-08","subject":"english","difficulty":2,"q":"「invite」の意味は？","choices":["断る","訪問する","約束する","招待する"],"answer":3,"explain":"invite は「招待する」。名詞は invitation。"},{"id":"eng-09","subject":"english","difficulty":2,"q":"「necessary」の意味は？","choices":["必要な","不可能な","十分な","珍しい"],"answer":0,"explain":"necessary は「必要な」。"},{"id":"eng-10","subject":"english","difficulty":2,"q":"「environment」の意味は？","choices":["政府","環境","経験","実験"],"answer":1,"explain":"environment は「環境」。environmental は「環境の」。"},{"id":"eng-11","subject":"english","difficulty":1,"q":"「forget」の意味は？","choices":["覚える","思い出す","忘れる","理解する"],"answer":2,"explain":"forget は「忘れる」、反対語は remember。"},{"id":"eng-12","subject":"english","difficulty":1,"q":"「promise」の意味は？","choices":["約束を破る","提案する","記録する","約束する"],"answer":3,"explain":"promise は「約束（する）」。"},{"id":"eng-13","subject":"english","difficulty":1,"q":"「arrive」の意味は？","choices":["到着する","出発する","通過する","滞在する"],"answer":0,"explain":"arrive は「到着する」。到着は arrival。"},{"id":"eng-14","subject":"english","difficulty":2,"q":"「suggest」の意味は？","choices":["拒否する","提案する","要求する","報告する"],"answer":1,"explain":"suggest は「提案する」。名詞は suggestion。"},{"id":"eng-15","subject":"english","difficulty":1,"q":"「important」の意味は？","choices":["便利な","ひまな","重要な","親切な"],"answer":2,"explain":"important は「重要な・大切な」。"},{"id":"eng-16","subject":"english","difficulty":2,"q":"「increase」の意味は？","choices":["減る","保つ","測る","増える"],"answer":3,"explain":"increase は「増える・増やす」、反対語は decrease。"},{"id":"mat-01","subject":"math","difficulty":1,"q":"2x + 3 = 11 のとき、x の値は？","choices":["4","3","5","7"],"answer":0,"explain":"2x = 11 − 3 = 8 なので x = 4。"},{"id":"mat-02","subject":"math","difficulty":1,"q":"三角形の内角の和は？","choices":["90°","180°","360°","270°"],"answer":1,"explain":"三角形の3つの角の和は 180°。四角形は 360°。"},{"id":"mat-03","subject":"math","difficulty":1,"q":"√16 の値は？","choices":["8","16","4","256"],"answer":2,"explain":"4 × 4 = 16 なので √16 = 4。"},{"id":"mat-04","subject":"math","difficulty":1,"q":"3³（3の3乗）は？","choices":["9","81","6","27"],"answer":3,"explain":"3 × 3 × 3 = 27。"},{"id":"mat-05","subject":"math","difficulty":2,"q":"半径 r の円の面積は？","choices":["πr²","2πr","πr","2πr²"],"answer":0,"explain":"円の面積は πr²、円周は 2πr。"},{"id":"mat-06","subject":"math","difficulty":1,"q":"税込 1100 円、消費税 10% のときの税抜価格は？","choices":["990 円","1000 円","1100 円","1210 円"],"answer":1,"explain":"1000 × 1.1 = 1100 なので、税抜は 1000 円。"},{"id":"mat-07","subject":"math","difficulty":2,"q":"2点 (1, 2) と (5, 6) を結ぶ線分の中点は？","choices":["(2, 3)","(4, 5)","(3, 4)","(6, 8)"],"answer":2,"explain":"中点はそれぞれの座標の平均：( (1+5)/2, (2+6)/2 ) = (3, 4)。"},{"id":"mat-08","subject":"math","difficulty":2,"q":"六角形の内角の和は？","choices":["360°","540°","900°","720°"],"answer":3,"explain":"n角形の内角の和は (n−2)×180°。(6−2)×180 = 720°。"},{"id":"mat-09","subject":"math","difficulty":2,"q":"sin 30° の値は？","choices":["1/2","1","√3/2","0"],"answer":0,"explain":"sin 30° = 1/2。60° は √3/2、90° は 1。"},{"id":"mat-10","subject":"math","difficulty":1,"q":"等差数列 2, 5, 8, 11 の次の項は？","choices":["13","14","15","12"],"answer":1,"explain":"3ずつ増えるので次の項は 11 + 3 = 14。"},{"id":"mat-11","subject":"math","difficulty":1,"q":"1 から 10 までの整数の和は？","choices":["50","45","55","60"],"answer":2,"explain":"1+10=11 の組が5個 → 11 × 5 = 55。"},{"id":"mat-12","subject":"math","difficulty":1,"q":"さいころを1回投げて偶数の目が出る確率は？","choices":["1/3","1/6","2/3","1/2"],"answer":3,"explain":"偶数は 2・4・6 の3つなので 3/6 = 1/2。"},{"id":"mat-13","subject":"math","difficulty":1,"q":"底辺 6cm・高さ 4cm の三角形の面積は？","choices":["12cm²","24cm²","10cm²","48cm²"],"answer":0,"explain":"面積 = 底辺 × 高さ ÷ 2 = 6 × 4 ÷ 2 = 12cm²。"},{"id":"mat-14","subject":"math","difficulty":2,"q":"x² − 5x + 6 を因数分解すると？","choices":["(x−1)(x−6)","(x−2)(x−3)","(x+2)(x+3)","(x−5)(x−1)"],"answer":1,"explain":"かけて 6、たして −5 になるのは −2 と −3。"},{"id":"mat-15","subject":"math","difficulty":1,"q":"次のうち素数はどれ？","choices":["9","15","7","21"],"answer":2,"explain":"素数は 1 とその数自身しか割り切れない数。7 が素数です。"},{"id":"mat-16","subject":"math","difficulty":2,"q":"円柱の体積を求める式は？","choices":["底面積 × 高さ ÷ 3","底面の円周 × 高さ","半径 × 半径 × 高さ","底面積 × 高さ"],"answer":3,"explain":"円柱の体積は 底面積 × 高さ。÷3 になるのは角錐・円錐です。"},{"id":"his-01","subject":"history","difficulty":2,"q":"日本で最初の元号は？","choices":["大化","明治","貞観","白雉"],"answer":0,"explain":"645 年前後に使われた「大化」が日本最初の元号です。"},{"id":"his-02","subject":"history","difficulty":1,"q":"1600年の関ヶ原の戦いで勝利したのは？","choices":["石田三成","徳川家康","豊臣秀吉","織田信長"],"answer":1,"explain":"関ヶ原の戦いは徳川家康（東軍）が石田三成（西軍）に勝利しました。"},{"id":"his-03","subject":"history","difficulty":1,"q":"鎌倉幕府を開いた人物は？","choices":["源義経","足利尊氏","源頼朝","平清盛"],"answer":2,"explain":"1192年（諸説あり）、源頼朝が鎌倉幕府を開きました。"},{"id":"his-04","subject":"history","difficulty":1,"q":"1853年に来航し開国を求めたアメリカの提督は？","choices":["ハリス","リンカーン","マッカーサー","ペリー"],"answer":3,"explain":"1853年にペリーが浦賀に来航し、翌年日米和親条約を結びました。"},{"id":"his-05","subject":"history","difficulty":2,"q":"平安京に都が移されたのは何年？","choices":["794年","710年","1192年","1603年"],"answer":0,"explain":"794年、桓武天皇が平安京（京都）に都を移しました。"},{"id":"his-06","subject":"history","difficulty":1,"q":"室町幕府を開いた人物は？","choices":["足利義満","足利尊氏","北条時宗","徳川家光"],"answer":1,"explain":"1338年、足利尊氏が室町幕府を開きました。義満は金閣寺を建てた3代将軍。"},{"id":"his-07","subject":"history","difficulty":1,"q":"フランス革命が始まったのは何年？","choices":["1776年","1804年","1789年","1868年"],"answer":2,"explain":"1789年、バスティーユ牢獄の襲撃からフランス革命が始まりました。"},{"id":"his-08","subject":"history","difficulty":2,"q":"大政奉還を行った江戸幕府の将軍は？","choices":["徳川家茂","徳川家康","徳川吉宗","徳川慶喜"],"answer":3,"explain":"1867年、15代将軍・徳川慶喜が政権を天皇に返しました。"},{"id":"his-09","subject":"history","difficulty":1,"q":"日本国憲法が施行されたのは何年？","choices":["1947年","1945年","1889年","1952年"],"answer":0,"explain":"日本国憲法は 1946 年に公布、1947 年に施行されました。"},{"id":"his-10","subject":"history","difficulty":2,"q":"聖徳太子が定めたとされる法は？","choices":["大宝律令","十七条の憲法","御成敗式目","五箇条の御誓文"],"answer":1,"explain":"十七条の憲法は、聖徳太子が定めたとされる役人の心得です。"},{"id":"his-11","subject":"history","difficulty":2,"q":"奈良の大仏を造ったことで知られる天皇は？","choices":["桓武天皇","推古天皇","聖武天皇","明治天皇"],"answer":2,"explain":"聖武天皇が奈良に東大寺の大仏を造らせました。"},{"id":"his-12","subject":"history","difficulty":2,"q":"第一次世界大戦が始まったのは何年？","choices":["1939年","1904年","1945年","1914年"],"answer":3,"explain":"1914年に第一次世界大戦が始まり、1918年に終わりました。"},{"id":"his-13","subject":"history","difficulty":1,"q":"ルネサンスが最初に花開いた国は？","choices":["イタリア","フランス","イギリス","ドイツ"],"answer":0,"explain":"ルネサンスはイタリアのフィレンツェなどで始まりました。"},{"id":"his-14","subject":"history","difficulty":2,"q":"大宝律令が制定されたのは何年？","choices":["645年","701年","794年","1185年"],"answer":1,"explain":"701年、大宝律令が制定され、本格的な律令国家の仕組みが整いました。"},{"id":"his-15","subject":"history","difficulty":1,"q":"第二次世界大戦が終わったのは何年？","choices":["1918年","1939年","1945年","1950年"],"answer":2,"explain":"1945年8月、日本が降伏し第二次世界大戦が終わりました。"},{"id":"his-16","subject":"history","difficulty":2,"q":"明治政府が「五箇条の御誓文」を出したのは？","choices":["徳川慶喜","聖武天皇","後鳥羽天皇","明治天皇"],"answer":3,"explain":"1868年、明治天皇が五箇条の御誓文を示し、新しい政治の方針を定めました。"},{"id":"sci-01","subject":"science","difficulty":1,"q":"水の化学式は？","choices":["H₂O","CO₂","O₂","NaCl"],"answer":0,"explain":"水は水素 H が2つ、酸素 O が1つで H₂O。"},{"id":"sci-02","subject":"science","difficulty":1,"q":"植物が光合成で吸収する気体は？","choices":["酸素","二酸化炭素","窒素","水素"],"answer":1,"explain":"光合成では二酸化炭素と水から、酸素を出して養分を作ります。"},{"id":"sci-03","subject":"science","difficulty":1,"q":"力の大きさを表す単位は？","choices":["ジュール","ワット","ニュートン","アンペア"],"answer":2,"explain":"力の単位はニュートン（N）、エネルギーの単位はジュール（J）。"},{"id":"sci-04","subject":"science","difficulty":1,"q":"地球が太陽のまわりを1周するのにかかる時間は？","choices":["約1か月","約24時間","約10年","約1年"],"answer":3,"explain":"地球は約1年（365日余り）かけて太陽を1周します。"},{"id":"sci-05","subject":"science","difficulty":1,"q":"生物の設計図ともいわれる物質は？","choices":["DNA","デンプン","脂肪","鉄"],"answer":0,"explain":"DNA には遺伝情報が入っていて、生物の設計図とも呼ばれます。"},{"id":"sci-06","subject":"science","difficulty":1,"q":"音が伝わらない場所は？","choices":["水の中","真空","空気の中","金属の中"],"answer":1,"explain":"音は空気や水などの「もの」のふるえで伝わるため、真空では伝わりません。"},{"id":"sci-07","subject":"science","difficulty":2,"q":"酸とアルカリを混ぜると起きる反応は？","choices":["燃焼","蒸発","中和","分解"],"answer":2,"explain":"酸とアルカリを混ぜると中和が起き、水と塩ができます。"},{"id":"sci-08","subject":"science","difficulty":1,"q":"太陽系で最も大きい惑星は？","choices":["地球","土星","火星","木星"],"answer":3,"explain":"木星が最も大きく、次いで土星です。"},{"id":"sci-09","subject":"science","difficulty":1,"q":"電流の大きさを表す単位は？","choices":["アンペア","ボルト","オーム","ワット"],"answer":0,"explain":"電流はアンペア（A）、電圧はボルト（V）、抵抗はオーム（Ω）。"},{"id":"sci-10","subject":"science","difficulty":1,"q":"血液を全身に送り出す器官は？","choices":["肺","心臓","胃","肝臓"],"answer":1,"explain":"心臓はポンプのように血液を全身に送り出します。"},{"id":"sci-11","subject":"science","difficulty":1,"q":"地球の唯一の衛星は？","choices":["火星","金星","月","木星"],"answer":2,"explain":"地球のまわりを回る衛星は月だけです。"},{"id":"sci-12","subject":"science","difficulty":2,"q":"鉄がさびるのに必要なものは？","choices":["窒素と水","二酸化炭素だけ","光だけ","酸素と水"],"answer":3,"explain":"鉄は酸素と水にふれると反応して赤さびになります。"},{"id":"sci-13","subject":"science","difficulty":1,"q":"磁石の同じ極どうしを近づけるとどうなる？","choices":["反発しあう","引きつけあう","変化しない","消磁する"],"answer":0,"explain":"同じ極（NとN、SとS）は反発し、ちがう極は引きつけあいます。"},{"id":"sci-14","subject":"science","difficulty":2,"q":"台風の中心「台風の目」の付近の天気は？","choices":["強い雨と風","風が弱く晴れている","雪が降る","雷が続く"],"answer":1,"explain":"台風の目では下降気流のため、風が弱く晴れていることが多いです。"},{"id":"sci-15","subject":"science","difficulty":1,"q":"二酸化炭素を吸って酸素を出すはたらきは？","choices":["呼吸","蒸散","光合成","発酵"],"answer":2,"explain":"植物は光合成で二酸化炭素を吸い、酸素を出します。"},{"id":"sci-16","subject":"science","difficulty":2,"q":"一定の面積あたりにはたらく力を何という？","choices":["浮力","弾性","慣性","圧力"],"answer":3,"explain":"圧力 = 力 ÷ 面積。単位はパスカル（Pa）です。"},{"id":"it-01","subject":"it","difficulty":1,"q":"WWW の W は何の略？","choices":["World Wide Web","Web World Wide","Wide World Web","World Web Wide"],"answer":0,"explain":"WWW は World Wide Web の略。"},{"id":"it-02","subject":"it","difficulty":1,"q":"コンピュータの計算や処理を担う部品は？","choices":["メモリ","CPU","ハードディスク","モニター"],"answer":1,"explain":"CPU は中央処理装置とも呼ばれ、計算や命令の実行を担当します。"},{"id":"it-03","subject":"it","difficulty":1,"q":"AI の日本語での意味は？","choices":["自動改札","国際規格","人工知能","情報技術"],"answer":2,"explain":"AI は Artificial Intelligence、日本語では人工知能です。"},{"id":"it-04","subject":"it","difficulty":1,"q":"ホームページを見るために使うソフトは？","choices":["エディタ","コンパイラ","プリンタ","ブラウザ"],"answer":3,"explain":"ブラウザは Web ページを表示するためのソフトです。"},{"id":"it-05","subject":"it","difficulty":1,"q":"URL が表すものは？","choices":["インターネット上の住所","パソコンの名前","ファイルの重さ","通信の速さ"],"answer":0,"explain":"URL は Web ページなどの場所を示す「インターネット上の住所」です。"},{"id":"it-06","subject":"it","difficulty":1,"q":"プログラムの中の誤りのことを何という？","choices":["ログ","バグ","タグ","ドッグ"],"answer":1,"explain":"プログラムの誤りや不具合はバグと呼ばれます。"},{"id":"it-07","subject":"it","difficulty":1,"q":"データを保存しておく装置は？","choices":["CPU","キーボード","ハードディスク","モニター"],"answer":2,"explain":"ハードディスクや SSD はデータを保存する記憶装置です。"},{"id":"it-08","subject":"it","difficulty":1,"q":"OS はどれ？","choices":["HTML","JPEG","USB","Windows"],"answer":3,"explain":"Windows は OS（基本ソフト）の代表例。HTML は Web ページの記述言語です。"},{"id":"it-09","subject":"it","difficulty":1,"q":"「入力」の反対の言葉は？","choices":["出力","記憶","通信","処理"],"answer":0,"explain":"入力の反対は出力。input の反対は output。"},{"id":"it-10","subject":"it","difficulty":2,"q":"2進数の 1010 を10進数にすると？","choices":["8","10","12","20"],"answer":1,"explain":"1×8 + 0×4 + 1×2 + 0×1 = 10。"},{"id":"it-11","subject":"it","difficulty":1,"q":"コンピュータの情報量の最小単位は？","choices":["バイト","ファイル","ビット","ピクセル"],"answer":2,"explain":"最小単位はビット。8ビットで1バイトになります。"},{"id":"it-12","subject":"it","difficulty":1,"q":"拡張子「.html」のファイルは何？","choices":["画像","音声","表計算","Webページ"],"answer":3,"explain":"HTML は Web ページを記述するための言語です。"},{"id":"it-13","subject":"it","difficulty":2,"q":"インターネットでデータを暗号化してやり取りする仕組みは？","choices":["HTTPS","HTTP","FTP","USB"],"answer":0,"explain":"HTTPS は HTTPS 通信を暗号化する仕組み（TLS）を使うプロトコルです。"},{"id":"it-14","subject":"it","difficulty":2,"q":"インターネット上のサービスを、ソフトを入れずに使う仕組みは？","choices":["メール","クラウド","キャッシュ","ルーター"],"answer":1,"explain":"クラウドはネット経由でサービスや保存場所を借りる仕組みです。"},{"id":"it-15","subject":"it","difficulty":2,"q":"通信でデータを小さく分割して送る単位は？","choices":["ピクセル","ブロック","パケット","フォルダ"],"answer":2,"explain":"データはパケットに分けて送られ、届いた順に組み立てます。"},{"id":"it-16","subject":"it","difficulty":2,"q":"「PDCA」の D が表すのは？","choices":["計画する（Plan）","確認する（Check）","改善する（Action）","実行する（Do）"],"answer":3,"explain":"PDCA は Plan（計画）→ Do（実行）→ Check（確認）→ Action（改善）の繰り返しです。"}]},"cards":{"version":1,"rarities":{"N":{"name":"N","crit":0,"label":"常"},"R":{"name":"R","crit":0.08,"label":"良"},"SR":{"name":"SR","crit":0.18,"label":"極"}},"maxLevel":10,"levelPowerStep":0.18,"cards":[{"id":"en-n","name":"ことばの見習い","subject":"english","rarity":"N","glyph":"英","power":8,"flavor":"一語ずつ、拾い集める。","hint":"英語の札"},{"id":"en-r","name":"綴りの騎士","subject":"english","rarity":"R","glyph":"綴","power":16,"flavor":"正しい綴りだけが刃になる。","hint":"英語の札"},{"id":"en-sr","name":"万語の魔導師","subject":"english","rarity":"SR","glyph":"語","power":26,"flavor":"一万のことばを操る者。","hint":"英語の札"},{"id":"math-n","name":"数の見習い","subject":"math","rarity":"N","glyph":"数","power":8,"flavor":"数え上げから始めよう。","hint":"数学の札"},{"id":"math-r","name":"計算の騎士","subject":"math","rarity":"R","glyph":"算","power":16,"flavor":"答えは、いつも道の先にある。","hint":"数学の札"},{"id":"math-sr","name":"幾何の魔導師","subject":"math","rarity":"SR","glyph":"幾","power":26,"flavor":"図形の奥に真理を描く。","hint":"数学の札"},{"id":"his-n","name":"年号の見習い","subject":"history","rarity":"N","glyph":"史","power":8,"flavor":"昨日より前のすべてが武器。","hint":"歴史の札"},{"id":"his-r","name":"歴史の騎士","subject":"history","rarity":"R","glyph":"歴","power":16,"flavor":"古戦場の記憶を背負う。","hint":"歴史の札"},{"id":"his-sr","name":"時代の語り部","subject":"history","rarity":"SR","glyph":"時","power":26,"flavor":"千年をひと息に語る。","hint":"歴史の札"},{"id":"sci-n","name":"観察の見習い","subject":"science","rarity":"N","glyph":"理","power":8,"flavor":"ふしぎと思ったら、まず見る。","hint":"理科の札"},{"id":"sci-r","name":"実験の騎士","subject":"science","rarity":"R","glyph":"験","power":16,"flavor":"仮説をたしかめる者。","hint":"理科の札"},{"id":"sci-sr","name":"法則の解き手","subject":"science","rarity":"SR","glyph":"法","power":26,"flavor":"自然のしくみを読み解く。","hint":"理科の札"},{"id":"it-n","name":"コードの見習い","subject":"it","rarity":"N","glyph":"技","power":8,"flavor":"まず一歩、入力から。","hint":"IT用語の札"},{"id":"it-r","name":"論理の騎士","subject":"it","rarity":"R","glyph":"論","power":16,"flavor":"順序立てれば、迷わない。","hint":"IT用語の札"},{"id":"it-sr","name":"情報の魔導師","subject":"it","rarity":"SR","glyph":"情","power":26,"flavor":"情報の奔流を手なずける。","hint":"IT用語の札"}]},"game":{"version":1,"player":{"maxHp":60,"handSize":3,"healBetweenRooms":12,"comboStep":0.1,"comboCap":0.5,"themeBonus":0.3,"setBonus":0.1},"start":{"stones":0,"owned":{"en-n":1,"math-n":1,"sci-n":1},"deck":["en-n","math-n","sci-n"],"deckBonusSlots":4},"gacha":{"singleCost":10,"tenCost":90,"rates":{"SR":0.08,"R":0.32,"N":0.6},"dupMaxStones":5},"floors":[{"floor":1,"name":"綴りの洞窟","theme":"english","rooms":[{"name":"スペル・ゴブリン","glyph":"妖","hp":16,"atk":6},{"name":"綴り間違いの精","glyph":"霊","hp":18,"atk":6},{"name":"語彙の番人","glyph":"番","hp":32,"atk":8,"boss":true}],"rewards":{"stones":6},"firstClearCard":"en-r"},{"floor":2,"name":"計算の回廊","theme":"math","rooms":[{"name":"分数スライム","glyph":"粘","hp":22,"atk":7},{"name":"図形の番人","glyph":"形","hp":24,"atk":7},{"name":"方程式の魔人","glyph":"方","hp":40,"atk":9,"boss":true}],"rewards":{"stones":7},"firstClearCard":"math-r"},{"floor":3,"name":"年表の書庫","theme":"history","rooms":[{"name":"年号の虫","glyph":"虫","hp":28,"atk":8},{"name":"古戦場の騎士","glyph":"騎","hp":30,"atk":8},{"name":"歴史の語り部","glyph":"史","hp":50,"atk":10,"boss":true}],"rewards":{"stones":8},"firstClearCard":"his-r"},{"floor":4,"name":"実験室の奥","theme":"science","rooms":[{"name":"試験管の精","glyph":"試","hp":34,"atk":9},{"name":"光合成の獣","glyph":"葉","hp":36,"atk":9},{"name":"法則の主","glyph":"則","hp":60,"atk":11,"boss":true}],"rewards":{"stones":9},"firstClearCard":"sci-r"},{"floor":5,"name":"情報の玉座","theme":"it","rooms":[{"name":"バグの群れ","glyph":"巣","hp":42,"atk":10},{"name":"ファイアウォール","glyph":"壁","hp":44,"atk":10},{"name":"情報の主","glyph":"知","hp":70,"atk":12,"boss":true}],"rewards":{"stones":10},"firstClearCard":"it-sr"}],"tower":{"startFloor":6,"namePattern":"知識の塔","rooms":[{"name":"塔の徘徊者","glyph":"塔","hpBase":40,"hpStep":10,"atkBase":11,"atkStep":1},{"name":"記憶の虜","glyph":"虜","hpBase":46,"hpStep":11,"atkBase":12,"atkStep":1},{"name":"知識の主","glyph":"主","hpBase":75,"hpStep":18,"atkBase":13,"atkStep":1,"boss":true}],"stonesBase":6,"stonesStep":3},"daily":{"name":"日替わりダンジョン","enemy":{"name":"日替わりの魔物","glyph":"日","hp":45,"atk":9},"rewards":{"stones":12}},"review":{"name":"復習ダンジョン","enemyGlyph":"亡","hpBase":0,"hpPerQuestion":6,"atk":7,"rewards":{"stones":4}}},"character":{},"cardArt":{}};
+window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","name":"英語","short":"英"},{"id":"math","name":"数学","short":"数"},{"id":"history","name":"歴史","short":"史"},{"id":"science","name":"理科","short":"理"},{"id":"it","name":"IT用語","short":"技"}],"questions":[{"id":"eng-01","subject":"english","difficulty":2,"q":"「She decided to postpone the meeting until next week.」の postpone に最も近い意味は？","choices":["延期する","中止する","前倒しする","延長する"],"answer":0,"explain":"postpone は「延期する」。post（後に）＋pone（置く）で「後ろに置く」。"},{"id":"eng-02","subject":"english","difficulty":2,"q":"「The scientist's discovery had a significant impact on the field.」の significant に最も近い語は？","choices":["minor","important","sudden","accidental"],"answer":1,"explain":"significant は「重要な、意義ある」。significant impact = 大きな影響。"},{"id":"eng-03","subject":"english","difficulty":3,"q":"If I ___ more time, I would learn another language.","choices":["have","will have","had","am having"],"answer":2,"explain":"仮定法過去：If + 主語 + 過去形, 主語 + would + 動詞の原形。現在の事実に反する仮定。"},{"id":"eng-04","subject":"english","difficulty":3,"q":"The report, ___ was published last month, attracted a lot of attention.","choices":["that","what","who","which"],"answer":3,"explain":"非制限用法の関係代名詞は that ではなく which（人以外を先行詞に「そしてそれは」）。"},{"id":"eng-05","subject":"english","difficulty":3,"q":"By the time we arrived at the station, the train ___.","choices":["had already left","has already left","was already leaving","already leaves"],"answer":0,"explain":"「到着したときにはもう出ていた」＝過去の時点より前の完了なので過去完了 had left。"},{"id":"eng-06","subject":"english","difficulty":2,"q":"He is used to ___ up early in the morning.","choices":["get","getting","got","gets"],"answer":1,"explain":"be used to 〜ing で「〜することに慣れている」。to は前置詞なので動名詞。"},{"id":"eng-07","subject":"english","difficulty":2,"q":"「The committee reached a consensus on the new policy.」の consensus の意味は？","choices":["対立","変更","合意","延期"],"answer":2,"explain":"reach a consensus で「合意に達する」。"},{"id":"eng-08","subject":"english","difficulty":2,"q":"「Despite the heavy rain, the match continued.」の Despite に最も近い表現は？","choices":["Because of","Instead of","According to","In spite of"],"answer":3,"explain":"Despite = In spite of（〜にもかかわらず）。後ろには名詞が続く。"},{"id":"eng-09","subject":"english","difficulty":2,"q":"Many cities are now using “green roofs”—rooftops covered with plants—to reduce the heat inside buildings. 都市が green roofs を使う目的は？","choices":["建物の中の熱を減らすため","屋根を軽くするため","植物を売るため","交通量を減らすため"],"answer":0,"explain":"to reduce the heat inside buildings（建物内の熱を減らすため）とある。"},{"id":"eng-10","subject":"english","difficulty":3,"q":"「The museum will be closed on Mondays, except on national holidays.」の内容に合うものは？","choices":["月曜は祝日でも休館する","月曜は休館だが、祝日は開館する","祝日はすべて開館する","月曜以外はすべて休館する"],"answer":1,"explain":"except on national holidays = 祝日の場合を除く（祝日は開館）。"},{"id":"eng-11","subject":"english","difficulty":3,"q":"It is essential that every student ___ the safety rules.","choices":["follows","following","follow","followed"],"answer":2,"explain":"It is essential that 節では動詞は原形（should が省略された形）になる。"},{"id":"eng-12","subject":"english","difficulty":3,"q":"The new system allows users to save their data without ___ to the internet.","choices":["connect","connected","connects","being connected"],"answer":3,"explain":"without は前置詞なので後ろは名詞／動名詞。be connected to の動名詞 being connected。"},{"id":"eng-13","subject":"english","difficulty":2,"q":"「The theory was eventually ___ by many experiments.」に入る最も適切な語は？","choices":["supported","supposed","surrounded","suggested"],"answer":0,"explain":"support は「支持する、裏づける」。theory was supported by experiments = 実験に裏づけられた。"},{"id":"eng-14","subject":"english","difficulty":3,"q":"No sooner had he entered the room ___ the lights went out.","choices":["then","than","when","that"],"answer":1,"explain":"No sooner ... than 〜 で「〜するやいなや」。"},{"id":"eng-15","subject":"english","difficulty":2,"q":"A recent survey shows that students who study in short, frequent sessions remember vocabulary better than those who study for long hours only once a week. 調査の結果に合うものは？","choices":["週1回長時間勉強する生徒の方が語彙をよく覚えている","勉強の時間が長いほど語彙がよく身につく","短時間で頻繁に勉強する生徒の方が語彙をよく覚えている","勉強のしかたは語彙の記憶に影響しない"],"answer":2,"explain":"A who study in short, frequent sessions remember ... better than B とある。"},{"id":"eng-16","subject":"english","difficulty":2,"q":"Please let me know ___ you can attend the meeting.","choices":["that","what","which","whether"],"answer":3,"explain":"whether は「〜かどうか」を表す接続詞。whether you can attend で「出席できるかどうか」。"},{"id":"mat-01","subject":"math","difficulty":1,"q":"(x + 2)(x − 3) を展開すると？","choices":["x² − x − 6","x² + x − 6","x² − 5x − 6","x² − x + 6"],"answer":0,"explain":"x² + (−3+2)x + (−6) = x² − x − 6。"},{"id":"mat-02","subject":"math","difficulty":1,"q":"2次関数 y = (x − 2)² + 3 のグラフの頂点の座標は？","choices":["(−2, 3)","(2, 3)","(2, −3)","(−2, −3)"],"answer":1,"explain":"y = a(x − p)² + q の頂点は (p, q)。"},{"id":"mat-03","subject":"math","difficulty":2,"q":"0° ≦ θ ≦ 180° のとき、cos θ = −1/2 を満たす θ は？","choices":["60°","150°","120°","90°"],"answer":2,"explain":"cos 60° = 1/2 なので、その補角 180° − 60° = 120° で −1/2。"},{"id":"mat-04","subject":"math","difficulty":2,"q":"2次方程式 x² − 4x + 1 = 0 の解は？","choices":["2 ± √2","4 ± √3","1 ± √3","2 ± √3"],"answer":3,"explain":"解の公式より x = (4 ± √(16 − 4)) / 2 = (4 ± 2√3) / 2 = 2 ± √3。"},{"id":"mat-05","subject":"math","difficulty":2,"q":"等差数列 3, 7, 11, … の第10項は？","choices":["39","43","35","40"],"answer":0,"explain":"初項 3、公差 4 なので a₁₀ = 3 + 9×4 = 39。"},{"id":"mat-06","subject":"math","difficulty":2,"q":"等比数列 2, 6, 18, … の第5項は？","choices":["54","162","486","108"],"answer":1,"explain":"初項 2、公比 3 なので a₅ = 2×3⁴ = 162。"},{"id":"mat-07","subject":"math","difficulty":1,"q":"5人の中から2人を選ぶ選び方の総数は？","choices":["20通り","5通り","10通り","15通り"],"answer":2,"explain":"₅C₂ = (5×4) / (2×1) = 10。順序を区別しないので割る。"},{"id":"mat-08","subject":"math","difficulty":2,"q":"0, 1, 2, 3 の4つの数字から異なる2個を使ってできる2桁の整数は何個？","choices":["12個","6個","16個","9個"],"answer":3,"explain":"十の位は 1,2,3 の3通り、一の位は残り3通り → 3×3 = 9個。"},{"id":"mat-09","subject":"math","difficulty":2,"q":"大小2個のさいころを同時に投げるとき、出る目の和が5になる確率は？","choices":["1/9","1/6","5/36","1/12"],"answer":0,"explain":"和が5は (1,4)(2,3)(3,2)(4,1) の4通り。4/36 = 1/9。"},{"id":"mat-10","subject":"math","difficulty":1,"q":"円 x² + y² = 25 の中心と半径の組合せは？","choices":["中心 (0, 0)、半径 25","中心 (0, 0)、半径 5","中心 (5, 0)、半径 5","中心 (0, 5)、半径 25"],"answer":1,"explain":"x² + y² = r² は中心 (0,0)、半径 r。r² = 25 なので r = 5。"},{"id":"mat-11","subject":"math","difficulty":2,"q":"f(x) = x³ − 3x のとき、f′(2) の値は？","choices":["12","3","9","18"],"answer":2,"explain":"f′(x) = 3x² − 3 なので f′(2) = 12 − 3 = 9。"},{"id":"mat-12","subject":"math","difficulty":2,"q":"定積分 ∫₀² x² dx の値は？","choices":["4","2","16/3","8/3"],"answer":3,"explain":"∫x²dx = x³/3 なので (2³/3) − 0 = 8/3。"},{"id":"mat-13","subject":"math","difficulty":2,"q":"ベクトル a = (1, 2), b = (3, −1) の内積 a・b の値は？","choices":["1","5","−1","7"],"answer":0,"explain":"a・b = 1×3 + 2×(−1) = 1。"},{"id":"mat-14","subject":"math","difficulty":1,"q":"2点 (1, 2), (4, 6) を通る直線の傾きは？","choices":["3/4","4/3","2","−4/3"],"answer":1,"explain":"傾き = (6 − 2) / (4 − 1) = 4/3。"},{"id":"mat-15","subject":"math","difficulty":1,"q":"集合 A = {1, 2, 3}, B = {2, 3, 4} のとき、A ∩ B は？","choices":["{1, 2, 3, 4}","{1, 4}","{2, 3}","∅"],"answer":2,"explain":"共通部分 A ∩ B はどちらにも含まれる要素 {2, 3}。"},{"id":"mat-16","subject":"math","difficulty":2,"q":"不等式 x² − x − 6 < 0 の解は？","choices":["x < −2, 3 < x","−3 < x < 2","x < −3, 2 < x","−2 < x < 3"],"answer":3,"explain":"(x − 3)(x + 2) < 0。解は −2 < x < 3。"},{"id":"his-01","subject":"history","difficulty":2,"q":"飛鳥時代、冠位十二階の制度を定めた人物は？","choices":["聖徳太子","中大兄皇子","天智天皇","聖武天皇"],"answer":0,"explain":"603年、聖徳太子（厩戸皇子）が冠位十二階を定め、607年に十七条の憲法を示したとされる。"},{"id":"his-02","subject":"history","difficulty":2,"q":"672年の壬申の乱に勝利し、即位したのは？","choices":["天智天皇","天武天皇","弘文天皇","文武天皇"],"answer":1,"explain":"壬申の乱で大海人皇子が大友皇子を破り、天武天皇として即位した。"},{"id":"his-03","subject":"history","difficulty":2,"q":"894年、遣唐使の停止を建議した人物は？","choices":["最澄","空海","菅原道真","橘諸兄"],"answer":2,"explain":"菅原道真の建議により遣唐使は停止された。"},{"id":"his-04","subject":"history","difficulty":1,"q":"平安時代の摂関政治で、摂政・関白をほぼ独占した氏族は？","choices":["平氏","源氏","菅原氏","藤原氏"],"answer":3,"explain":"藤原北家が摂政・関白を独占し、藤原道長・頼通の時代に最盛期を迎えた。"},{"id":"his-05","subject":"history","difficulty":2,"q":"鎌倉幕府で、御成敗式目を制定した人物は？","choices":["北条泰時","源頼朝","北条時宗","北条政子"],"answer":0,"explain":"1232年、3代執権・北条泰時が御成敗式目を制定した。"},{"id":"his-06","subject":"history","difficulty":2,"q":"室町時代の日明貿易で勘合符が使われた目的は？","choices":["年貢を免除するため","正式な貿易船を見分け、密貿易を防ぐため","銀の価値を定めるため","領地の所有を証明するため"],"answer":1,"explain":"勘合符は明が発行した割符で、正式な遣明船かどうかを確認するために用いられた。"},{"id":"his-07","subject":"history","difficulty":2,"q":"1575年、鉄砲を組織的に用いたとされる戦いは？","choices":["桶狭間の戦い","関ヶ原の戦い","長篠の戦い","川中島の戦い"],"answer":2,"explain":"1575年、織田信長・徳川家康が武田勝頼を破った長篠の戦い。"},{"id":"his-08","subject":"history","difficulty":1,"q":"豊臣秀吉が全国の田畑の面積と収穫量を調査させた政策は？","choices":["刀狩","楽市・楽座","惣無事令","太閤検地"],"answer":3,"explain":"太閤検地で全国の田畑の石高を調べ、年貢の基準を統一した。"},{"id":"his-09","subject":"history","difficulty":2,"q":"江戸幕府が外様大名に課し、その財政を苦しめた土木工事の負担を何という？","choices":["手伝普請","参勤交代","武家諸法度","禁中並公家諸法度"],"answer":0,"explain":"外様大名に課した城普請・河川工事などの負担を手伝普請（天下普請）という。"},{"id":"his-10","subject":"history","difficulty":1,"q":"享保の改革を進めた江戸幕府の将軍は？","choices":["徳川家康","徳川吉宗","徳川家光","徳川綱吉"],"answer":1,"explain":"徳川吉宗は質素倹約、新田開発、公事方御定書などを定めた。"},{"id":"his-11","subject":"history","difficulty":2,"q":"1858年、大老として日米修好通商条約を結んだ人物は？","choices":["岩倉具視","西郷隆盛","井伊直弼","徳川慶喜"],"answer":2,"explain":"大老・井伊直弼が1858年に日米修好通商条約を結んだ。"},{"id":"his-12","subject":"history","difficulty":1,"q":"1871年、藩を廃止して県を置いた改革は？","choices":["版籍奉還","地租改正","殖産興業","廃藩置県"],"answer":3,"explain":"1871年の廃藩置県で、全国の藩が廃止され府県が置かれた。"},{"id":"his-13","subject":"history","difficulty":1,"q":"アメリカ独立宣言が採択された年は？","choices":["1776年","1789年","1600年","1865年"],"answer":0,"explain":"1776年、アメリカ独立宣言が採択された。"},{"id":"his-14","subject":"history","difficulty":2,"q":"18世紀後半〜19世紀、綿工業の機械化を背景にイギリスで進んだ変革は？","choices":["フランス革命","産業革命","イタリア統一","南北戦争"],"answer":1,"explain":"イギリスの綿工業から始まり、蒸気機関の普及で工業化が進んだ。"},{"id":"his-15","subject":"history","difficulty":1,"q":"第一次世界大戦後、1920年に設立された国際組織は？","choices":["国際連合","NATO","国際連盟","欧州連合"],"answer":2,"explain":"第一次世界大戦後の講和後、1920年に国際連盟が設立された。"},{"id":"his-16","subject":"history","difficulty":1,"q":"日本国憲法の基本原理に含まれないものは？","choices":["国民主権","平和主義","基本的人権の尊重","天皇主権"],"answer":3,"explain":"日本国憲法の三原理は国民主権・平和主義・基本的人権の尊重。天皇は象徴である。"},{"id":"sci-01","subject":"science","difficulty":2,"q":"水酸化ナトリウム水溶液と塩酸の中和を表す正しいイオン反応式は？","choices":["H⁺ + OH⁻ → H₂O","Na⁺ + Cl⁻ → NaCl","H⁺ + Cl⁻ → HCl","Na⁺ + OH⁻ → NaOH"],"answer":0,"explain":"中和では水素イオンと水酸化物イオンが結びついて水ができる。"},{"id":"sci-02","subject":"science","difficulty":2,"q":"質量 2.0 kg の物体を高さ 1.0 m までゆっくり持ち上げる仕事は？（g = 9.8 m/s²）","choices":["2.0 J","19.6 J","9.8 J","196 J"],"answer":1,"explain":"仕事 W = mgh = 2.0 × 9.8 × 1.0 = 19.6 J。"},{"id":"sci-03","subject":"science","difficulty":1,"q":"音の高さは何によって決まるか？","choices":["振幅","音の速さ","振動数","気温"],"answer":2,"explain":"振動数が大きいほど高い音になる。振幅は音の大きさを決める。"},{"id":"sci-04","subject":"science","difficulty":2,"q":"銅板を硝酸銀水溶液に入れると銀が析出する。この反応の説明として正しいものは？","choices":["銀が電子を失って酸化される","銅が電子を受け取って還元される","どちらも還元される","銅が電子を失って酸化される"],"answer":3,"explain":"銅は Cu → Cu²⁺ + 2e⁻ と電子を失い酸化される。銀イオンは還元されて銀になる。"},{"id":"sci-05","subject":"science","difficulty":1,"q":"ヒトのABO式血液型で、AB型の人の遺伝子型は？","choices":["AB","AO","BO","OO"],"answer":0,"explain":"AとBは共優性なので、AB型は遺伝子型 AB。"},{"id":"sci-06","subject":"science","difficulty":2,"q":"転写によってつくられる分子は？","choices":["タンパク質","mRNA","DNA","ATP"],"answer":1,"explain":"DNAの情報を写し取ってつくられるのがmRNAで、翻訳でタンパク質が合成される。"},{"id":"sci-07","subject":"science","difficulty":1,"q":"マグニチュードの値が1大きくなると、地震のエネルギーはおよそ何倍になるか？","choices":["約10倍","約2倍","約32倍","約100倍"],"answer":2,"explain":"マグニチュードが1増えるとエネルギーは約32倍になる。"},{"id":"sci-08","subject":"science","difficulty":2,"q":"太陽の表面の温度はおよそいくらか？","choices":["約600 K","約60000 K","約1500万 K","約6000 K"],"answer":3,"explain":"太陽の表面温度は約6000K。中心の温度は約1500万K。"},{"id":"sci-09","subject":"science","difficulty":2,"q":"水 18 g の物質量は何 mol か？（H = 1.0, O = 16）","choices":["1.0 mol","0.5 mol","2.0 mol","18 mol"],"answer":0,"explain":"水 H₂O のモル質量は 18 g/mol。18 g ÷ 18 g/mol = 1.0 mol。"},{"id":"sci-10","subject":"science","difficulty":2,"q":"物体が落下するとき、力学的エネルギーが保存されるなら何が一定か？","choices":["運動エネルギーだけ","運動エネルギーと位置エネルギーの和","位置エネルギーだけ","摩擦力のする仕事"],"answer":1,"explain":"力学的エネルギー = 運動エネルギー + 位置エネルギー。保存されればその和が一定。"},{"id":"sci-11","subject":"science","difficulty":2,"q":"食物連鎖で、生産者から次の消費者へ移るエネルギーが減る主な理由は？","choices":["すべてがそのまま移るから","分解者を経ると増えるから","一部が呼吸で熱として放出されるから","光合成で増えるから"],"answer":2,"explain":"生物は取り込んだエネルギーの一部を呼吸で熱として放出するため、次の段階へ移る量は減る。"},{"id":"sci-12","subject":"science","difficulty":1,"q":"標準状態（0℃、1.013×10⁵ Pa）で 1 mol の気体の体積はおよそ何 L か？","choices":["11.2 L","2.4 L","44.8 L","22.4 L"],"answer":3,"explain":"標準状態で気体 1 mol は約 22.4 L。"},{"id":"sci-13","subject":"science","difficulty":2,"q":"弦を伝わる波の速さが速くなるのはどのときか？","choices":["弦の張力を大きくしたとき","弦を太くしたとき","弦の長さを長くしたとき","振動数を小さくしたとき"],"answer":0,"explain":"弦を伝わる波の速さ v = √(T/ρ)。張力 T が大きいほど速い。"},{"id":"sci-14","subject":"science","difficulty":2,"q":"寒冷前線が通過するときの天気の変化として正しいものは？","choices":["長く弱い雨が降り、通過後は気温が上がる","通過時に短時間の強い雨、通過後は気温が下がる","雨は降らず気温が上がる","雪が長く降り続ける"],"answer":1,"explain":"寒冷前線では寒気が暖気を押し上げ、通過時に短時間強い雨、通過後は北寄りの風で気温が下がる。"},{"id":"sci-15","subject":"science","difficulty":1,"q":"血糖濃度を下げるはたらきをもつホルモンは？","choices":["グルカゴン","アドレナリン","インスリン","チロキシン"],"answer":2,"explain":"インスリンはすい臓から分泌され、血糖濃度を下げる。"},{"id":"sci-16","subject":"science","difficulty":1,"q":"抵抗 10 Ω に 2 A の電流を流したときの電圧は？","choices":["5 V","12 V","0.2 V","20 V"],"answer":3,"explain":"オームの法則 V = RI = 10 × 2 = 20 V。"},{"id":"it-01","subject":"it","difficulty":1,"q":"2進数 1011 を10進数で表すと？","choices":["11","13","9","7"],"answer":0,"explain":"1×8 + 0×4 + 1×2 + 1×1 = 11。"},{"id":"it-02","subject":"it","difficulty":1,"q":"16進数 FF を10進数で表すと？","choices":["256","255","240","15"],"answer":1,"explain":"F は15。15×16 + 15 = 255。"},{"id":"it-03","subject":"it","difficulty":2,"q":"A = 1, B = 0 のとき、A AND B と A OR B の値の組合せは？（AND, OR の順）","choices":["(1, 0)","(0, 0)","(0, 1)","(1, 1)"],"answer":2,"explain":"AND は両方が1のときだけ1なので0、OR はどちらかが1なら1なので1。"},{"id":"it-04","subject":"it","difficulty":2,"q":"著作権法で「引用」として認められるための条件に含まれないものは？","choices":["明瞭に区別すること","必要最小限であること","出典を明示すること","営利目的であること"],"answer":3,"explain":"引用は公正な慣行に合致し、明瞭に区別し、出典を明示する必要がある。営利かどうかは関与しない。"},{"id":"it-05","subject":"it","difficulty":1,"q":"実在する企業を装った偽のWebサイトに誘導し、IDやパスワードを盗む手口は？","choices":["フィッシング","ランサムウェア","キーロガー","スパム"],"answer":0,"explain":"フィッシング詐欺は偽サイトや偽メールで情報を盗み取る手口。"},{"id":"it-06","subject":"it","difficulty":2,"q":"公開鍵暗号方式で、送信者がデータの暗号化に使う鍵は？","choices":["受信者の秘密鍵","受信者の公開鍵","送信者の公開鍵","共通鍵"],"answer":1,"explain":"公開鍵暗号方式では、誰でも入手できる受信者の公開鍵で暗号化し、受信者の秘密鍵で復号する。"},{"id":"it-07","subject":"it","difficulty":1,"q":"IPアドレスの説明として正しいものは？","choices":["Webページの場所を示す文字列","ファイルの拡張子","ネットワークに接続された機器を識別する番号","通信速度を表す単位"],"answer":2,"explain":"IPアドレスはネットワーク上の機器を識別するための番号。"},{"id":"it-08","subject":"it","difficulty":2,"q":"隣り合う要素を比べて入れ替えることを繰り返す整列アルゴリズムは？","choices":["二分探索","幅優先探索","ハッシュ法","バブルソート"],"answer":3,"explain":"バブルソートは隣り合う要素を順に比較・交換して並べ替える。"},{"id":"it-09","subject":"it","difficulty":1,"q":"変数 x に 1 を入れ、x に 2 を足し、その後 x を 3 倍すると、x の値は？","choices":["9","6","7","3"],"answer":0,"explain":"(1 + 2) × 3 = 9。"},{"id":"it-10","subject":"it","difficulty":1,"q":"2つの量の関係を、点を打って表すグラフは？","choices":["ヒストグラム","散布図","円グラフ","積み上げ棒グラフ"],"answer":1,"explain":"散布図は2つの量の対応を点で表し、相関を見るのに使う。"},{"id":"it-11","subject":"it","difficulty":2,"q":"音をコンピュータに取り込むとき、一定の時間間隔で値を記録する作業を何という？","choices":["量子化","符号化","標本化（サンプリング）","圧縮"],"answer":2,"explain":"一定間隔で区切って記録するのが標本化、値を最も近い数値に当てはめるのが量子化。"},{"id":"it-12","subject":"it","difficulty":2,"q":"解像度 1920×1080 の画像の画素の総数は？","choices":["1,920,108","4,147,200","207,360","2,073,600"],"answer":3,"explain":"1920 × 1080 = 2,073,600。"},{"id":"it-13","subject":"it","difficulty":1,"q":"関係データベースで、表の1行分のデータを何という？","choices":["レコード","フィールド","主キー","テーブル"],"answer":0,"explain":"行＝レコード、列＝フィールド。"},{"id":"it-14","subject":"it","difficulty":1,"q":"Webページの文字の大きさや色などの見た目を指定するための技術は？","choices":["HTML","CSS","JavaScript","SQL"],"answer":1,"explain":"HTMLは構造、CSSは見た目、JavaScriptは動きを担当する。"},{"id":"it-15","subject":"it","difficulty":1,"q":"アクセシビリティの説明として正しいものは？","choices":["通信速度を上げること","著作権を保護すること","年齢や障害の有無にかかわらず、だれもが利用できるようにすること","データを暗号化すること"],"answer":2,"explain":"アクセシビリティは多様な人が利用しやすいように配慮すること。"},{"id":"it-16","subject":"it","difficulty":2,"q":"正解のラベルが付いたデータから、データと答えの関係を学ぶ方法は？","choices":["教師なし学習","強化学習","無作為抽出","教師あり学習"],"answer":3,"explain":"正解データ（ラベル）を使って学習するのが教師あり学習。"}]},"cards":{"version":1,"rarities":{"N":{"name":"N","crit":0,"label":"常"},"R":{"name":"R","crit":0.08,"label":"良"},"SR":{"name":"SR","crit":0.18,"label":"極"}},"maxLevel":10,"levelPowerStep":0.18,"evolveLevels":[1,4,7],"cards":[{"id":"en-n","name":"ことばの見習い","subject":"english","rarity":"N","glyph":"英","power":8,"flavor":"一語ずつ、拾い集める。","hint":"英語の札"},{"id":"en-r","name":"綴りの騎士","subject":"english","rarity":"R","glyph":"綴","power":16,"flavor":"正しい綴りだけが刃になる。","hint":"英語の札"},{"id":"en-sr","name":"万語の魔導師","subject":"english","rarity":"SR","glyph":"語","power":26,"flavor":"一万のことばを操る者。","hint":"英語の札"},{"id":"math-n","name":"数の見習い","subject":"math","rarity":"N","glyph":"数","power":8,"flavor":"数え上げから始めよう。","hint":"数学の札"},{"id":"math-r","name":"計算の騎士","subject":"math","rarity":"R","glyph":"算","power":16,"flavor":"答えは、いつも道の先にある。","hint":"数学の札"},{"id":"math-sr","name":"幾何の魔導師","subject":"math","rarity":"SR","glyph":"幾","power":26,"flavor":"図形の奥に真理を描く。","hint":"数学の札"},{"id":"his-n","name":"年号の見習い","subject":"history","rarity":"N","glyph":"史","power":8,"flavor":"昨日より前のすべてが武器。","hint":"歴史の札"},{"id":"his-r","name":"歴史の騎士","subject":"history","rarity":"R","glyph":"歴","power":16,"flavor":"古戦場の記憶を背負う。","hint":"歴史の札"},{"id":"his-sr","name":"時代の語り部","subject":"history","rarity":"SR","glyph":"時","power":26,"flavor":"千年をひと息に語る。","hint":"歴史の札"},{"id":"sci-n","name":"観察の見習い","subject":"science","rarity":"N","glyph":"理","power":8,"flavor":"ふしぎと思ったら、まず見る。","hint":"理科の札"},{"id":"sci-r","name":"実験の騎士","subject":"science","rarity":"R","glyph":"験","power":16,"flavor":"仮説をたしかめる者。","hint":"理科の札"},{"id":"sci-sr","name":"法則の解き手","subject":"science","rarity":"SR","glyph":"法","power":26,"flavor":"自然のしくみを読み解く。","hint":"理科の札"},{"id":"it-n","name":"コードの見習い","subject":"it","rarity":"N","glyph":"技","power":8,"flavor":"まず一歩、入力から。","hint":"IT用語の札"},{"id":"it-r","name":"論理の騎士","subject":"it","rarity":"R","glyph":"論","power":16,"flavor":"順序立てれば、迷わない。","hint":"IT用語の札"},{"id":"it-sr","name":"情報の魔導師","subject":"it","rarity":"SR","glyph":"情","power":26,"flavor":"情報の奔流を手なずける。","hint":"IT用語の札"}]},"game":{"version":1,"player":{"maxHp":60,"handSize":3,"healBetweenRooms":12,"comboStep":0.1,"comboCap":0.5,"themeBonus":0.3,"setBonus":0.1},"start":{"stones":0,"owned":{"en-n":1,"math-n":1,"sci-n":1},"deck":["en-n","math-n","sci-n"],"deckBonusSlots":4},"gacha":{"singleCost":10,"tenCost":90,"rates":{"SR":0.08,"R":0.32,"N":0.6},"dupMaxStones":5},"floors":[{"floor":1,"name":"綴りの洞窟","theme":"english","rooms":[{"name":"スペル・ゴブリン","glyph":"妖","hp":16,"atk":6},{"name":"綴り間違いの精","glyph":"霊","hp":18,"atk":6},{"name":"語彙の番人","glyph":"番","hp":32,"atk":8,"boss":true}],"rewards":{"stones":6},"firstClearCard":"en-r"},{"floor":2,"name":"計算の回廊","theme":"math","rooms":[{"name":"分数スライム","glyph":"粘","hp":22,"atk":7},{"name":"図形の番人","glyph":"形","hp":24,"atk":7},{"name":"方程式の魔人","glyph":"方","hp":40,"atk":9,"boss":true}],"rewards":{"stones":7},"firstClearCard":"math-r"},{"floor":3,"name":"年表の書庫","theme":"history","rooms":[{"name":"年号の虫","glyph":"虫","hp":28,"atk":8},{"name":"古戦場の騎士","glyph":"騎","hp":30,"atk":8},{"name":"歴史の語り部","glyph":"史","hp":50,"atk":10,"boss":true}],"rewards":{"stones":8},"firstClearCard":"his-r"},{"floor":4,"name":"実験室の奥","theme":"science","rooms":[{"name":"試験管の精","glyph":"試","hp":34,"atk":9},{"name":"光合成の獣","glyph":"葉","hp":36,"atk":9},{"name":"法則の主","glyph":"則","hp":60,"atk":11,"boss":true}],"rewards":{"stones":9},"firstClearCard":"sci-r"},{"floor":5,"name":"情報の玉座","theme":"it","rooms":[{"name":"バグの群れ","glyph":"巣","hp":42,"atk":10},{"name":"ファイアウォール","glyph":"壁","hp":44,"atk":10},{"name":"情報の主","glyph":"知","hp":70,"atk":12,"boss":true}],"rewards":{"stones":10},"firstClearCard":"it-sr"}],"tower":{"startFloor":6,"namePattern":"知識の塔","rooms":[{"name":"塔の徘徊者","glyph":"塔","hpBase":40,"hpStep":10,"atkBase":11,"atkStep":1},{"name":"記憶の虜","glyph":"虜","hpBase":46,"hpStep":11,"atkBase":12,"atkStep":1},{"name":"知識の主","glyph":"主","hpBase":75,"hpStep":18,"atkBase":13,"atkStep":1,"boss":true}],"stonesBase":6,"stonesStep":3},"daily":{"name":"日替わりダンジョン","enemy":{"name":"日替わりの魔物","glyph":"日","hp":45,"atk":9},"rewards":{"stones":12}},"review":{"name":"復習ダンジョン","enemyGlyph":"亡","hpBase":0,"hpPerQuestion":6,"atk":7,"rewards":{"stones":4}}},"character":{},"cardArt":{},"homeBg":null};
 </script>
 <script>
 /* 学びの絵札 ～知識のダンジョン～ — app.js
@@ -1188,14 +1252,15 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
     stone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 18 8.5 12 20.5 6 8.5Z"/><path d="M6 8.5h12"/></svg>',
     cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="11" height="15" rx="2"/><path d="M5 7v11a2 2 0 0 0 2 2h9"/></svg>',
     dungeon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V9.5a7 7 0 0 1 14 0V20"/><path d="M3 20h18"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/></svg>',
-    gacha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9Z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg>'
+    gacha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9Z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 5l8 6.2"/><path d="M6.2 10.2v8.8h11.6v-8.8"/><path d="M10 19v-4.5h4V19"/></svg>'
   };
 
   const D = { questions: [], qMap: {}, subjects: [], subjectMap: {}, cards: [], cardMap: {}, cardsCfg: null, game: null };
-  const ASSETS = { character: {}, cardArt: {} };
+  const ASSETS = { character: {}, cardArt: {}, homeBg: null };
   let state = null;
   let battle = null;
-  let view = 'cards';
+  let view = 'home';
   let modal = null;
   let ui = { filter: 'all' };
   let resetScroll = false;
@@ -1230,6 +1295,7 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
     }
     await loadAssets();
     loadState();
+    if (!state.seenTutorial) modal = { type: 'tutorial' };
     document.addEventListener('click', onClick);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal) closeModal(); });
     render();
@@ -1289,13 +1355,32 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
   function cracksOfSubject(subject) { return state.review.filter(id => D.qMap[id] && D.qMap[id].subject === subject).length; }
   function expNeeded(level) { return level + 1; }
 
+  function artStageOf(level) {
+    const levels = D.cardsCfg.evolveLevels || [1];
+    let idx = 0;
+    for (let i = 0; i < levels.length; i++) if (level >= levels[i]) idx = i;
+    return idx;
+  }
+  function cardArtOf(def, level) {
+    const entry = ASSETS.cardArt[def.id];
+    if (!entry) return null;
+    if (Array.isArray(entry)) return entry[Math.min(artStageOf(level || 1), entry.length - 1)] || entry[0] || null;
+    if (typeof entry === 'string') return entry;
+    return null;
+  }
+
   function gainExp(cardId) {
     const own = state.owned[cardId];
     if (!own) return null;
-    if (own.level >= D.cardsCfg.maxLevel) return { leveled: false, maxed: true, newLevel: own.level };
+    if (own.level >= D.cardsCfg.maxLevel) return { leveled: false, maxed: true, newLevel: own.level, evolved: false };
+    const beforeStage = artStageOf(own.level);
     own.exp += 1;
-    if (own.exp >= expNeeded(own.level)) { own.level += 1; own.exp = 0; return { leveled: true, maxed: false, newLevel: own.level }; }
-    return { leveled: false, maxed: false, newLevel: own.level };
+    if (own.exp >= expNeeded(own.level)) {
+      own.level += 1; own.exp = 0;
+      const evolved = artStageOf(own.level) > beforeStage;
+      return { leveled: true, maxed: false, newLevel: own.level, evolved };
+    }
+    return { leveled: false, maxed: false, newLevel: own.level, evolved: false };
   }
 
   function grantCard(def) {
@@ -1613,7 +1698,8 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
     if (!window.confirm('セーブデータをすべて消して、最初からにしますか？')) return;
     try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* ignore */ }
     state = defaultState();
-    modal = null; battle = null; view = 'cards'; resetScroll = true;
+    battle = null; view = 'home'; resetScroll = true;
+    modal = { type: 'tutorial' };
     save();
     render();
   }
@@ -1625,6 +1711,7 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
       return;
     }
     if (modal.type === 'question') return; // answered: use つづける
+    if (modal.type === 'tutorial') { state.seenTutorial = true; save(); }
     modal = null;
     render();
   }
@@ -1656,13 +1743,13 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
       case 'go-cards': go('cards'); break;
       case 'next-floor': startFloorBattle(parseInt(t.dataset.floor, 10)); break;
       case 'pull': handlePull(parseInt(t.dataset.n, 10)); break;
-      case 'dismiss-tutorial': state.seenTutorial = true; save(); render(); break;
+      case 'dismiss-tutorial': state.seenTutorial = true; modal = null; save(); render(); break;
       case 'reset': handleReset(); break;
       default: break;
     }
   }
   function go(v) {
-    if (!['cards', 'dungeon', 'gacha'].includes(v)) return;
+    if (!['home', 'cards', 'dungeon', 'gacha'].includes(v)) return;
     battle = null;
     view = v; resetScroll = true;
     render();
@@ -1683,7 +1770,8 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
       appEl.innerHTML = battleHTML();
     } else {
       let body = '';
-      if (view === 'cards') body = homeHTML();
+      if (view === 'home') body = homeHTML();
+      else if (view === 'cards') body = cardsHTML();
       else if (view === 'dungeon') body = dungeonHTML();
       else if (view === 'gacha') body = gachaHTML();
       appEl.innerHTML = headerHTML() + `<main class="main">${body}</main>` + tabbarHTML();
@@ -1708,6 +1796,7 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
       case 'deck': html = deckModalHTML(); break;
       case 'question': html = questionModalHTML(modal); break;
       case 'gacha': html = gachaResultHTML(modal); break;
+      case 'tutorial': html = tutorialModalHTML(); break;
       default: break;
     }
     modalEl.innerHTML = `<div class="modal-backdrop" data-action="backdrop">${html}</div>`;
@@ -1726,7 +1815,7 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
   }
 
   function tabbarHTML() {
-    const tabs = [['cards', '絵札', ICON.cards], ['dungeon', 'ダンジョン', ICON.dungeon], ['gacha', '召喚', ICON.gacha]];
+    const tabs = [['home', 'ホーム', ICON.home], ['cards', '絵札帖', ICON.cards], ['dungeon', 'ダンジョン', ICON.dungeon], ['gacha', '召喚', ICON.gacha]];
     return `<nav class="tabbar" aria-label="メインメニュー"><div class="tabbar__inner">` +
       tabs.map(([id, label, icon]) => `<button type="button" class="tab ${view === id ? 'is-active' : ''}" data-action="tab" data-tab="${id}" ${view === id ? 'aria-current="page"' : ''}>${icon}<span>${label}</span></button>`).join('') +
       `</div></nav>`;
@@ -1740,7 +1829,7 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
     const subj = D.subjectMap[d.subject];
     const inDeck = state.deck.includes(d.id);
     const cracks = cracksOfSubject(d.subject);
-    const art = ASSETS.cardArt[d.id];
+    const art = cardArtOf(d, own ? own.level : 1);
     const classes = ['ehuda', 'ehuda--' + d.rarity.toLowerCase(), 'sub-' + d.subject];
     if (art) classes.push('has-art');
     if (locked) classes.push('is-locked');
@@ -1782,15 +1871,16 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
     return { line: 'おかえりなさい。今日もいっしょにがんばろうね。', mood: 'normal' };
   }
 
-  function tutorialHTML() {
-    return `<section class="tutorial" aria-label="はじめかた">
+  function tutorialModalHTML() {
+    return `<div class="sheet sheet--tutorial" role="dialog" aria-modal="true" aria-label="はじめかた">
+      <div class="sheet__head"><h2 class="sheet__title">はじめかた</h2><button type="button" class="icon-btn" data-action="dismiss-tutorial" aria-label="とじる">×</button></div>
       <ol class="tutorial__steps">
         <li><span class="tutorial__num">1</span><div><b>絵札で出陣</b>ダンジョンで札をタップすると問題が出る。正解で攻撃、まちがえると被ダメージ。</div></li>
         <li><span class="tutorial__num">2</span><div><b>踏破で仲間を増やす</b>階をクリアすると知識の石と新しい絵札が手に入る。</div></li>
-        <li><span class="tutorial__num">3</span><div><b>育てて組む</b>修行でレベルアップ、召喚で新しい札、デッキを組んで次の階へ。</div></li>
+        <li><span class="tutorial__num">3</span><div><b>育てて組む</b>修行でレベルアップ（Lv.4・Lv.7で姿が変化）、召喚で新しい札、デッキを組んで次の階へ。</div></li>
       </ol>
       <button type="button" class="btn btn--gold btn--block" data-action="dismiss-tutorial">わかった、はじめる</button>
-    </section>`;
+    </div>`;
   }
 
   function deckStripHTML() {
@@ -1836,32 +1926,52 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
     const ownedCount = Object.keys(state.owned).length;
     const fallback = '<div class="char-fallback"><span>絵札師の立ち絵<br><small>画像をお待ち中</small></span></div>';
     const mood = ASSETS.character[gs.mood] ? gs.mood : (ASSETS.character.normal ? 'normal' : null);
-    const chars = mood
-      ? `<div class="hero__char">
-          <img src="${ASSETS.character[mood]}" alt="絵札師の女の子" onerror="this.parentNode.classList.add('is-empty');this.remove();">
-          ${fallback}
-        </div>`
-      : `<div class="hero__char is-empty">${fallback}</div>`;
-    const list = D.cards.filter(c => ui.filter === 'all' || c.subject === ui.filter);
-    return `
-      <section class="hero" aria-label="絵札師の部屋">
-        <div class="hero__text">
-          <span class="hero__kicker">絵札師の部屋</span>
-          <p class="hero__title">学びの絵札</p>
-          <span class="hero__sub">知識のダンジョン</span>
-          <div class="bubble">${esc(gs.line)}</div>
+    const charHTML = mood
+      ? `<img src="${ASSETS.character[mood]}" alt="絵札師の女の子" onerror="this.parentNode.classList.add('is-empty');this.remove();">${fallback}`
+      : fallback;
+    const rv = state.review.length;
+    const dailyDone = state.daily === todayKey();
+    const nf = floorDef(state.unlockedFloor);
+    const bgImg = ASSETS.homeBg ? `<img class="lobby__bgimg" src="${ASSETS.homeBg}" alt="">` : '';
+    const avatar = ASSETS.character.normal ? `<img src="${ASSETS.character.normal}" alt="">` : '<span class="profile__seal" aria-hidden="true">札</span>';
+    return `<section class="lobby" aria-label="絵札師の部屋">
+      <div class="lobby__bg" aria-hidden="true">${bgImg}</div>
+      <div class="lobby__top">
+        <div class="profile">
+          <span class="profile__av">${avatar}</span>
+          <span class="profile__text"><span class="profile__name">絵札師</span><span class="profile__sub">絵札 ${ownedCount}/${D.cards.length} ・ 第${state.unlockedFloor}階</span></span>
         </div>
-        ${chars}
-      </section>
-      ${!state.seenTutorial ? tutorialHTML() : ''}
-      <div class="section-head"><h2>絵札帖</h2><span class="section-head__sub">所持 ${ownedCount}/${D.cards.length} ・ 札をタップで修行やデッキ編成</span></div>
+        <button type="button" class="quest" data-action="start-floor" data-floor="${state.unlockedFloor}">
+          <span class="quest__tag">つぎの挑戦</span>
+          <span class="quest__main">第${state.unlockedFloor}階 ・ ${esc(nf.name)}</span>
+          <span class="quest__go" aria-hidden="true">›</span>
+        </button>
+      </div>
+      <div class="lobby__side lobby__side--left">
+        <button type="button" class="lobby-icon" data-action="tab" data-tab="dungeon"><span class="lobby-icon__b">塔</span><span class="lobby-icon__l">ダンジョン</span></button>
+        <button type="button" class="lobby-icon" data-action="start-review" ${rv === 0 ? 'disabled' : ''}><span class="lobby-icon__b">復${rv > 0 ? `<span class="lobby-icon__badge">${rv}</span>` : ''}</span><span class="lobby-icon__l">復習</span></button>
+        <button type="button" class="lobby-icon" data-action="start-daily" ${dailyDone ? 'disabled' : ''}><span class="lobby-icon__b">日</span><span class="lobby-icon__l">${dailyDone ? '日替わり済み' : '日替わり'}</span></button>
+      </div>
+      <div class="lobby__side lobby__side--right">
+        <button type="button" class="lobby-icon" data-action="tab" data-tab="cards"><span class="lobby-icon__b">札</span><span class="lobby-icon__l">絵札帖</span></button>
+        <button type="button" class="lobby-icon" data-action="open-deck"><span class="lobby-icon__b">組</span><span class="lobby-icon__l">デッキ</span></button>
+        <button type="button" class="lobby-icon" data-action="tab" data-tab="gacha"><span class="lobby-icon__b">召</span><span class="lobby-icon__l">召喚</span></button>
+      </div>
+      <div class="lobby__char ${mood ? '' : 'is-empty'}">${charHTML}</div>
+      <div class="lobby__bubble"><span class="lobby__bubble-name">絵札師</span><p>${esc(gs.line)}</p></div>
+    </section>`;
+  }
+
+  function cardsHTML() {
+    const ownedCount = Object.keys(state.owned).length;
+    const list = D.cards.filter(c => ui.filter === 'all' || c.subject === ui.filter);
+    return `<div class="section-head"><h2>絵札帖</h2><span class="section-head__sub">所持 ${ownedCount}/${D.cards.length} ・ 札をタップで修行やデッキ編成</span></div>
       ${deckStripHTML()}
       <div style="height:16px"></div>
       ${filterChipsHTML()}
       <div class="cards-grid">${list.map((c, i) => ehudaHTML(c.id, { i })).join('')}</div>
       <p class="foot-note">問題と絵札は data/ のJSONで差し替えられます。</p>
-      <div class="settings-row"><button type="button" class="link-btn" data-action="reset">セーブデータを消して最初から</button></div>
-    `;
+      <div class="settings-row"><button type="button" class="link-btn" data-action="reset">セーブデータを消して最初から</button></div>`;
   }
 
   /* ---------------- dungeon ---------------- */
@@ -2059,6 +2169,9 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
       const nextPw = own.level < D.cardsCfg.maxLevel ? cardPower(def, own.level + 1) : null;
       const need = expNeeded(own.level);
       const expPct = Math.min(100, Math.round(own.exp / need * 100));
+      const stages = D.cardsCfg.evolveLevels || [1];
+      const stageIdx = artStageOf(own.level);
+      const nextStageLv = stages[stageIdx + 1];
       const actions = [];
       actions.push(`<button type="button" class="btn btn--block ${inDeck ? '' : 'btn--gold'}" data-action="deck-toggle" data-id="${def.id}">${inDeck ? 'デッキから外す' : 'デッキに入れる'}</button>`);
       actions.push(`<button type="button" class="btn btn--block" data-action="train" data-id="${def.id}">修行する（正解で経験値+1）</button>`);
@@ -2075,7 +2188,7 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
             <p class="card-detail__flavor">${esc(def.flavor)}</p>
             <div class="card-detail__note">攻撃力 <b style="color:var(--gold-strong)">${pw}</b>${nextPw ? `（次のLvで ${nextPw}）` : '（最大Lv）'} ・ Lv.${own.level}/${D.cardsCfg.maxLevel}</div>
             <div class="exp-row"><span>経験値 ${own.exp}/${need}</span><div class="bar"><div class="bar__fill" style="width:${expPct}%"></div></div></div>
-            <p class="card-detail__note">${setDone ? `図鑑コンプ（${esc(subj.name)}の3枚）達成：この教科の絵札の攻撃 +${Math.round(D.game.player.setBonus * 100)}%` : `${esc(subj.name)}の札を3枚集めると図鑑コンプで攻撃 +${Math.round(D.game.player.setBonus * 100)}%`}${cracks ? ` ・ ひび ${cracks}問` : ''}</p>
+            <p class="card-detail__note">${setDone ? `図鑑コンプ（${esc(subj.name)}の3枚）達成：この教科の絵札の攻撃 +${Math.round(D.game.player.setBonus * 100)}%` : `${esc(subj.name)}の札を3枚集めると図鑑コンプで攻撃 +${Math.round(D.game.player.setBonus * 100)}%`}${cracks ? ` ・ ひび ${cracks}問` : ''}<br>${nextStageLv ? `進化 ${stageIdx + 1}/${stages.length} ・ Lv.${nextStageLv} で姿が変わる` : `進化 ${stageIdx + 1}/${stages.length} ・ 最終形態`}</p>
           </div>
         </div>
         <div class="action-stack">${actions.join('')}</div>
@@ -2144,8 +2257,8 @@ window.__INLINE_DATA__ = {"questions":{"version":1,"subjects":[{"id":"english","
         }
         lines.push(`<li><span>知識の石</span><b class="plus">+1</b></li>`);
         if (out.reviewCleared) lines.push(`<li><span>ひびが1つ消えた</span><b class="plus">復習クリア</b></li>`);
-        if (m.mode === 'battle' && out.expGain) lines.push(`<li><span>絵札の経験値</span><b class="plus">+1${out.expGain.leveled ? ` → Lv.${out.expGain.newLevel}` : out.expGain.maxed ? '（最大Lv）' : ''}</b></li>`);
-        if (m.mode === 'training' && out.gain) lines.push(`<li><span>絵札の経験値</span><b class="plus">+1${out.gain.leveled ? ` → Lv.${out.gain.newLevel} に上がった！` : out.gain.maxed ? '（最大Lv）' : ''}</b></li>`);
+        if (m.mode === 'battle' && out.expGain) lines.push(`<li><span>絵札の経験値</span><b class="plus">+1${out.expGain.leveled ? ` → Lv.${out.expGain.newLevel}` : out.expGain.maxed ? '（最大Lv）' : ''}${out.expGain.evolved ? ' ・ 姿が変わった！' : ''}</b></li>`);
+        if (m.mode === 'training' && out.gain) lines.push(`<li><span>絵札の経験値</span><b class="plus">+1${out.gain.leveled ? ` → Lv.${out.gain.newLevel} に上がった！${out.gain.evolved ? ' 姿が変わった！' : ''}` : out.gain.maxed ? '（最大Lv）' : ''}</b></li>`);
       } else {
         if (m.mode === 'battle') lines.push(`<li><span>敵の攻撃</span><b class="minus">${out.dmg} ダメージ</b></li>`);
         lines.push(`<li><span>正解</span><b>${esc(out.answerText)}</b></li>`);

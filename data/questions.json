@@ -31,1122 +31,1122 @@
     {
       "id": "eng-01",
       "subject": "english",
-      "difficulty": 1,
-      "q": "「apple」の意味は？",
+      "difficulty": 2,
+      "q": "「She decided to postpone the meeting until next week.」の postpone に最も近い意味は？",
       "choices": [
-        "りんご",
-        "みかん",
-        "ぶどう",
-        "いちご"
+        "延期する",
+        "中止する",
+        "前倒しする",
+        "延長する"
       ],
       "answer": 0,
-      "explain": "apple は「りんご」。果物の基本単語です。"
+      "explain": "postpone は「延期する」。post（後に）＋pone（置く）で「後ろに置く」。"
     },
     {
       "id": "eng-02",
       "subject": "english",
-      "difficulty": 1,
-      "q": "「library」の意味は？",
+      "difficulty": 2,
+      "q": "「The scientist's discovery had a significant impact on the field.」の significant に最も近い語は？",
       "choices": [
-        "博物館",
-        "図書館",
-        "美術館",
-        "映画館"
+        "minor",
+        "important",
+        "sudden",
+        "accidental"
       ],
       "answer": 1,
-      "explain": "library は「図書館」。lib（本）から覚えると忘れにくいです。"
+      "explain": "significant は「重要な、意義ある」。significant impact = 大きな影響。"
     },
     {
       "id": "eng-03",
       "subject": "english",
-      "difficulty": 1,
-      "q": "「dangerous」の意味は？",
+      "difficulty": 3,
+      "q": "If I ___ more time, I would learn another language.",
       "choices": [
-        "安全な",
-        "静かな",
-        "危険な",
-        "にぎやかな"
+        "have",
+        "will have",
+        "had",
+        "am having"
       ],
       "answer": 2,
-      "explain": "danger（危険）＋ous で「危険な」。"
+      "explain": "仮定法過去：If + 主語 + 過去形, 主語 + would + 動詞の原形。現在の事実に反する仮定。"
     },
     {
       "id": "eng-04",
       "subject": "english",
-      "difficulty": 2,
-      "q": "「improve」の意味は？",
+      "difficulty": 3,
+      "q": "The report, ___ was published last month, attracted a lot of attention.",
       "choices": [
-        "悪化させる",
-        "遅らせる",
-        "借りる",
-        "改善する"
+        "that",
+        "what",
+        "who",
+        "which"
       ],
       "answer": 3,
-      "explain": "improve は「改善する・上達する」。"
+      "explain": "非制限用法の関係代名詞は that ではなく which（人以外を先行詞に「そしてそれは」）。"
     },
     {
       "id": "eng-05",
       "subject": "english",
-      "difficulty": 1,
-      "q": "「borrow」の意味は？",
+      "difficulty": 3,
+      "q": "By the time we arrived at the station, the train ___.",
       "choices": [
-        "借りる",
-        "貸す",
-        "返す",
-        "買う"
+        "had already left",
+        "has already left",
+        "was already leaving",
+        "already leaves"
       ],
       "answer": 0,
-      "explain": "borrow は「借りる」、貸すは lend。"
+      "explain": "「到着したときにはもう出ていた」＝過去の時点より前の完了なので過去完了 had left。"
     },
     {
       "id": "eng-06",
       "subject": "english",
-      "difficulty": 1,
-      "q": "「future」の意味は？",
+      "difficulty": 2,
+      "q": "He is used to ___ up early in the morning.",
       "choices": [
-        "過去",
-        "未来",
-        "現在",
-        "永遠"
+        "get",
+        "getting",
+        "got",
+        "gets"
       ],
       "answer": 1,
-      "explain": "future は「未来」、過去は past。"
+      "explain": "be used to 〜ing で「〜することに慣れている」。to は前置詞なので動名詞。"
     },
     {
       "id": "eng-07",
       "subject": "english",
-      "difficulty": 1,
-      "q": "「decide」の意味は？",
+      "difficulty": 2,
+      "q": "「The committee reached a consensus on the new policy.」の consensus の意味は？",
       "choices": [
-        "疑う",
-        "説明する",
-        "決める",
-        "招待する"
+        "対立",
+        "変更",
+        "合意",
+        "延期"
       ],
       "answer": 2,
-      "explain": "decide は「決める」。名詞は decision。"
+      "explain": "reach a consensus で「合意に達する」。"
     },
     {
       "id": "eng-08",
       "subject": "english",
       "difficulty": 2,
-      "q": "「invite」の意味は？",
+      "q": "「Despite the heavy rain, the match continued.」の Despite に最も近い表現は？",
       "choices": [
-        "断る",
-        "訪問する",
-        "約束する",
-        "招待する"
+        "Because of",
+        "Instead of",
+        "According to",
+        "In spite of"
       ],
       "answer": 3,
-      "explain": "invite は「招待する」。名詞は invitation。"
+      "explain": "Despite = In spite of（〜にもかかわらず）。後ろには名詞が続く。"
     },
     {
       "id": "eng-09",
       "subject": "english",
       "difficulty": 2,
-      "q": "「necessary」の意味は？",
+      "q": "Many cities are now using “green roofs”—rooftops covered with plants—to reduce the heat inside buildings. 都市が green roofs を使う目的は？",
       "choices": [
-        "必要な",
-        "不可能な",
-        "十分な",
-        "珍しい"
+        "建物の中の熱を減らすため",
+        "屋根を軽くするため",
+        "植物を売るため",
+        "交通量を減らすため"
       ],
       "answer": 0,
-      "explain": "necessary は「必要な」。"
+      "explain": "to reduce the heat inside buildings（建物内の熱を減らすため）とある。"
     },
     {
       "id": "eng-10",
       "subject": "english",
-      "difficulty": 2,
-      "q": "「environment」の意味は？",
+      "difficulty": 3,
+      "q": "「The museum will be closed on Mondays, except on national holidays.」の内容に合うものは？",
       "choices": [
-        "政府",
-        "環境",
-        "経験",
-        "実験"
+        "月曜は祝日でも休館する",
+        "月曜は休館だが、祝日は開館する",
+        "祝日はすべて開館する",
+        "月曜以外はすべて休館する"
       ],
       "answer": 1,
-      "explain": "environment は「環境」。environmental は「環境の」。"
+      "explain": "except on national holidays = 祝日の場合を除く（祝日は開館）。"
     },
     {
       "id": "eng-11",
       "subject": "english",
-      "difficulty": 1,
-      "q": "「forget」の意味は？",
+      "difficulty": 3,
+      "q": "It is essential that every student ___ the safety rules.",
       "choices": [
-        "覚える",
-        "思い出す",
-        "忘れる",
-        "理解する"
+        "follows",
+        "following",
+        "follow",
+        "followed"
       ],
       "answer": 2,
-      "explain": "forget は「忘れる」、反対語は remember。"
+      "explain": "It is essential that 節では動詞は原形（should が省略された形）になる。"
     },
     {
       "id": "eng-12",
       "subject": "english",
-      "difficulty": 1,
-      "q": "「promise」の意味は？",
+      "difficulty": 3,
+      "q": "The new system allows users to save their data without ___ to the internet.",
       "choices": [
-        "約束を破る",
-        "提案する",
-        "記録する",
-        "約束する"
+        "connect",
+        "connected",
+        "connects",
+        "being connected"
       ],
       "answer": 3,
-      "explain": "promise は「約束（する）」。"
+      "explain": "without は前置詞なので後ろは名詞／動名詞。be connected to の動名詞 being connected。"
     },
     {
       "id": "eng-13",
       "subject": "english",
-      "difficulty": 1,
-      "q": "「arrive」の意味は？",
+      "difficulty": 2,
+      "q": "「The theory was eventually ___ by many experiments.」に入る最も適切な語は？",
       "choices": [
-        "到着する",
-        "出発する",
-        "通過する",
-        "滞在する"
+        "supported",
+        "supposed",
+        "surrounded",
+        "suggested"
       ],
       "answer": 0,
-      "explain": "arrive は「到着する」。到着は arrival。"
+      "explain": "support は「支持する、裏づける」。theory was supported by experiments = 実験に裏づけられた。"
     },
     {
       "id": "eng-14",
       "subject": "english",
-      "difficulty": 2,
-      "q": "「suggest」の意味は？",
+      "difficulty": 3,
+      "q": "No sooner had he entered the room ___ the lights went out.",
       "choices": [
-        "拒否する",
-        "提案する",
-        "要求する",
-        "報告する"
+        "then",
+        "than",
+        "when",
+        "that"
       ],
       "answer": 1,
-      "explain": "suggest は「提案する」。名詞は suggestion。"
+      "explain": "No sooner ... than 〜 で「〜するやいなや」。"
     },
     {
       "id": "eng-15",
       "subject": "english",
-      "difficulty": 1,
-      "q": "「important」の意味は？",
+      "difficulty": 2,
+      "q": "A recent survey shows that students who study in short, frequent sessions remember vocabulary better than those who study for long hours only once a week. 調査の結果に合うものは？",
       "choices": [
-        "便利な",
-        "ひまな",
-        "重要な",
-        "親切な"
+        "週1回長時間勉強する生徒の方が語彙をよく覚えている",
+        "勉強の時間が長いほど語彙がよく身につく",
+        "短時間で頻繁に勉強する生徒の方が語彙をよく覚えている",
+        "勉強のしかたは語彙の記憶に影響しない"
       ],
       "answer": 2,
-      "explain": "important は「重要な・大切な」。"
+      "explain": "A who study in short, frequent sessions remember ... better than B とある。"
     },
     {
       "id": "eng-16",
       "subject": "english",
       "difficulty": 2,
-      "q": "「increase」の意味は？",
+      "q": "Please let me know ___ you can attend the meeting.",
       "choices": [
-        "減る",
-        "保つ",
-        "測る",
-        "増える"
+        "that",
+        "what",
+        "which",
+        "whether"
       ],
       "answer": 3,
-      "explain": "increase は「増える・増やす」、反対語は decrease。"
+      "explain": "whether は「〜かどうか」を表す接続詞。whether you can attend で「出席できるかどうか」。"
     },
     {
       "id": "mat-01",
       "subject": "math",
       "difficulty": 1,
-      "q": "2x + 3 = 11 のとき、x の値は？",
+      "q": "(x + 2)(x − 3) を展開すると？",
       "choices": [
-        "4",
-        "3",
-        "5",
-        "7"
+        "x² − x − 6",
+        "x² + x − 6",
+        "x² − 5x − 6",
+        "x² − x + 6"
       ],
       "answer": 0,
-      "explain": "2x = 11 − 3 = 8 なので x = 4。"
+      "explain": "x² + (−3+2)x + (−6) = x² − x − 6。"
     },
     {
       "id": "mat-02",
       "subject": "math",
       "difficulty": 1,
-      "q": "三角形の内角の和は？",
+      "q": "2次関数 y = (x − 2)² + 3 のグラフの頂点の座標は？",
       "choices": [
-        "90°",
-        "180°",
-        "360°",
-        "270°"
+        "(−2, 3)",
+        "(2, 3)",
+        "(2, −3)",
+        "(−2, −3)"
       ],
       "answer": 1,
-      "explain": "三角形の3つの角の和は 180°。四角形は 360°。"
+      "explain": "y = a(x − p)² + q の頂点は (p, q)。"
     },
     {
       "id": "mat-03",
       "subject": "math",
-      "difficulty": 1,
-      "q": "√16 の値は？",
+      "difficulty": 2,
+      "q": "0° ≦ θ ≦ 180° のとき、cos θ = −1/2 を満たす θ は？",
       "choices": [
-        "8",
-        "16",
-        "4",
-        "256"
+        "60°",
+        "150°",
+        "120°",
+        "90°"
       ],
       "answer": 2,
-      "explain": "4 × 4 = 16 なので √16 = 4。"
+      "explain": "cos 60° = 1/2 なので、その補角 180° − 60° = 120° で −1/2。"
     },
     {
       "id": "mat-04",
       "subject": "math",
-      "difficulty": 1,
-      "q": "3³（3の3乗）は？",
+      "difficulty": 2,
+      "q": "2次方程式 x² − 4x + 1 = 0 の解は？",
       "choices": [
-        "9",
-        "81",
-        "6",
-        "27"
+        "2 ± √2",
+        "4 ± √3",
+        "1 ± √3",
+        "2 ± √3"
       ],
       "answer": 3,
-      "explain": "3 × 3 × 3 = 27。"
+      "explain": "解の公式より x = (4 ± √(16 − 4)) / 2 = (4 ± 2√3) / 2 = 2 ± √3。"
     },
     {
       "id": "mat-05",
       "subject": "math",
       "difficulty": 2,
-      "q": "半径 r の円の面積は？",
+      "q": "等差数列 3, 7, 11, … の第10項は？",
       "choices": [
-        "πr²",
-        "2πr",
-        "πr",
-        "2πr²"
+        "39",
+        "43",
+        "35",
+        "40"
       ],
       "answer": 0,
-      "explain": "円の面積は πr²、円周は 2πr。"
+      "explain": "初項 3、公差 4 なので a₁₀ = 3 + 9×4 = 39。"
     },
     {
       "id": "mat-06",
       "subject": "math",
-      "difficulty": 1,
-      "q": "税込 1100 円、消費税 10% のときの税抜価格は？",
+      "difficulty": 2,
+      "q": "等比数列 2, 6, 18, … の第5項は？",
       "choices": [
-        "990 円",
-        "1000 円",
-        "1100 円",
-        "1210 円"
+        "54",
+        "162",
+        "486",
+        "108"
       ],
       "answer": 1,
-      "explain": "1000 × 1.1 = 1100 なので、税抜は 1000 円。"
+      "explain": "初項 2、公比 3 なので a₅ = 2×3⁴ = 162。"
     },
     {
       "id": "mat-07",
       "subject": "math",
-      "difficulty": 2,
-      "q": "2点 (1, 2) と (5, 6) を結ぶ線分の中点は？",
+      "difficulty": 1,
+      "q": "5人の中から2人を選ぶ選び方の総数は？",
       "choices": [
-        "(2, 3)",
-        "(4, 5)",
-        "(3, 4)",
-        "(6, 8)"
+        "20通り",
+        "5通り",
+        "10通り",
+        "15通り"
       ],
       "answer": 2,
-      "explain": "中点はそれぞれの座標の平均：( (1+5)/2, (2+6)/2 ) = (3, 4)。"
+      "explain": "₅C₂ = (5×4) / (2×1) = 10。順序を区別しないので割る。"
     },
     {
       "id": "mat-08",
       "subject": "math",
       "difficulty": 2,
-      "q": "六角形の内角の和は？",
+      "q": "0, 1, 2, 3 の4つの数字から異なる2個を使ってできる2桁の整数は何個？",
       "choices": [
-        "360°",
-        "540°",
-        "900°",
-        "720°"
+        "12個",
+        "6個",
+        "16個",
+        "9個"
       ],
       "answer": 3,
-      "explain": "n角形の内角の和は (n−2)×180°。(6−2)×180 = 720°。"
+      "explain": "十の位は 1,2,3 の3通り、一の位は残り3通り → 3×3 = 9個。"
     },
     {
       "id": "mat-09",
       "subject": "math",
       "difficulty": 2,
-      "q": "sin 30° の値は？",
+      "q": "大小2個のさいころを同時に投げるとき、出る目の和が5になる確率は？",
       "choices": [
-        "1/2",
-        "1",
-        "√3/2",
-        "0"
+        "1/9",
+        "1/6",
+        "5/36",
+        "1/12"
       ],
       "answer": 0,
-      "explain": "sin 30° = 1/2。60° は √3/2、90° は 1。"
+      "explain": "和が5は (1,4)(2,3)(3,2)(4,1) の4通り。4/36 = 1/9。"
     },
     {
       "id": "mat-10",
       "subject": "math",
       "difficulty": 1,
-      "q": "等差数列 2, 5, 8, 11 の次の項は？",
+      "q": "円 x² + y² = 25 の中心と半径の組合せは？",
       "choices": [
-        "13",
-        "14",
-        "15",
-        "12"
+        "中心 (0, 0)、半径 25",
+        "中心 (0, 0)、半径 5",
+        "中心 (5, 0)、半径 5",
+        "中心 (0, 5)、半径 25"
       ],
       "answer": 1,
-      "explain": "3ずつ増えるので次の項は 11 + 3 = 14。"
+      "explain": "x² + y² = r² は中心 (0,0)、半径 r。r² = 25 なので r = 5。"
     },
     {
       "id": "mat-11",
       "subject": "math",
-      "difficulty": 1,
-      "q": "1 から 10 までの整数の和は？",
+      "difficulty": 2,
+      "q": "f(x) = x³ − 3x のとき、f′(2) の値は？",
       "choices": [
-        "50",
-        "45",
-        "55",
-        "60"
+        "12",
+        "3",
+        "9",
+        "18"
       ],
       "answer": 2,
-      "explain": "1+10=11 の組が5個 → 11 × 5 = 55。"
+      "explain": "f′(x) = 3x² − 3 なので f′(2) = 12 − 3 = 9。"
     },
     {
       "id": "mat-12",
       "subject": "math",
-      "difficulty": 1,
-      "q": "さいころを1回投げて偶数の目が出る確率は？",
+      "difficulty": 2,
+      "q": "定積分 ∫₀² x² dx の値は？",
       "choices": [
-        "1/3",
-        "1/6",
-        "2/3",
-        "1/2"
+        "4",
+        "2",
+        "16/3",
+        "8/3"
       ],
       "answer": 3,
-      "explain": "偶数は 2・4・6 の3つなので 3/6 = 1/2。"
+      "explain": "∫x²dx = x³/3 なので (2³/3) − 0 = 8/3。"
     },
     {
       "id": "mat-13",
       "subject": "math",
-      "difficulty": 1,
-      "q": "底辺 6cm・高さ 4cm の三角形の面積は？",
+      "difficulty": 2,
+      "q": "ベクトル a = (1, 2), b = (3, −1) の内積 a・b の値は？",
       "choices": [
-        "12cm²",
-        "24cm²",
-        "10cm²",
-        "48cm²"
+        "1",
+        "5",
+        "−1",
+        "7"
       ],
       "answer": 0,
-      "explain": "面積 = 底辺 × 高さ ÷ 2 = 6 × 4 ÷ 2 = 12cm²。"
+      "explain": "a・b = 1×3 + 2×(−1) = 1。"
     },
     {
       "id": "mat-14",
       "subject": "math",
-      "difficulty": 2,
-      "q": "x² − 5x + 6 を因数分解すると？",
+      "difficulty": 1,
+      "q": "2点 (1, 2), (4, 6) を通る直線の傾きは？",
       "choices": [
-        "(x−1)(x−6)",
-        "(x−2)(x−3)",
-        "(x+2)(x+3)",
-        "(x−5)(x−1)"
+        "3/4",
+        "4/3",
+        "2",
+        "−4/3"
       ],
       "answer": 1,
-      "explain": "かけて 6、たして −5 になるのは −2 と −3。"
+      "explain": "傾き = (6 − 2) / (4 − 1) = 4/3。"
     },
     {
       "id": "mat-15",
       "subject": "math",
       "difficulty": 1,
-      "q": "次のうち素数はどれ？",
+      "q": "集合 A = {1, 2, 3}, B = {2, 3, 4} のとき、A ∩ B は？",
       "choices": [
-        "9",
-        "15",
-        "7",
-        "21"
+        "{1, 2, 3, 4}",
+        "{1, 4}",
+        "{2, 3}",
+        "∅"
       ],
       "answer": 2,
-      "explain": "素数は 1 とその数自身しか割り切れない数。7 が素数です。"
+      "explain": "共通部分 A ∩ B はどちらにも含まれる要素 {2, 3}。"
     },
     {
       "id": "mat-16",
       "subject": "math",
       "difficulty": 2,
-      "q": "円柱の体積を求める式は？",
+      "q": "不等式 x² − x − 6 < 0 の解は？",
       "choices": [
-        "底面積 × 高さ ÷ 3",
-        "底面の円周 × 高さ",
-        "半径 × 半径 × 高さ",
-        "底面積 × 高さ"
+        "x < −2, 3 < x",
+        "−3 < x < 2",
+        "x < −3, 2 < x",
+        "−2 < x < 3"
       ],
       "answer": 3,
-      "explain": "円柱の体積は 底面積 × 高さ。÷3 になるのは角錐・円錐です。"
+      "explain": "(x − 3)(x + 2) < 0。解は −2 < x < 3。"
     },
     {
       "id": "his-01",
       "subject": "history",
       "difficulty": 2,
-      "q": "日本で最初の元号は？",
+      "q": "飛鳥時代、冠位十二階の制度を定めた人物は？",
       "choices": [
-        "大化",
-        "明治",
-        "貞観",
-        "白雉"
+        "聖徳太子",
+        "中大兄皇子",
+        "天智天皇",
+        "聖武天皇"
       ],
       "answer": 0,
-      "explain": "645 年前後に使われた「大化」が日本最初の元号です。"
+      "explain": "603年、聖徳太子（厩戸皇子）が冠位十二階を定め、607年に十七条の憲法を示したとされる。"
     },
     {
       "id": "his-02",
       "subject": "history",
-      "difficulty": 1,
-      "q": "1600年の関ヶ原の戦いで勝利したのは？",
+      "difficulty": 2,
+      "q": "672年の壬申の乱に勝利し、即位したのは？",
       "choices": [
-        "石田三成",
-        "徳川家康",
-        "豊臣秀吉",
-        "織田信長"
+        "天智天皇",
+        "天武天皇",
+        "弘文天皇",
+        "文武天皇"
       ],
       "answer": 1,
-      "explain": "関ヶ原の戦いは徳川家康（東軍）が石田三成（西軍）に勝利しました。"
+      "explain": "壬申の乱で大海人皇子が大友皇子を破り、天武天皇として即位した。"
     },
     {
       "id": "his-03",
       "subject": "history",
-      "difficulty": 1,
-      "q": "鎌倉幕府を開いた人物は？",
+      "difficulty": 2,
+      "q": "894年、遣唐使の停止を建議した人物は？",
       "choices": [
-        "源義経",
-        "足利尊氏",
-        "源頼朝",
-        "平清盛"
+        "最澄",
+        "空海",
+        "菅原道真",
+        "橘諸兄"
       ],
       "answer": 2,
-      "explain": "1192年（諸説あり）、源頼朝が鎌倉幕府を開きました。"
+      "explain": "菅原道真の建議により遣唐使は停止された。"
     },
     {
       "id": "his-04",
       "subject": "history",
       "difficulty": 1,
-      "q": "1853年に来航し開国を求めたアメリカの提督は？",
+      "q": "平安時代の摂関政治で、摂政・関白をほぼ独占した氏族は？",
       "choices": [
-        "ハリス",
-        "リンカーン",
-        "マッカーサー",
-        "ペリー"
+        "平氏",
+        "源氏",
+        "菅原氏",
+        "藤原氏"
       ],
       "answer": 3,
-      "explain": "1853年にペリーが浦賀に来航し、翌年日米和親条約を結びました。"
+      "explain": "藤原北家が摂政・関白を独占し、藤原道長・頼通の時代に最盛期を迎えた。"
     },
     {
       "id": "his-05",
       "subject": "history",
       "difficulty": 2,
-      "q": "平安京に都が移されたのは何年？",
+      "q": "鎌倉幕府で、御成敗式目を制定した人物は？",
       "choices": [
-        "794年",
-        "710年",
-        "1192年",
-        "1603年"
+        "北条泰時",
+        "源頼朝",
+        "北条時宗",
+        "北条政子"
       ],
       "answer": 0,
-      "explain": "794年、桓武天皇が平安京（京都）に都を移しました。"
+      "explain": "1232年、3代執権・北条泰時が御成敗式目を制定した。"
     },
     {
       "id": "his-06",
       "subject": "history",
-      "difficulty": 1,
-      "q": "室町幕府を開いた人物は？",
+      "difficulty": 2,
+      "q": "室町時代の日明貿易で勘合符が使われた目的は？",
       "choices": [
-        "足利義満",
-        "足利尊氏",
-        "北条時宗",
-        "徳川家光"
+        "年貢を免除するため",
+        "正式な貿易船を見分け、密貿易を防ぐため",
+        "銀の価値を定めるため",
+        "領地の所有を証明するため"
       ],
       "answer": 1,
-      "explain": "1338年、足利尊氏が室町幕府を開きました。義満は金閣寺を建てた3代将軍。"
+      "explain": "勘合符は明が発行した割符で、正式な遣明船かどうかを確認するために用いられた。"
     },
     {
       "id": "his-07",
       "subject": "history",
-      "difficulty": 1,
-      "q": "フランス革命が始まったのは何年？",
+      "difficulty": 2,
+      "q": "1575年、鉄砲を組織的に用いたとされる戦いは？",
       "choices": [
-        "1776年",
-        "1804年",
-        "1789年",
-        "1868年"
+        "桶狭間の戦い",
+        "関ヶ原の戦い",
+        "長篠の戦い",
+        "川中島の戦い"
       ],
       "answer": 2,
-      "explain": "1789年、バスティーユ牢獄の襲撃からフランス革命が始まりました。"
+      "explain": "1575年、織田信長・徳川家康が武田勝頼を破った長篠の戦い。"
     },
     {
       "id": "his-08",
       "subject": "history",
-      "difficulty": 2,
-      "q": "大政奉還を行った江戸幕府の将軍は？",
+      "difficulty": 1,
+      "q": "豊臣秀吉が全国の田畑の面積と収穫量を調査させた政策は？",
       "choices": [
-        "徳川家茂",
-        "徳川家康",
-        "徳川吉宗",
-        "徳川慶喜"
+        "刀狩",
+        "楽市・楽座",
+        "惣無事令",
+        "太閤検地"
       ],
       "answer": 3,
-      "explain": "1867年、15代将軍・徳川慶喜が政権を天皇に返しました。"
+      "explain": "太閤検地で全国の田畑の石高を調べ、年貢の基準を統一した。"
     },
     {
       "id": "his-09",
       "subject": "history",
-      "difficulty": 1,
-      "q": "日本国憲法が施行されたのは何年？",
+      "difficulty": 2,
+      "q": "江戸幕府が外様大名に課し、その財政を苦しめた土木工事の負担を何という？",
       "choices": [
-        "1947年",
-        "1945年",
-        "1889年",
-        "1952年"
+        "手伝普請",
+        "参勤交代",
+        "武家諸法度",
+        "禁中並公家諸法度"
       ],
       "answer": 0,
-      "explain": "日本国憲法は 1946 年に公布、1947 年に施行されました。"
+      "explain": "外様大名に課した城普請・河川工事などの負担を手伝普請（天下普請）という。"
     },
     {
       "id": "his-10",
       "subject": "history",
-      "difficulty": 2,
-      "q": "聖徳太子が定めたとされる法は？",
+      "difficulty": 1,
+      "q": "享保の改革を進めた江戸幕府の将軍は？",
       "choices": [
-        "大宝律令",
-        "十七条の憲法",
-        "御成敗式目",
-        "五箇条の御誓文"
+        "徳川家康",
+        "徳川吉宗",
+        "徳川家光",
+        "徳川綱吉"
       ],
       "answer": 1,
-      "explain": "十七条の憲法は、聖徳太子が定めたとされる役人の心得です。"
+      "explain": "徳川吉宗は質素倹約、新田開発、公事方御定書などを定めた。"
     },
     {
       "id": "his-11",
       "subject": "history",
       "difficulty": 2,
-      "q": "奈良の大仏を造ったことで知られる天皇は？",
+      "q": "1858年、大老として日米修好通商条約を結んだ人物は？",
       "choices": [
-        "桓武天皇",
-        "推古天皇",
-        "聖武天皇",
-        "明治天皇"
+        "岩倉具視",
+        "西郷隆盛",
+        "井伊直弼",
+        "徳川慶喜"
       ],
       "answer": 2,
-      "explain": "聖武天皇が奈良に東大寺の大仏を造らせました。"
+      "explain": "大老・井伊直弼が1858年に日米修好通商条約を結んだ。"
     },
     {
       "id": "his-12",
       "subject": "history",
-      "difficulty": 2,
-      "q": "第一次世界大戦が始まったのは何年？",
+      "difficulty": 1,
+      "q": "1871年、藩を廃止して県を置いた改革は？",
       "choices": [
-        "1939年",
-        "1904年",
-        "1945年",
-        "1914年"
+        "版籍奉還",
+        "地租改正",
+        "殖産興業",
+        "廃藩置県"
       ],
       "answer": 3,
-      "explain": "1914年に第一次世界大戦が始まり、1918年に終わりました。"
+      "explain": "1871年の廃藩置県で、全国の藩が廃止され府県が置かれた。"
     },
     {
       "id": "his-13",
       "subject": "history",
       "difficulty": 1,
-      "q": "ルネサンスが最初に花開いた国は？",
+      "q": "アメリカ独立宣言が採択された年は？",
       "choices": [
-        "イタリア",
-        "フランス",
-        "イギリス",
-        "ドイツ"
+        "1776年",
+        "1789年",
+        "1600年",
+        "1865年"
       ],
       "answer": 0,
-      "explain": "ルネサンスはイタリアのフィレンツェなどで始まりました。"
+      "explain": "1776年、アメリカ独立宣言が採択された。"
     },
     {
       "id": "his-14",
       "subject": "history",
       "difficulty": 2,
-      "q": "大宝律令が制定されたのは何年？",
+      "q": "18世紀後半〜19世紀、綿工業の機械化を背景にイギリスで進んだ変革は？",
       "choices": [
-        "645年",
-        "701年",
-        "794年",
-        "1185年"
+        "フランス革命",
+        "産業革命",
+        "イタリア統一",
+        "南北戦争"
       ],
       "answer": 1,
-      "explain": "701年、大宝律令が制定され、本格的な律令国家の仕組みが整いました。"
+      "explain": "イギリスの綿工業から始まり、蒸気機関の普及で工業化が進んだ。"
     },
     {
       "id": "his-15",
       "subject": "history",
       "difficulty": 1,
-      "q": "第二次世界大戦が終わったのは何年？",
+      "q": "第一次世界大戦後、1920年に設立された国際組織は？",
       "choices": [
-        "1918年",
-        "1939年",
-        "1945年",
-        "1950年"
+        "国際連合",
+        "NATO",
+        "国際連盟",
+        "欧州連合"
       ],
       "answer": 2,
-      "explain": "1945年8月、日本が降伏し第二次世界大戦が終わりました。"
+      "explain": "第一次世界大戦後の講和後、1920年に国際連盟が設立された。"
     },
     {
       "id": "his-16",
       "subject": "history",
-      "difficulty": 2,
-      "q": "明治政府が「五箇条の御誓文」を出したのは？",
+      "difficulty": 1,
+      "q": "日本国憲法の基本原理に含まれないものは？",
       "choices": [
-        "徳川慶喜",
-        "聖武天皇",
-        "後鳥羽天皇",
-        "明治天皇"
+        "国民主権",
+        "平和主義",
+        "基本的人権の尊重",
+        "天皇主権"
       ],
       "answer": 3,
-      "explain": "1868年、明治天皇が五箇条の御誓文を示し、新しい政治の方針を定めました。"
+      "explain": "日本国憲法の三原理は国民主権・平和主義・基本的人権の尊重。天皇は象徴である。"
     },
     {
       "id": "sci-01",
       "subject": "science",
-      "difficulty": 1,
-      "q": "水の化学式は？",
+      "difficulty": 2,
+      "q": "水酸化ナトリウム水溶液と塩酸の中和を表す正しいイオン反応式は？",
       "choices": [
-        "H₂O",
-        "CO₂",
-        "O₂",
-        "NaCl"
+        "H⁺ + OH⁻ → H₂O",
+        "Na⁺ + Cl⁻ → NaCl",
+        "H⁺ + Cl⁻ → HCl",
+        "Na⁺ + OH⁻ → NaOH"
       ],
       "answer": 0,
-      "explain": "水は水素 H が2つ、酸素 O が1つで H₂O。"
+      "explain": "中和では水素イオンと水酸化物イオンが結びついて水ができる。"
     },
     {
       "id": "sci-02",
       "subject": "science",
-      "difficulty": 1,
-      "q": "植物が光合成で吸収する気体は？",
+      "difficulty": 2,
+      "q": "質量 2.0 kg の物体を高さ 1.0 m までゆっくり持ち上げる仕事は？（g = 9.8 m/s²）",
       "choices": [
-        "酸素",
-        "二酸化炭素",
-        "窒素",
-        "水素"
+        "2.0 J",
+        "19.6 J",
+        "9.8 J",
+        "196 J"
       ],
       "answer": 1,
-      "explain": "光合成では二酸化炭素と水から、酸素を出して養分を作ります。"
+      "explain": "仕事 W = mgh = 2.0 × 9.8 × 1.0 = 19.6 J。"
     },
     {
       "id": "sci-03",
       "subject": "science",
       "difficulty": 1,
-      "q": "力の大きさを表す単位は？",
+      "q": "音の高さは何によって決まるか？",
       "choices": [
-        "ジュール",
-        "ワット",
-        "ニュートン",
-        "アンペア"
+        "振幅",
+        "音の速さ",
+        "振動数",
+        "気温"
       ],
       "answer": 2,
-      "explain": "力の単位はニュートン（N）、エネルギーの単位はジュール（J）。"
+      "explain": "振動数が大きいほど高い音になる。振幅は音の大きさを決める。"
     },
     {
       "id": "sci-04",
       "subject": "science",
-      "difficulty": 1,
-      "q": "地球が太陽のまわりを1周するのにかかる時間は？",
+      "difficulty": 2,
+      "q": "銅板を硝酸銀水溶液に入れると銀が析出する。この反応の説明として正しいものは？",
       "choices": [
-        "約1か月",
-        "約24時間",
-        "約10年",
-        "約1年"
+        "銀が電子を失って酸化される",
+        "銅が電子を受け取って還元される",
+        "どちらも還元される",
+        "銅が電子を失って酸化される"
       ],
       "answer": 3,
-      "explain": "地球は約1年（365日余り）かけて太陽を1周します。"
+      "explain": "銅は Cu → Cu²⁺ + 2e⁻ と電子を失い酸化される。銀イオンは還元されて銀になる。"
     },
     {
       "id": "sci-05",
       "subject": "science",
       "difficulty": 1,
-      "q": "生物の設計図ともいわれる物質は？",
+      "q": "ヒトのABO式血液型で、AB型の人の遺伝子型は？",
       "choices": [
-        "DNA",
-        "デンプン",
-        "脂肪",
-        "鉄"
+        "AB",
+        "AO",
+        "BO",
+        "OO"
       ],
       "answer": 0,
-      "explain": "DNA には遺伝情報が入っていて、生物の設計図とも呼ばれます。"
+      "explain": "AとBは共優性なので、AB型は遺伝子型 AB。"
     },
     {
       "id": "sci-06",
       "subject": "science",
-      "difficulty": 1,
-      "q": "音が伝わらない場所は？",
+      "difficulty": 2,
+      "q": "転写によってつくられる分子は？",
       "choices": [
-        "水の中",
-        "真空",
-        "空気の中",
-        "金属の中"
+        "タンパク質",
+        "mRNA",
+        "DNA",
+        "ATP"
       ],
       "answer": 1,
-      "explain": "音は空気や水などの「もの」のふるえで伝わるため、真空では伝わりません。"
+      "explain": "DNAの情報を写し取ってつくられるのがmRNAで、翻訳でタンパク質が合成される。"
     },
     {
       "id": "sci-07",
       "subject": "science",
-      "difficulty": 2,
-      "q": "酸とアルカリを混ぜると起きる反応は？",
+      "difficulty": 1,
+      "q": "マグニチュードの値が1大きくなると、地震のエネルギーはおよそ何倍になるか？",
       "choices": [
-        "燃焼",
-        "蒸発",
-        "中和",
-        "分解"
+        "約10倍",
+        "約2倍",
+        "約32倍",
+        "約100倍"
       ],
       "answer": 2,
-      "explain": "酸とアルカリを混ぜると中和が起き、水と塩ができます。"
+      "explain": "マグニチュードが1増えるとエネルギーは約32倍になる。"
     },
     {
       "id": "sci-08",
       "subject": "science",
-      "difficulty": 1,
-      "q": "太陽系で最も大きい惑星は？",
+      "difficulty": 2,
+      "q": "太陽の表面の温度はおよそいくらか？",
       "choices": [
-        "地球",
-        "土星",
-        "火星",
-        "木星"
+        "約600 K",
+        "約60000 K",
+        "約1500万 K",
+        "約6000 K"
       ],
       "answer": 3,
-      "explain": "木星が最も大きく、次いで土星です。"
+      "explain": "太陽の表面温度は約6000K。中心の温度は約1500万K。"
     },
     {
       "id": "sci-09",
       "subject": "science",
-      "difficulty": 1,
-      "q": "電流の大きさを表す単位は？",
+      "difficulty": 2,
+      "q": "水 18 g の物質量は何 mol か？（H = 1.0, O = 16）",
       "choices": [
-        "アンペア",
-        "ボルト",
-        "オーム",
-        "ワット"
+        "1.0 mol",
+        "0.5 mol",
+        "2.0 mol",
+        "18 mol"
       ],
       "answer": 0,
-      "explain": "電流はアンペア（A）、電圧はボルト（V）、抵抗はオーム（Ω）。"
+      "explain": "水 H₂O のモル質量は 18 g/mol。18 g ÷ 18 g/mol = 1.0 mol。"
     },
     {
       "id": "sci-10",
       "subject": "science",
-      "difficulty": 1,
-      "q": "血液を全身に送り出す器官は？",
+      "difficulty": 2,
+      "q": "物体が落下するとき、力学的エネルギーが保存されるなら何が一定か？",
       "choices": [
-        "肺",
-        "心臓",
-        "胃",
-        "肝臓"
+        "運動エネルギーだけ",
+        "運動エネルギーと位置エネルギーの和",
+        "位置エネルギーだけ",
+        "摩擦力のする仕事"
       ],
       "answer": 1,
-      "explain": "心臓はポンプのように血液を全身に送り出します。"
+      "explain": "力学的エネルギー = 運動エネルギー + 位置エネルギー。保存されればその和が一定。"
     },
     {
       "id": "sci-11",
       "subject": "science",
-      "difficulty": 1,
-      "q": "地球の唯一の衛星は？",
+      "difficulty": 2,
+      "q": "食物連鎖で、生産者から次の消費者へ移るエネルギーが減る主な理由は？",
       "choices": [
-        "火星",
-        "金星",
-        "月",
-        "木星"
+        "すべてがそのまま移るから",
+        "分解者を経ると増えるから",
+        "一部が呼吸で熱として放出されるから",
+        "光合成で増えるから"
       ],
       "answer": 2,
-      "explain": "地球のまわりを回る衛星は月だけです。"
+      "explain": "生物は取り込んだエネルギーの一部を呼吸で熱として放出するため、次の段階へ移る量は減る。"
     },
     {
       "id": "sci-12",
       "subject": "science",
-      "difficulty": 2,
-      "q": "鉄がさびるのに必要なものは？",
+      "difficulty": 1,
+      "q": "標準状態（0℃、1.013×10⁵ Pa）で 1 mol の気体の体積はおよそ何 L か？",
       "choices": [
-        "窒素と水",
-        "二酸化炭素だけ",
-        "光だけ",
-        "酸素と水"
+        "11.2 L",
+        "2.4 L",
+        "44.8 L",
+        "22.4 L"
       ],
       "answer": 3,
-      "explain": "鉄は酸素と水にふれると反応して赤さびになります。"
+      "explain": "標準状態で気体 1 mol は約 22.4 L。"
     },
     {
       "id": "sci-13",
       "subject": "science",
-      "difficulty": 1,
-      "q": "磁石の同じ極どうしを近づけるとどうなる？",
+      "difficulty": 2,
+      "q": "弦を伝わる波の速さが速くなるのはどのときか？",
       "choices": [
-        "反発しあう",
-        "引きつけあう",
-        "変化しない",
-        "消磁する"
+        "弦の張力を大きくしたとき",
+        "弦を太くしたとき",
+        "弦の長さを長くしたとき",
+        "振動数を小さくしたとき"
       ],
       "answer": 0,
-      "explain": "同じ極（NとN、SとS）は反発し、ちがう極は引きつけあいます。"
+      "explain": "弦を伝わる波の速さ v = √(T/ρ)。張力 T が大きいほど速い。"
     },
     {
       "id": "sci-14",
       "subject": "science",
       "difficulty": 2,
-      "q": "台風の中心「台風の目」の付近の天気は？",
+      "q": "寒冷前線が通過するときの天気の変化として正しいものは？",
       "choices": [
-        "強い雨と風",
-        "風が弱く晴れている",
-        "雪が降る",
-        "雷が続く"
+        "長く弱い雨が降り、通過後は気温が上がる",
+        "通過時に短時間の強い雨、通過後は気温が下がる",
+        "雨は降らず気温が上がる",
+        "雪が長く降り続ける"
       ],
       "answer": 1,
-      "explain": "台風の目では下降気流のため、風が弱く晴れていることが多いです。"
+      "explain": "寒冷前線では寒気が暖気を押し上げ、通過時に短時間強い雨、通過後は北寄りの風で気温が下がる。"
     },
     {
       "id": "sci-15",
       "subject": "science",
       "difficulty": 1,
-      "q": "二酸化炭素を吸って酸素を出すはたらきは？",
+      "q": "血糖濃度を下げるはたらきをもつホルモンは？",
       "choices": [
-        "呼吸",
-        "蒸散",
-        "光合成",
-        "発酵"
+        "グルカゴン",
+        "アドレナリン",
+        "インスリン",
+        "チロキシン"
       ],
       "answer": 2,
-      "explain": "植物は光合成で二酸化炭素を吸い、酸素を出します。"
+      "explain": "インスリンはすい臓から分泌され、血糖濃度を下げる。"
     },
     {
       "id": "sci-16",
       "subject": "science",
-      "difficulty": 2,
-      "q": "一定の面積あたりにはたらく力を何という？",
+      "difficulty": 1,
+      "q": "抵抗 10 Ω に 2 A の電流を流したときの電圧は？",
       "choices": [
-        "浮力",
-        "弾性",
-        "慣性",
-        "圧力"
+        "5 V",
+        "12 V",
+        "0.2 V",
+        "20 V"
       ],
       "answer": 3,
-      "explain": "圧力 = 力 ÷ 面積。単位はパスカル（Pa）です。"
+      "explain": "オームの法則 V = RI = 10 × 2 = 20 V。"
     },
     {
       "id": "it-01",
       "subject": "it",
       "difficulty": 1,
-      "q": "WWW の W は何の略？",
+      "q": "2進数 1011 を10進数で表すと？",
       "choices": [
-        "World Wide Web",
-        "Web World Wide",
-        "Wide World Web",
-        "World Web Wide"
+        "11",
+        "13",
+        "9",
+        "7"
       ],
       "answer": 0,
-      "explain": "WWW は World Wide Web の略。"
+      "explain": "1×8 + 0×4 + 1×2 + 1×1 = 11。"
     },
     {
       "id": "it-02",
       "subject": "it",
       "difficulty": 1,
-      "q": "コンピュータの計算や処理を担う部品は？",
+      "q": "16進数 FF を10進数で表すと？",
       "choices": [
-        "メモリ",
-        "CPU",
-        "ハードディスク",
-        "モニター"
+        "256",
+        "255",
+        "240",
+        "15"
       ],
       "answer": 1,
-      "explain": "CPU は中央処理装置とも呼ばれ、計算や命令の実行を担当します。"
+      "explain": "F は15。15×16 + 15 = 255。"
     },
     {
       "id": "it-03",
       "subject": "it",
-      "difficulty": 1,
-      "q": "AI の日本語での意味は？",
+      "difficulty": 2,
+      "q": "A = 1, B = 0 のとき、A AND B と A OR B の値の組合せは？（AND, OR の順）",
       "choices": [
-        "自動改札",
-        "国際規格",
-        "人工知能",
-        "情報技術"
+        "(1, 0)",
+        "(0, 0)",
+        "(0, 1)",
+        "(1, 1)"
       ],
       "answer": 2,
-      "explain": "AI は Artificial Intelligence、日本語では人工知能です。"
+      "explain": "AND は両方が1のときだけ1なので0、OR はどちらかが1なら1なので1。"
     },
     {
       "id": "it-04",
       "subject": "it",
-      "difficulty": 1,
-      "q": "ホームページを見るために使うソフトは？",
+      "difficulty": 2,
+      "q": "著作権法で「引用」として認められるための条件に含まれないものは？",
       "choices": [
-        "エディタ",
-        "コンパイラ",
-        "プリンタ",
-        "ブラウザ"
+        "明瞭に区別すること",
+        "必要最小限であること",
+        "出典を明示すること",
+        "営利目的であること"
       ],
       "answer": 3,
-      "explain": "ブラウザは Web ページを表示するためのソフトです。"
+      "explain": "引用は公正な慣行に合致し、明瞭に区別し、出典を明示する必要がある。営利かどうかは関与しない。"
     },
     {
       "id": "it-05",
       "subject": "it",
       "difficulty": 1,
-      "q": "URL が表すものは？",
+      "q": "実在する企業を装った偽のWebサイトに誘導し、IDやパスワードを盗む手口は？",
       "choices": [
-        "インターネット上の住所",
-        "パソコンの名前",
-        "ファイルの重さ",
-        "通信の速さ"
+        "フィッシング",
+        "ランサムウェア",
+        "キーロガー",
+        "スパム"
       ],
       "answer": 0,
-      "explain": "URL は Web ページなどの場所を示す「インターネット上の住所」です。"
+      "explain": "フィッシング詐欺は偽サイトや偽メールで情報を盗み取る手口。"
     },
     {
       "id": "it-06",
       "subject": "it",
-      "difficulty": 1,
-      "q": "プログラムの中の誤りのことを何という？",
+      "difficulty": 2,
+      "q": "公開鍵暗号方式で、送信者がデータの暗号化に使う鍵は？",
       "choices": [
-        "ログ",
-        "バグ",
-        "タグ",
-        "ドッグ"
+        "受信者の秘密鍵",
+        "受信者の公開鍵",
+        "送信者の公開鍵",
+        "共通鍵"
       ],
       "answer": 1,
-      "explain": "プログラムの誤りや不具合はバグと呼ばれます。"
+      "explain": "公開鍵暗号方式では、誰でも入手できる受信者の公開鍵で暗号化し、受信者の秘密鍵で復号する。"
     },
     {
       "id": "it-07",
       "subject": "it",
       "difficulty": 1,
-      "q": "データを保存しておく装置は？",
+      "q": "IPアドレスの説明として正しいものは？",
       "choices": [
-        "CPU",
-        "キーボード",
-        "ハードディスク",
-        "モニター"
+        "Webページの場所を示す文字列",
+        "ファイルの拡張子",
+        "ネットワークに接続された機器を識別する番号",
+        "通信速度を表す単位"
       ],
       "answer": 2,
-      "explain": "ハードディスクや SSD はデータを保存する記憶装置です。"
+      "explain": "IPアドレスはネットワーク上の機器を識別するための番号。"
     },
     {
       "id": "it-08",
       "subject": "it",
-      "difficulty": 1,
-      "q": "OS はどれ？",
+      "difficulty": 2,
+      "q": "隣り合う要素を比べて入れ替えることを繰り返す整列アルゴリズムは？",
       "choices": [
-        "HTML",
-        "JPEG",
-        "USB",
-        "Windows"
+        "二分探索",
+        "幅優先探索",
+        "ハッシュ法",
+        "バブルソート"
       ],
       "answer": 3,
-      "explain": "Windows は OS（基本ソフト）の代表例。HTML は Web ページの記述言語です。"
+      "explain": "バブルソートは隣り合う要素を順に比較・交換して並べ替える。"
     },
     {
       "id": "it-09",
       "subject": "it",
       "difficulty": 1,
-      "q": "「入力」の反対の言葉は？",
+      "q": "変数 x に 1 を入れ、x に 2 を足し、その後 x を 3 倍すると、x の値は？",
       "choices": [
-        "出力",
-        "記憶",
-        "通信",
-        "処理"
+        "9",
+        "6",
+        "7",
+        "3"
       ],
       "answer": 0,
-      "explain": "入力の反対は出力。input の反対は output。"
+      "explain": "(1 + 2) × 3 = 9。"
     },
     {
       "id": "it-10",
       "subject": "it",
-      "difficulty": 2,
-      "q": "2進数の 1010 を10進数にすると？",
+      "difficulty": 1,
+      "q": "2つの量の関係を、点を打って表すグラフは？",
       "choices": [
-        "8",
-        "10",
-        "12",
-        "20"
+        "ヒストグラム",
+        "散布図",
+        "円グラフ",
+        "積み上げ棒グラフ"
       ],
       "answer": 1,
-      "explain": "1×8 + 0×4 + 1×2 + 0×1 = 10。"
+      "explain": "散布図は2つの量の対応を点で表し、相関を見るのに使う。"
     },
     {
       "id": "it-11",
       "subject": "it",
-      "difficulty": 1,
-      "q": "コンピュータの情報量の最小単位は？",
+      "difficulty": 2,
+      "q": "音をコンピュータに取り込むとき、一定の時間間隔で値を記録する作業を何という？",
       "choices": [
-        "バイト",
-        "ファイル",
-        "ビット",
-        "ピクセル"
+        "量子化",
+        "符号化",
+        "標本化（サンプリング）",
+        "圧縮"
       ],
       "answer": 2,
-      "explain": "最小単位はビット。8ビットで1バイトになります。"
+      "explain": "一定間隔で区切って記録するのが標本化、値を最も近い数値に当てはめるのが量子化。"
     },
     {
       "id": "it-12",
       "subject": "it",
-      "difficulty": 1,
-      "q": "拡張子「.html」のファイルは何？",
+      "difficulty": 2,
+      "q": "解像度 1920×1080 の画像の画素の総数は？",
       "choices": [
-        "画像",
-        "音声",
-        "表計算",
-        "Webページ"
+        "1,920,108",
+        "4,147,200",
+        "207,360",
+        "2,073,600"
       ],
       "answer": 3,
-      "explain": "HTML は Web ページを記述するための言語です。"
+      "explain": "1920 × 1080 = 2,073,600。"
     },
     {
       "id": "it-13",
       "subject": "it",
-      "difficulty": 2,
-      "q": "インターネットでデータを暗号化してやり取りする仕組みは？",
+      "difficulty": 1,
+      "q": "関係データベースで、表の1行分のデータを何という？",
       "choices": [
-        "HTTPS",
-        "HTTP",
-        "FTP",
-        "USB"
+        "レコード",
+        "フィールド",
+        "主キー",
+        "テーブル"
       ],
       "answer": 0,
-      "explain": "HTTPS は HTTPS 通信を暗号化する仕組み（TLS）を使うプロトコルです。"
+      "explain": "行＝レコード、列＝フィールド。"
     },
     {
       "id": "it-14",
       "subject": "it",
-      "difficulty": 2,
-      "q": "インターネット上のサービスを、ソフトを入れずに使う仕組みは？",
+      "difficulty": 1,
+      "q": "Webページの文字の大きさや色などの見た目を指定するための技術は？",
       "choices": [
-        "メール",
-        "クラウド",
-        "キャッシュ",
-        "ルーター"
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "SQL"
       ],
       "answer": 1,
-      "explain": "クラウドはネット経由でサービスや保存場所を借りる仕組みです。"
+      "explain": "HTMLは構造、CSSは見た目、JavaScriptは動きを担当する。"
     },
     {
       "id": "it-15",
       "subject": "it",
-      "difficulty": 2,
-      "q": "通信でデータを小さく分割して送る単位は？",
+      "difficulty": 1,
+      "q": "アクセシビリティの説明として正しいものは？",
       "choices": [
-        "ピクセル",
-        "ブロック",
-        "パケット",
-        "フォルダ"
+        "通信速度を上げること",
+        "著作権を保護すること",
+        "年齢や障害の有無にかかわらず、だれもが利用できるようにすること",
+        "データを暗号化すること"
       ],
       "answer": 2,
-      "explain": "データはパケットに分けて送られ、届いた順に組み立てます。"
+      "explain": "アクセシビリティは多様な人が利用しやすいように配慮すること。"
     },
     {
       "id": "it-16",
       "subject": "it",
       "difficulty": 2,
-      "q": "「PDCA」の D が表すのは？",
+      "q": "正解のラベルが付いたデータから、データと答えの関係を学ぶ方法は？",
       "choices": [
-        "計画する（Plan）",
-        "確認する（Check）",
-        "改善する（Action）",
-        "実行する（Do）"
+        "教師なし学習",
+        "強化学習",
+        "無作為抽出",
+        "教師あり学習"
       ],
       "answer": 3,
-      "explain": "PDCA は Plan（計画）→ Do（実行）→ Check（確認）→ Action（改善）の繰り返しです。"
+      "explain": "正解データ（ラベル）を使って学習するのが教師あり学習。"
     }
   ]
 }

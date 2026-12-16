@@ -8,7 +8,7 @@
   pip install playwright        # 初回のみ
   python3 tools/e2e_test.py     # CHROME_PATH で Chrome のパスを指定可（既定: /usr/bin/google-chrome）
 
-通る内容: 第1階の踏破 → 報酬で絵札獲得 → 絵札の修行（レベルアップ）→ デッキ編成 →
+通る内容: ホーム（ロビー）→ つぎの挑戦で第1階踏破 → 報酬で絵札獲得 → 修行（Lv.4で姿が変化）→ デッキ編成 →
 召喚（10連のSR確定）→ まちがえて復習 → 復習ダンジョンでひびを消す → 日替わりダンジョン →
 スマホ幅での表示崩れチェック。docs/screenshots/ に画面写真を保存する。
 """
@@ -57,6 +57,10 @@ def play_until_result(pg, correct=True, max_answers=40):
     return n
 
 
+def goto_tab(pg, tab):
+    pg.click(f'.tabbar [data-action="tab"][data-tab="{tab}"]')
+
+
 def main():
     results = []
     with sync_playwright() as p:
@@ -69,20 +73,26 @@ def main():
         pg.on("dialog", lambda d: d.accept())
 
         pg.goto(BASE_URL, wait_until="networkidle")
-        pg.wait_for_selector(".hero")
-        assert pg.locator(".cards-grid .ehuda").count() == 15
-        assert pg.locator(".tab").count() == 3
+        pg.wait_for_selector(".lobby")
+        # 初回は「はじめかた」モーダルが出る
+        if pg.locator('[data-action="dismiss-tutorial"]').count():
+            pg.click('.sheet [data-action="dismiss-tutorial"]')
+        pg.wait_for_timeout(300)
+        assert pg.locator(".lobby-icon").count() == 6 and pg.locator(".quest").count() == 1
+        assert pg.locator(".tab").count() == 4
         assert "学習預金" not in pg.content() and "コイン" not in pg.content()
         shot(pg, "01-home.png")
-        pg.evaluate("window.scrollTo(0, document.querySelector('.cards-grid').getBoundingClientRect().top + window.scrollY - 110)")
-        shot(pg, "02-cards.png")
-        pg.evaluate("window.scrollTo(0, 0)")
-        results.append("ホーム表示 OK（絵札15枚・タブ3つ・預金まわりなし）")
+        results.append("ホーム（ロビー）表示 OK（立ち絵＋左右6アイコン＋つぎの挑戦＋タブ4つ・預金なし）")
 
-        # 第1階
-        pg.click('[data-action="tab"][data-tab="dungeon"]'); pg.wait_for_selector(".floor-list")
-        shot(pg, "03-dungeon.png")
-        pg.click('[data-action="start-floor"][data-floor="1"]'); pg.wait_for_selector(".battle")
+        # 絵札帖
+        goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
+        assert pg.locator(".cards-grid .ehuda").count() == 15
+        shot(pg, "02-cards.png")
+        results.append("絵札帖 OK（絵札15枚が並ぶ）")
+
+        # ホームの「つぎの挑戦」から第1階へ
+        goto_tab(pg, "home"); pg.wait_for_selector(".quest")
+        pg.click(".quest"); pg.wait_for_selector(".battle")
         shot(pg, "04-battle.png")
         pg.locator(".hand .ehuda").first.click(); pg.wait_for_selector(".qtext")
         shot(pg, "05-question.png")
@@ -95,32 +105,47 @@ def main():
         st = state(pg)
         assert st["unlockedFloor"] == 2 and "en-r" in st["owned"]
         assert st["stones"] >= 6
-        results.append("第1階踏破 OK（初踏破で絵札『綴りの騎士』獲得・知識の石が増える）")
+        results.append("第1階踏破 OK（ホームのつぎの挑戦から出陣・初踏破で絵札『綴りの騎士』獲得）")
 
-        # 絵札の修行（2回正解で Lv.2）
-        pg.click('[data-action="go-cards"]'); pg.wait_for_selector(".hero")
+        # ダンジョン画面
+        pg.click('[data-action="go-dungeon"]'); pg.wait_for_selector(".floor-list")
+        shot(pg, "03-dungeon.png")
+
+        # 絵札の修行（2回正解で Lv.2、さらに Lv.4 で姿が変わる）
+        goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
         pg.click('.cards-grid [data-action="open-card"][data-id="en-r"]'); pg.wait_for_selector(".card-detail")
         shot(pg, "08-card-detail.png")
         for _ in range(2):
             pg.click('[data-action="train"]'); pg.wait_for_selector(".qtext")
             answer(pg, True); pg.click('[data-action="continue-question"]'); pg.wait_for_selector(".card-detail")
-        st = state(pg)
-        assert st["owned"]["en-r"]["level"] == 2
-        results.append("修行 OK（正解2回で『綴りの騎士』が Lv.2 にレベルアップ）")
-        pg.click('.sheet [data-action="close-modal"]'); pg.wait_for_selector(".hero")
+        assert state(pg)["owned"]["en-r"]["level"] == 2
+        pg.click('.sheet [data-action="close-modal"]'); pg.wait_for_selector(".cards-grid")
+        # Lv.3・経験値3の状態にしてから修行 → Lv.4 で進化
+        pg.evaluate("(() => { const s = JSON.parse(localStorage.getItem('manabi-ehuda-v2')); s.owned['en-r'].level = 3; s.owned['en-r'].exp = 3; localStorage.setItem('manabi-ehuda-v2', JSON.stringify(s)); })()")
+        pg.reload(wait_until="networkidle"); pg.wait_for_selector(".lobby")
+        goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
+        pg.click('.cards-grid [data-action="open-card"][data-id="en-r"]'); pg.wait_for_selector(".card-detail")
+        pg.click('[data-action="train"]'); pg.wait_for_selector(".qtext")
+        answer(pg, True); pg.wait_for_selector(".feedback")
+        assert "姿が変わった" in pg.locator(".feedback").inner_text()
+        shot(pg, "08b-evolve.png")
+        pg.click('[data-action="continue-question"]'); pg.wait_for_selector(".card-detail")
+        assert state(pg)["owned"]["en-r"]["level"] == 4
+        pg.click('.sheet [data-action="close-modal"]'); pg.wait_for_selector(".cards-grid")
+        results.append("修行 OK（Lv.2 にレベルアップ、Lv.4 で姿が変わる演出を確認）")
 
         # デッキ編成
         pg.click('[data-action="open-deck"]'); pg.wait_for_selector(".deck-grid")
         shot(pg, "09-deck.png")
         pg.click('.deck-grid [data-action="deck-toggle"][data-id="en-r"]')
         assert "en-r" in state(pg)["deck"]
-        pg.click('.sheet .icon-btn[data-action="close-modal"]'); pg.wait_for_selector(".hero")
+        pg.click('.sheet .icon-btn[data-action="close-modal"]'); pg.wait_for_selector(".cards-grid")
         results.append("デッキ編成 OK（4枚目に『綴りの騎士』を追加）")
 
         # 召喚（10連・SR以上1枚確定を確認）
         pg.evaluate("(() => { const s = JSON.parse(localStorage.getItem('manabi-ehuda-v2')); s.stones = 100; localStorage.setItem('manabi-ehuda-v2', JSON.stringify(s)); })()")
-        pg.reload(wait_until="networkidle"); pg.wait_for_selector(".hero")
-        pg.click('[data-action="tab"][data-tab="gacha"]'); pg.wait_for_selector(".gacha-panel")
+        pg.reload(wait_until="networkidle"); pg.wait_for_selector(".lobby")
+        goto_tab(pg, "gacha"); pg.wait_for_selector(".gacha-panel")
         pg.click('[data-action="pull"][data-n="10"]'); pg.wait_for_selector(".gacha-result-grid")
         assert pg.locator(".gacha-result-grid .ehuda--sr").count() >= 1
         assert state(pg)["stones"] == 10
@@ -130,7 +155,7 @@ def main():
         results.append("召喚 OK（10連でSR以上1枚・石90消費）")
 
         # わざと間違える → ひび → 復習で消す
-        pg.click('[data-action="tab"][data-tab="dungeon"]'); pg.wait_for_selector(".floor-list")
+        goto_tab(pg, "dungeon"); pg.wait_for_selector(".floor-list")
         pg.click('[data-action="start-floor"][data-floor="2"]'); pg.wait_for_selector(".battle")
         pg.locator(".hand .ehuda").first.click(); pg.wait_for_selector(".qtext")
         qwrong = answer(pg, False)
@@ -142,7 +167,7 @@ def main():
 
         owned_subject = [c["id"] for c in CARD_DEFS if c["subject"] == qwrong["subject"] and c["id"] in state(pg)["owned"]]
         card_id = owned_subject[0]
-        pg.click('[data-action="tab"][data-tab="cards"]'); pg.wait_for_selector(".hero")
+        goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
         pg.click(f'.cards-grid [data-action="open-card"][data-id="{card_id}"]'); pg.wait_for_selector(".card-detail")
         pg.click('.sheet [data-action="review-card"]'); pg.wait_for_selector(".battle")
         play_until_result(pg); pg.wait_for_selector(".result")
@@ -164,16 +189,16 @@ def main():
         mp = mctx.new_page()
         mp.on("pageerror", lambda e: errors.append(f"mobile pageerror: {e}"))
         mp.on("dialog", lambda d: d.accept())
-        mp.goto(BASE_URL, wait_until="networkidle"); mp.wait_for_selector(".hero")
+        mp.goto(BASE_URL, wait_until="networkidle"); mp.wait_for_selector(".lobby")
         shot(mp, "11-mobile-home.png")
         assert not mp.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
-        mp.click('[data-action="tab"][data-tab="dungeon"]'); mp.wait_for_selector(".floor-list")
+        goto_tab(mp, "dungeon"); mp.wait_for_selector(".floor-list")
         mp.click('[data-action="start-floor"][data-floor="2"]'); mp.wait_for_selector(".battle")
         shot(mp, "12-mobile-battle.png")
         mp.locator(".hand .ehuda").first.click(); mp.wait_for_selector(".qtext")
         assert not mp.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
         shot(mp, "13-mobile-question.png")
-        results.append("スマホ幅（390px）OK（横スクロールなし・バトル/問題の表示確認）")
+        results.append("スマホ幅（390px）OK（横スクロールなし・ロビー/バトル/問題の表示確認）")
 
         browser.close()
 

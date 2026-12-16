@@ -19,6 +19,11 @@
   },
   "maxLevel": 10,
   "levelPowerStep": 0.18,
+  "evolveLevels": [
+    1,
+    4,
+    7
+  ],
   "cards": [
     {
       "id": "en-n",

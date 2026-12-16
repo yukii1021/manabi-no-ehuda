@@ -31,14 +31,27 @@ for (const mood of ['normal', 'happy', 'sad']) {
     character[mood] = `data:${mimeOf(f)};base64,${buf.toString('base64')}`;
   }
 }
-// 絵札のイラスト（assets/cards/manifest.json: { "card-id": "file.png" }）を埋め込む
+// 絵札のイラスト（assets/cards/manifest.json: { "card-id": "file.png" または ["stage1.png","stage2.png",...] }）を埋め込む
 const cardArt = {};
 const cardManifest = await readJson('assets/cards/manifest.json', {});
-for (const [id, f] of Object.entries(cardManifest)) {
-  if (f && existsSync(path.join(root, 'assets/cards', f))) {
-    const buf = await readFile(path.join(root, 'assets/cards', f));
-    cardArt[id] = `data:${mimeOf(f)};base64,${buf.toString('base64')}`;
+const dataUri = async (file) => {
+  const buf = await readFile(file);
+  return `data:${mimeOf(file)};base64,${buf.toString('base64')}`;
+};
+for (const [id, files] of Object.entries(cardManifest)) {
+  const isArr = Array.isArray(files);
+  const list = isArr ? files : [files];
+  const urls = [];
+  for (const f of list) {
+    if (f && existsSync(path.join(root, 'assets/cards', f))) urls.push(await dataUri(path.join(root, 'assets/cards', f)));
   }
+  if (urls.length) cardArt[id] = isArr ? urls : urls[0];
+}
+// ホームの背景（assets/home/manifest.json: { "bg": "bg.png" }）
+const homeManifest = await readJson('assets/home/manifest.json', {});
+let homeBg = null;
+if (homeManifest.bg && existsSync(path.join(root, 'assets/home', homeManifest.bg))) {
+  homeBg = await dataUri(path.join(root, 'assets/home', homeManifest.bg));
 }
 
 // 1ファイル版ではファイル読み込み（loadFiles）を使わないので取り除く
@@ -65,7 +78,8 @@ const inline = `window.__INLINE_DATA__ = ${safeJson({
   cards: JSON.parse(cards),
   game: JSON.parse(game),
   character,
-  cardArt
+  cardArt,
+  homeBg
 })};`;
 
 const favicon = existsSync(path.join(root, 'assets/favicon.svg'))
