@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "subjects": [
   {
    "id": "japanese",
@@ -34,49 +34,7 @@
  ],
  "questions": [
   {
-   "id": "japanese-01",
-   "subject": "japanese",
-   "difficulty": 1,
-   "q": "「すこやか」の意味として最も適切なものは？",
-   "choices": [
-    "急いでいるさま",
-    "飾り気がなく地味なさま",
-    "静かで落ち着いたさま",
-    "元気で健康なさま"
-   ],
-   "answer": 3,
-   "explain": "すこやか＝体や心が元気で健康なさま。"
-  },
-  {
-   "id": "japanese-01",
-   "subject": "japanese",
-   "difficulty": 2,
-   "q": "「気が置けない」の意味は？",
-   "choices": [
-    "遠慮や気づかいがいらない",
-    "気が利かない",
-    "気分がすぐれない",
-    "相手を警戒している"
-   ],
-   "answer": 0,
-   "explain": "気が置けない＝互いに遠慮や気づかいを必要としない。"
-  },
-  {
-   "id": "japanese-01",
-   "subject": "japanese",
-   "difficulty": 3,
-   "q": "「杞憂」の意味は？",
-   "choices": [
-    "他人に心配をかけること",
-    "将来への大きな不安",
-    "心配する必要のないことをあれこれ心配すること",
-    "ひどく後悔すること"
-   ],
-   "answer": 2,
-   "explain": "杞憂＝中国の故事に由来し、無用の心配をすること。"
-  },
-  {
-   "id": "japanese-01",
+   "id": "japanese-001",
    "subject": "japanese",
    "difficulty": 4,
    "q": "「カタルシス」の意味は？",
@@ -90,77 +48,7 @@
    "explain": "カタルシス＝悲劇を見ることで恐怖や憐れみの感情が解放され、浄化されること。"
   },
   {
-   "id": "japanese-01",
-   "subject": "japanese",
-   "difficulty": 5,
-   "q": "「あながち」の意味として最も適切なものは？",
-   "choices": [
-    "偶然に",
-    "明らかに",
-    "必ずしも。多く下に打消しの語を伴う",
-    "強く確信をもって"
-   ],
-   "answer": 2,
-   "explain": "あながち＝必ずしも。あながち間違いとも言えない、のように打消しを伴う。"
-  },
-  {
-   "id": "japanese-01",
-   "subject": "japanese",
-   "difficulty": 6,
-   "q": "「おもむろに」の意味は？",
-   "choices": [
-    "丁寧に",
-    "思いがけず",
-    "急に勢いよく",
-    "ゆっくりと、落ち着いて"
-   ],
-   "answer": 3,
-   "explain": "おもむろに＝急にではなく、ゆっくりと落ち着いて動作するさま。"
-  },
-  {
-   "id": "japanese-02",
-   "subject": "japanese",
-   "difficulty": 1,
-   "q": "慣用句「耳が痛い」の意味は？",
-   "choices": [
-    "耳の調子が悪い",
-    "自分の弱点を指摘されてつらい",
-    "周りの音がうるさく感じる",
-    "褒められて照れる"
-   ],
-   "answer": 1,
-   "explain": "耳が痛い＝自分の弱点や悪い点を指摘されてつらい。"
-  },
-  {
-   "id": "japanese-02",
-   "subject": "japanese",
-   "difficulty": 2,
-   "q": "「情けは人のためならず」の意味に最も近いものは？",
-   "choices": [
-    "困っている人を助けるのは難しい",
-    "人のために親切にしすぎるのはよくない",
-    "情けをかける相手は選ぶべきだ",
-    "人への親切はめぐりめぐって自分に返ってくる"
-   ],
-   "answer": 3,
-   "explain": "人に情けをかけることは、巡り巡って自分にとって良い結果になるという意味。"
-  },
-  {
-   "id": "japanese-02",
-   "subject": "japanese",
-   "difficulty": 3,
-   "q": "「しゃにむに」の意味は？",
-   "choices": [
-    "ゆっくりと慎重に進むさま",
-    "相手の意見に逆らうさま",
-    "何ごともなく静かなさま",
-    "無我夢中で、がむしゃらに事を行うさま"
-   ],
-   "answer": 3,
-   "explain": "しゃにむに＝むやみやたらに、がむしゃらに。"
-  },
-  {
-   "id": "japanese-02",
+   "id": "japanese-002",
    "subject": "japanese",
    "difficulty": 4,
    "q": "「アナロジー」の意味は？",
@@ -174,77 +62,7 @@
    "explain": "アナロジー＝類似、類推。似ている点をもとに考えること。"
   },
   {
-   "id": "japanese-02",
-   "subject": "japanese",
-   "difficulty": 5,
-   "q": "「はばかる」の意味は？",
-   "choices": [
-    "大声で笑う",
-    "隠れてずるをする",
-    "気がねする、遠慮する",
-    "見下す"
-   ],
-   "answer": 2,
-   "explain": "はばかる＝人目や世間を気にして、遠慮する。"
-  },
-  {
-   "id": "japanese-02",
-   "subject": "japanese",
-   "difficulty": 6,
-   "q": "「しめやか」の意味は？",
-   "choices": [
-    "寒々しいさま",
-    "静かで落ち着いた、しんみりとしたさま",
-    "騒がしいさま",
-    "華やかで明るいさま"
-   ],
-   "answer": 1,
-   "explain": "しめやか＝静かで落ち着いた、しんみりとしたようす。"
-  },
-  {
-   "id": "japanese-03",
-   "subject": "japanese",
-   "difficulty": 1,
-   "q": "四字熟語「一石二鳥」の意味は？",
-   "choices": [
-    "二つのうち好きな方を選ぶこと",
-    "小さな努力を積み重ねること",
-    "一つの行為で二つの利益を同時に得ること",
-    "同じことを何度も繰り返すこと"
-   ],
-   "answer": 2,
-   "explain": "一石二鳥＝一つの石を投げて二羽の鳥を落とすように、一つの行為で二つの利益を得ること。"
-  },
-  {
-   "id": "japanese-03",
-   "subject": "japanese",
-   "difficulty": 2,
-   "q": "「示唆」の意味は？",
-   "choices": [
-    "強く反対すること",
-    "直接的に命令すること",
-    "それとなく示して気づかせること",
-    "詳しく説明すること"
-   ],
-   "answer": 2,
-   "explain": "示唆＝それとなく示して、気づかせること。"
-  },
-  {
-   "id": "japanese-03",
-   "subject": "japanese",
-   "difficulty": 3,
-   "q": "「斟酌（しんしゃく）」の意味は？",
-   "choices": [
-    "細かい点まで調べること",
-    "遠回しに批判すること",
-    "相手の事情をくみ取って加減すること",
-    "計画を変更すること"
-   ],
-   "answer": 2,
-   "explain": "斟酌＝相手の事情や気持ちをくみ取って、ほどよく加減すること。"
-  },
-  {
-   "id": "japanese-03",
+   "id": "japanese-003",
    "subject": "japanese",
    "difficulty": 4,
    "q": "「にべもない」の意味は？",
@@ -258,77 +76,7 @@
    "explain": "にべもない＝愛想がなく、そっけないさま。"
   },
   {
-   "id": "japanese-03",
-   "subject": "japanese",
-   "difficulty": 5,
-   "q": "「可及的」の意味は？",
-   "choices": [
-    "できるだけ、可能な限り",
-    "急いで",
-    "場合に応じて",
-    "細かく"
-   ],
-   "answer": 0,
-   "explain": "可及的＝できるだけ、可能な限り。可及的速やかに、のように使う。"
-  },
-  {
-   "id": "japanese-03",
-   "subject": "japanese",
-   "difficulty": 6,
-   "q": "「わだかまり」の意味は？",
-   "choices": [
-    "激しく意見を戦わせること",
-    "心の中に残る、すっきりしない気持ち",
-    "物事のきりのよい区切り",
-    "厚く重なった層"
-   ],
-   "answer": 1,
-   "explain": "わだかまり＝心の中に残る、こだわりや不快な気持ち。"
-  },
-  {
-   "id": "japanese-04",
-   "subject": "japanese",
-   "difficulty": 1,
-   "q": "「あいにく」の意味として最も適切なものは？",
-   "choices": [
-    "期待に反して都合が悪いさま",
-    "思いがけず幸運なさま",
-    "慌ただしく落ち着かないさま",
-    "疑わしく思うさま"
-   ],
-   "answer": 0,
-   "explain": "あいにく＝期待に反して都合が悪いさま。"
-  },
-  {
-   "id": "japanese-04",
-   "subject": "japanese",
-   "difficulty": 2,
-   "q": "「おしなべて」の意味は？",
-   "choices": [
-    "急いで",
-    "思いのほか",
-    "全体にわたって一様に",
-    "順序どおりに"
-   ],
-   "answer": 2,
-   "explain": "おしなべて＝全体にわたって一様に。"
-  },
-  {
-   "id": "japanese-04",
-   "subject": "japanese",
-   "difficulty": 3,
-   "q": "四字熟語「付和雷同」の意味は？",
-   "choices": [
-    "意見が激しく対立すること",
-    "一人だけ正しい意見を主張すること",
-    "自分の主張がなく、他人の意見にそのまま同調すること",
-    "誰とでもすぐ親しくなること"
-   ],
-   "answer": 2,
-   "explain": "付和雷同＝自分に定見がなく、他人の意見に付和して雷同すること。"
-  },
-  {
-   "id": "japanese-04",
+   "id": "japanese-004",
    "subject": "japanese",
    "difficulty": 4,
    "q": "「容易ならざる」の意味は？",
@@ -342,7 +90,133 @@
    "explain": "容易ならざる＝簡単なことではない、ゆゆしい。"
   },
   {
-   "id": "japanese-04",
+   "id": "japanese-005",
+   "subject": "japanese",
+   "difficulty": 4,
+   "q": "「レトリック」の意味は？",
+   "choices": [
+    "物語の結末",
+    "文章の要約",
+    "論理的な誤り",
+    "言葉を効果的に使う表現技法"
+   ],
+   "answer": 3,
+   "explain": "レトリック＝修辞法。言葉を効果的に使う技法。"
+  },
+  {
+   "id": "japanese-006",
+   "subject": "japanese",
+   "difficulty": 4,
+   "q": "「パラドックス」の意味は？",
+   "choices": [
+    "同じ言葉を繰り返す修辞",
+    "一見矛盾しているが真理を含む逆説",
+    "二つの意味を持つ語",
+    "感情を誇張する表現"
+   ],
+   "answer": 1,
+   "explain": "パラドックス＝逆説。矛盾するように見えて真理を突く表現。"
+  },
+  {
+   "id": "japanese-007",
+   "subject": "japanese",
+   "difficulty": 4,
+   "q": "「アイロニー」の意味は？",
+   "choices": [
+    "大げさに褒める表現",
+    "同じ音を重ねる表現",
+    "言葉の裏に反対の意味を込める表現",
+    "比喩を用いた表現"
+   ],
+   "answer": 2,
+   "explain": "アイロニー＝反語・皮肉。表面の意味と裏の意味をずらす表現。"
+  },
+  {
+   "id": "japanese-008",
+   "subject": "japanese",
+   "difficulty": 4,
+   "q": "「ペーソス」の意味は？",
+   "choices": [
+    "しみじみとした哀愁・情感",
+    "激しい怒り",
+    "華やかな喜び",
+    "滑稽な笑い"
+   ],
+   "answer": 0,
+   "explain": "ペーソス＝哀愁。作品に漂うしみじみとした情感。"
+  },
+  {
+   "id": "japanese-009",
+   "subject": "japanese",
+   "difficulty": 4,
+   "q": "「エスプリ」の意味は？",
+   "choices": [
+    "機知・才気",
+    "誠実さ",
+    "鈍さ",
+    "情熱"
+   ],
+   "answer": 0,
+   "explain": "エスプリ＝機知、才気。鋭く巧みな知的な表現。"
+  },
+  {
+   "id": "japanese-010",
+   "subject": "japanese",
+   "difficulty": 4,
+   "q": "「モチーフ」の意味は？",
+   "choices": [
+    "作品の値段",
+    "作品の登場人物",
+    "作品の発表年",
+    "作品を貫く主題や繰り返し現れる要素"
+   ],
+   "answer": 3,
+   "explain": "モチーフ＝動機・主題。作品の中で繰り返し用いられる要素。"
+  },
+  {
+   "id": "japanese-011",
+   "subject": "japanese",
+   "difficulty": 5,
+   "q": "「あながち」の意味として最も適切なものは？",
+   "choices": [
+    "偶然に",
+    "明らかに",
+    "必ずしも。多く下に打消しの語を伴う",
+    "強く確信をもって"
+   ],
+   "answer": 2,
+   "explain": "あながち＝必ずしも。あながち間違いとも言えない、のように打消しを伴う。"
+  },
+  {
+   "id": "japanese-012",
+   "subject": "japanese",
+   "difficulty": 5,
+   "q": "「はばかる」の意味は？",
+   "choices": [
+    "大声で笑う",
+    "隠れてずるをする",
+    "気がねする、遠慮する",
+    "見下す"
+   ],
+   "answer": 2,
+   "explain": "はばかる＝人目や世間を気にして、遠慮する。"
+  },
+  {
+   "id": "japanese-013",
+   "subject": "japanese",
+   "difficulty": 5,
+   "q": "「可及的」の意味は？",
+   "choices": [
+    "できるだけ、可能な限り",
+    "急いで",
+    "場合に応じて",
+    "細かく"
+   ],
+   "answer": 0,
+   "explain": "可及的＝できるだけ、可能な限り。可及的速やかに、のように使う。"
+  },
+  {
+   "id": "japanese-014",
    "subject": "japanese",
    "difficulty": 5,
    "q": "「とんと」の意味として最も適切なものは？",
@@ -356,7 +230,133 @@
    "explain": "とんと＝さっぱり、まったく。とんとわからない、のように使う。"
   },
   {
-   "id": "japanese-04",
+   "id": "japanese-015",
+   "subject": "japanese",
+   "difficulty": 5,
+   "q": "「ディレッタント」の意味は？",
+   "choices": [
+    "芸術を嫌う人",
+    "学問を職業とする人",
+    "専門家ではなく趣味で学芸を楽しむ人",
+    "作品を盗む人"
+   ],
+   "answer": 2,
+   "explain": "ディレッタント＝好事家。趣味として学芸を楽しむ人。"
+  },
+  {
+   "id": "japanese-016",
+   "subject": "japanese",
+   "difficulty": 5,
+   "q": "「アンビバレント」の意味は？",
+   "choices": [
+    "一つの感情に統一されること",
+    "感情を抑え込むこと",
+    "相反する感情が同時に存在すること",
+    "感情がまったくないこと"
+   ],
+   "answer": 2,
+   "explain": "アンビバレント＝両価的。愛と憎しみなど相反する感情が併存する。"
+  },
+  {
+   "id": "japanese-017",
+   "subject": "japanese",
+   "difficulty": 5,
+   "q": "「シニシズム」の意味は？",
+   "choices": [
+    "利益を追求する態度",
+    "世の中を素直に信じる態度",
+    "世の中を冷笑する態度",
+    "感情を表に出さない態度"
+   ],
+   "answer": 2,
+   "explain": "シニシズム＝冷笑主義。人間の善意や社会を疑って冷笑する。"
+  },
+  {
+   "id": "japanese-018",
+   "subject": "japanese",
+   "difficulty": 5,
+   "q": "「エピゴーネン」の意味は？",
+   "choices": [
+    "独創的な創始者",
+    "作品を批評する人",
+    "作品を収集する人",
+    "先人の模倣にとどまる追随者"
+   ],
+   "answer": 3,
+   "explain": "エピゴーネン＝模倣者、追随者。独創性のない後継者。"
+  },
+  {
+   "id": "japanese-019",
+   "subject": "japanese",
+   "difficulty": 5,
+   "q": "「ノスタルジア」の意味は？",
+   "choices": [
+    "未来への不安",
+    "現在への満足",
+    "故郷や過去を懐かしむ気持ち",
+    "未知への好奇心"
+   ],
+   "answer": 2,
+   "explain": "ノスタルジア＝郷愁。過去や故郷を懐かしむ感情。"
+  },
+  {
+   "id": "japanese-020",
+   "subject": "japanese",
+   "difficulty": 5,
+   "q": "「ルサンチマン」の意味は？",
+   "choices": [
+    "平等を求める理性",
+    "強者が弱者をいたわる気持ち",
+    "弱者が強者に対して抱く怨恨",
+    "自己を肯定する感情"
+   ],
+   "answer": 2,
+   "explain": "ルサンチマン＝怨恨。ニーチェの用語で、弱者が強者に抱く嫉妬と怨恨。"
+  },
+  {
+   "id": "japanese-021",
+   "subject": "japanese",
+   "difficulty": 6,
+   "q": "「おもむろに」の意味は？",
+   "choices": [
+    "丁寧に",
+    "思いがけず",
+    "急に勢いよく",
+    "ゆっくりと、落ち着いて"
+   ],
+   "answer": 3,
+   "explain": "おもむろに＝急にではなく、ゆっくりと落ち着いて動作するさま。"
+  },
+  {
+   "id": "japanese-022",
+   "subject": "japanese",
+   "difficulty": 6,
+   "q": "「しめやか」の意味は？",
+   "choices": [
+    "寒々しいさま",
+    "静かで落ち着いた、しんみりとしたさま",
+    "騒がしいさま",
+    "華やかで明るいさま"
+   ],
+   "answer": 1,
+   "explain": "しめやか＝静かで落ち着いた、しんみりとしたようす。"
+  },
+  {
+   "id": "japanese-023",
+   "subject": "japanese",
+   "difficulty": 6,
+   "q": "「わだかまり」の意味は？",
+   "choices": [
+    "激しく意見を戦わせること",
+    "心の中に残る、すっきりしない気持ち",
+    "物事のきりのよい区切り",
+    "厚く重なった層"
+   ],
+   "answer": 1,
+   "explain": "わだかまり＝心の中に残る、こだわりや不快な気持ち。"
+  },
+  {
+   "id": "japanese-024",
    "subject": "japanese",
    "difficulty": 6,
    "q": "「しのびない」の意味は？",
@@ -370,49 +370,91 @@
    "explain": "しのびない＝我慢できない、耐えられない。見るにしのびない、のように使う。"
   },
   {
-   "id": "english-01",
-   "subject": "english",
-   "difficulty": 1,
-   "q": "「borrow」の意味は？",
+   "id": "japanese-025",
+   "subject": "japanese",
+   "difficulty": 6,
+   "q": "「アポリア」の意味は？",
    "choices": [
-    "貸す",
-    "置く",
-    "借りる",
-    "買う"
-   ],
-   "answer": 2,
-   "explain": "borrow＝（無料で）借りる。lend は貸す。"
-  },
-  {
-   "id": "english-01",
-   "subject": "english",
-   "difficulty": 2,
-   "q": "「postpone」の意味は？",
-   "choices": [
-    "中止する",
-    "延長する",
-    "延期する",
-    "前倒しする"
-   ],
-   "answer": 2,
-   "explain": "postpone＝延期する。"
-  },
-  {
-   "id": "english-01",
-   "subject": "english",
-   "difficulty": 3,
-   "q": "「reluctant」の意味は？",
-   "choices": [
-    "慎重な",
-    "熱心な",
-    "礼儀正しい",
-    "気が進まない"
+    "簡単に解ける問題",
+    "答えが複数ある問題",
+    "問題を無視する態度",
+    "解決の糸口が見えない行き詰まり"
    ],
    "answer": 3,
-   "explain": "reluctant＝気が進まない、いやいやの。"
+   "explain": "アポリア＝難問、行き詰まり。解決の道筋が立たない状態。"
   },
   {
-   "id": "english-01",
+   "id": "japanese-026",
+   "subject": "japanese",
+   "difficulty": 6,
+   "q": "「カタストロフィ」の意味は？",
+   "choices": [
+    "小規模な事件",
+    "破局・大惨事",
+    "喜劇的な結末",
+    "静かな変化"
+   ],
+   "answer": 1,
+   "explain": "カタストロフィ＝破局。悲劇の結末や大惨事。"
+  },
+  {
+   "id": "japanese-027",
+   "subject": "japanese",
+   "difficulty": 6,
+   "q": "「レゾンデートル」の意味は？",
+   "choices": [
+    "存在理由",
+    "経済的価値",
+    "法的根拠",
+    "社会的地位"
+   ],
+   "answer": 0,
+   "explain": "レゾンデートル＝存在理由。フランス語 raison d'être。"
+  },
+  {
+   "id": "japanese-028",
+   "subject": "japanese",
+   "difficulty": 6,
+   "q": "「アウフヘーベン」の意味は？",
+   "choices": [
+    "一方の意見を捨てること",
+    "議論を打ち切ること",
+    "矛盾をより高い次元で統合する止揚",
+    "矛盾を無視すること"
+   ],
+   "answer": 2,
+   "explain": "アウフヘーベン＝止揚。ヘーゲル弁証法で、矛盾を高次に統合すること。"
+  },
+  {
+   "id": "japanese-029",
+   "subject": "japanese",
+   "difficulty": 6,
+   "q": "「エポケー」の意味は？",
+   "choices": [
+    "感情を爆発させること",
+    "過去を忘れること",
+    "判断を保留すること",
+    "即座に決断すること"
+   ],
+   "answer": 2,
+   "explain": "エポケー＝判断中止。フッサール現象学の用語。"
+  },
+  {
+   "id": "japanese-030",
+   "subject": "japanese",
+   "difficulty": 6,
+   "q": "「メタフィクション」の意味は？",
+   "choices": [
+    "短歌や俳句の技法",
+    "史実だけを描く小説",
+    "作品が虚構であることを自ら示す小説技法",
+    "登場人物を減らす技法"
+   ],
+   "answer": 2,
+   "explain": "メタフィクション＝虚構の外側から虚構を語る、自己言及的な作品。"
+  },
+  {
+   "id": "english-031",
    "subject": "english",
    "difficulty": 4,
    "q": "「consistent」の意味は？",
@@ -426,77 +468,7 @@
    "explain": "consistent＝一貫した、矛盾しない。"
   },
   {
-   "id": "english-01",
-   "subject": "english",
-   "difficulty": 5,
-   "q": "「deteriorate」の意味は？",
-   "choices": [
-    "改善する",
-    "悪化する",
-    "拡大する",
-    "決定する"
-   ],
-   "answer": 1,
-   "explain": "deteriorate＝悪化する。"
-  },
-  {
-   "id": "english-01",
-   "subject": "english",
-   "difficulty": 6,
-   "q": "「ubiquitous」の意味は？",
-   "choices": [
-    "一時的な",
-    "高価な",
-    "稀な",
-    "どこにでもある"
-   ],
-   "answer": 3,
-   "explain": "ubiquitous＝至る所にある、どこにでもある。"
-  },
-  {
-   "id": "english-02",
-   "subject": "english",
-   "difficulty": 1,
-   "q": "「dangerous」の意味は？",
-   "choices": [
-    "正直な",
-    "危険な",
-    "にぎやかな",
-    "親切な"
-   ],
-   "answer": 1,
-   "explain": "dangerous＝危険な。"
-  },
-  {
-   "id": "english-02",
-   "subject": "english",
-   "difficulty": 2,
-   "q": "「improve」の意味は？",
-   "choices": [
-    "改善する",
-    "悪化させる",
-    "輸入する",
-    "証明する"
-   ],
-   "answer": 0,
-   "explain": "improve＝改善する、向上させる。"
-  },
-  {
-   "id": "english-02",
-   "subject": "english",
-   "difficulty": 3,
-   "q": "「approximately」の意味は？",
-   "choices": [
-    "突然",
-    "およそ",
-    "明らかに",
-    "正確に"
-   ],
-   "answer": 1,
-   "explain": "approximately＝およそ、ほぼ。"
-  },
-  {
-   "id": "english-02",
+   "id": "english-032",
    "subject": "english",
    "difficulty": 4,
    "q": "「compensate for」の意味は？",
@@ -510,77 +482,7 @@
    "explain": "compensate for＝〜を補う、埋め合わせる。"
   },
   {
-   "id": "english-02",
-   "subject": "english",
-   "difficulty": 5,
-   "q": "「comply with」の意味は？",
-   "choices": [
-    "〜に従う",
-    "〜を提供する",
-    "〜を無視する",
-    "〜に反対する"
-   ],
-   "answer": 0,
-   "explain": "comply with＝（規則などに）従う、応じる。"
-  },
-  {
-   "id": "english-02",
-   "subject": "english",
-   "difficulty": 6,
-   "q": "「discrepancy」の意味は？",
-   "choices": [
-    "妥当性",
-    "独立性",
-    "不一致",
-    "無関心"
-   ],
-   "answer": 2,
-   "explain": "discrepancy＝食い違い、不一致。"
-  },
-  {
-   "id": "english-03",
-   "subject": "english",
-   "difficulty": 1,
-   "q": "She ( ) tennis every Sunday.",
-   "choices": [
-    "playing",
-    "to play",
-    "play",
-    "plays"
-   ],
-   "answer": 3,
-   "explain": "主語が三人称単数形で、習慣を表す現在形なので plays。"
-  },
-  {
-   "id": "english-03",
-   "subject": "english",
-   "difficulty": 2,
-   "q": "I have lived here ( ) 2010.",
-   "choices": [
-    "for",
-    "from",
-    "since",
-    "in"
-   ],
-   "answer": 2,
-   "explain": "since＋時点、for＋期間。「2010年以来」なので since。"
-  },
-  {
-   "id": "english-03",
-   "subject": "english",
-   "difficulty": 3,
-   "q": "If I ( ) you, I would accept the offer.",
-   "choices": [
-    "was",
-    "were",
-    "am",
-    "are"
-   ],
-   "answer": 1,
-   "explain": "仮定法過去。If I were you で「私があなたなら」。"
-  },
-  {
-   "id": "english-03",
+   "id": "english-033",
    "subject": "english",
    "difficulty": 4,
    "q": "Hardly had I arrived ( ) the phone rang.",
@@ -594,77 +496,7 @@
    "explain": "Hardly had S p.p. when ...「〜するかしないうちに…」。"
   },
   {
-   "id": "english-03",
-   "subject": "english",
-   "difficulty": 5,
-   "q": "It is essential that he ( ) there immediately.",
-   "choices": [
-    "was",
-    "being",
-    "be",
-    "is"
-   ],
-   "answer": 2,
-   "explain": "It is essential that ... は仮定法現在で原形 be を用いる。"
-  },
-  {
-   "id": "english-03",
-   "subject": "english",
-   "difficulty": 6,
-   "q": "Had I known the truth, I ( ) differently.",
-   "choices": [
-    "had acted",
-    "would have acted",
-    "acted",
-    "would act"
-   ],
-   "answer": 1,
-   "explain": "仮定法過去完了。Had I known ... に would have + 過去分詞が続く。"
-  },
-  {
-   "id": "english-04",
-   "subject": "english",
-   "difficulty": 1,
-   "q": "There ( ) many books on the desk.",
-   "choices": [
-    "was",
-    "are",
-    "is",
-    "be"
-   ],
-   "answer": 1,
-   "explain": "There is/are 構文。books は複数形なので are。"
-  },
-  {
-   "id": "english-04",
-   "subject": "english",
-   "difficulty": 2,
-   "q": "This book is ( ) interesting than that one.",
-   "choices": [
-    "many",
-    "more",
-    "most",
-    "much"
-   ],
-   "answer": 1,
-   "explain": "比較級の形容詞 interesting を修飾するのは more。"
-  },
-  {
-   "id": "english-04",
-   "subject": "english",
-   "difficulty": 3,
-   "q": "The man ( ) is standing over there is my uncle.",
-   "choices": [
-    "whom",
-    "whose",
-    "which",
-    "who"
-   ],
-   "answer": 3,
-   "explain": "先行詞が人で関係節の主語になるので who。"
-  },
-  {
-   "id": "english-04",
+   "id": "english-034",
    "subject": "english",
    "difficulty": 4,
    "q": "The meeting was put ( ) because of the storm.",
@@ -678,7 +510,133 @@
    "explain": "put off＝延期する。"
   },
   {
-   "id": "english-04",
+   "id": "english-035",
+   "subject": "english",
+   "difficulty": 4,
+   "q": "「alleviate」の意味は？",
+   "choices": [
+    "緩和する",
+    "無視する",
+    "悪化させる",
+    "繰り返す"
+   ],
+   "answer": 0,
+   "explain": "alleviate＝（苦痛などを）緩和する。"
+  },
+  {
+   "id": "english-036",
+   "subject": "english",
+   "difficulty": 4,
+   "q": "「ambiguous」の意味は？",
+   "choices": [
+    "簡潔な",
+    "曖昧な",
+    "正確な",
+    "明確な"
+   ],
+   "answer": 1,
+   "explain": "ambiguous＝曖昧な、多義的な。"
+  },
+  {
+   "id": "english-037",
+   "subject": "english",
+   "difficulty": 4,
+   "q": "「deteriorate」の意味は？",
+   "choices": [
+    "固定する",
+    "拡大する",
+    "改善する",
+    "悪化する"
+   ],
+   "answer": 3,
+   "explain": "deteriorate＝悪化する。"
+  },
+  {
+   "id": "english-038",
+   "subject": "english",
+   "difficulty": 4,
+   "q": "「substantial」の意味は？",
+   "choices": [
+    "表面的な",
+    "かなりの、実質的な",
+    "一時的な",
+    "わずかな"
+   ],
+   "answer": 1,
+   "explain": "substantial＝かなりの、実質的な。"
+  },
+  {
+   "id": "english-039",
+   "subject": "english",
+   "difficulty": 4,
+   "q": "The more you practice, ( ) you become.",
+   "choices": [
+    "best",
+    "the better",
+    "better",
+    "the best"
+   ],
+   "answer": 1,
+   "explain": "the＋比較級, the＋比較級「〜すればするほど…」。"
+  },
+  {
+   "id": "english-040",
+   "subject": "english",
+   "difficulty": 4,
+   "q": "It was not until he lost his health ( ) he realized its value.",
+   "choices": [
+    "which",
+    "when",
+    "that",
+    "then"
+   ],
+   "answer": 2,
+   "explain": "It was not until A that B「Aして初めてB」。強調構文。"
+  },
+  {
+   "id": "english-041",
+   "subject": "english",
+   "difficulty": 5,
+   "q": "「deteriorate」の意味は？",
+   "choices": [
+    "改善する",
+    "悪化する",
+    "拡大する",
+    "決定する"
+   ],
+   "answer": 1,
+   "explain": "deteriorate＝悪化する。"
+  },
+  {
+   "id": "english-042",
+   "subject": "english",
+   "difficulty": 5,
+   "q": "「comply with」の意味は？",
+   "choices": [
+    "〜に従う",
+    "〜を提供する",
+    "〜を無視する",
+    "〜に反対する"
+   ],
+   "answer": 0,
+   "explain": "comply with＝（規則などに）従う、応じる。"
+  },
+  {
+   "id": "english-043",
+   "subject": "english",
+   "difficulty": 5,
+   "q": "It is essential that he ( ) there immediately.",
+   "choices": [
+    "was",
+    "being",
+    "be",
+    "is"
+   ],
+   "answer": 2,
+   "explain": "It is essential that ... は仮定法現在で原形 be を用いる。"
+  },
+  {
+   "id": "english-044",
    "subject": "english",
    "difficulty": 5,
    "q": "Not until she spoke ( ) I realize my mistake.",
@@ -692,7 +650,133 @@
    "explain": "否定語 Not until が文頭に出ると後ろは倒置。時制は過去なので did。"
   },
   {
-   "id": "english-04",
+   "id": "english-045",
+   "subject": "english",
+   "difficulty": 5,
+   "q": "「inevitable」の意味は？",
+   "choices": [
+    "予想外の",
+    "任意の",
+    "避けられない",
+    "一時的な"
+   ],
+   "answer": 2,
+   "explain": "inevitable＝避けられない、必然的な。"
+  },
+  {
+   "id": "english-046",
+   "subject": "english",
+   "difficulty": 5,
+   "q": "「prevalent」の意味は？",
+   "choices": [
+    "古い",
+    "広く行き渡った",
+    "危険な",
+    "珍しい"
+   ],
+   "answer": 1,
+   "explain": "prevalent＝広く行き渡っている、普及している。"
+  },
+  {
+   "id": "english-047",
+   "subject": "english",
+   "difficulty": 5,
+   "q": "「compelling」の意味は？",
+   "choices": [
+    "複雑な",
+    "曖昧な",
+    "退屈な",
+    "説得力のある"
+   ],
+   "answer": 3,
+   "explain": "compelling＝説得力のある、引きつける。"
+  },
+  {
+   "id": "english-048",
+   "subject": "english",
+   "difficulty": 5,
+   "q": "「reconcile」の意味は？",
+   "choices": [
+    "無視する",
+    "和解させる、一致させる",
+    "対立させる",
+    "分割する"
+   ],
+   "answer": 1,
+   "explain": "reconcile＝仲直りさせる、矛盾を一致させる。"
+  },
+  {
+   "id": "english-049",
+   "subject": "english",
+   "difficulty": 5,
+   "q": "Were it not for your help, I ( ) have failed.",
+   "choices": [
+    "will",
+    "should",
+    "would",
+    "had"
+   ],
+   "answer": 2,
+   "explain": "仮定法過去完了。Were it not for＝If it were not for。主節は would have＋過去分詞。"
+  },
+  {
+   "id": "english-050",
+   "subject": "english",
+   "difficulty": 5,
+   "q": "The scientist insisted that the experiment ( ) repeated.",
+   "choices": [
+    "be",
+    "is",
+    "was",
+    "being"
+   ],
+   "answer": 0,
+   "explain": "insist that＋原形（仮定法現在）。"
+  },
+  {
+   "id": "english-051",
+   "subject": "english",
+   "difficulty": 6,
+   "q": "「ubiquitous」の意味は？",
+   "choices": [
+    "一時的な",
+    "高価な",
+    "稀な",
+    "どこにでもある"
+   ],
+   "answer": 3,
+   "explain": "ubiquitous＝至る所にある、どこにでもある。"
+  },
+  {
+   "id": "english-052",
+   "subject": "english",
+   "difficulty": 6,
+   "q": "「discrepancy」の意味は？",
+   "choices": [
+    "妥当性",
+    "独立性",
+    "不一致",
+    "無関心"
+   ],
+   "answer": 2,
+   "explain": "discrepancy＝食い違い、不一致。"
+  },
+  {
+   "id": "english-053",
+   "subject": "english",
+   "difficulty": 6,
+   "q": "Had I known the truth, I ( ) differently.",
+   "choices": [
+    "had acted",
+    "would have acted",
+    "acted",
+    "would act"
+   ],
+   "answer": 1,
+   "explain": "仮定法過去完了。Had I known ... に would have + 過去分詞が続く。"
+  },
+  {
+   "id": "english-054",
    "subject": "english",
    "difficulty": 6,
    "q": "The proposal, ( ) was expected, was rejected.",
@@ -706,49 +790,91 @@
    "explain": "as was expected で「予想されたように」。as は関係代名詞的に節を導く。"
   },
   {
-   "id": "math-01",
-   "subject": "math",
-   "difficulty": 1,
-   "q": "2次方程式 x² − 5x + 6 = 0 の解は？",
+   "id": "english-055",
+   "subject": "english",
+   "difficulty": 6,
+   "q": "「ubiquitous」の意味は？",
    "choices": [
-    "x = 1, 6",
-    "x = 0, 5",
-    "x = 2, 3",
-    "x = −2, −3"
+    "希少な",
+    "高価な",
+    "遍在する、どこにでもある",
+    "一過性の"
    ],
    "answer": 2,
-   "explain": "(x−2)(x−3)=0 より x=2, 3。"
+   "explain": "ubiquitous＝遍在する、至る所にある。"
   },
   {
-   "id": "math-01",
-   "subject": "math",
-   "difficulty": 2,
-   "q": "2次関数 y = x² − 4x + 1 の頂点の座標は？",
+   "id": "english-056",
+   "subject": "english",
+   "difficulty": 6,
+   "q": "「discrepancy」の意味は？",
    "choices": [
-    "(2, −3)",
-    "(−2, 5)",
-    "(4, −3)",
-    "(2, 1)"
+    "連続性",
+    "不一致",
+    "重要性",
+    "関連性"
    ],
-   "answer": 0,
-   "explain": "y=(x−2)²−3 と平方完成できるので頂点は (2, −3)。"
+   "answer": 1,
+   "explain": "discrepancy＝食い違い、不一致。"
   },
   {
-   "id": "math-01",
-   "subject": "math",
-   "difficulty": 3,
-   "q": "ベクトル a=(2,1), b=(−1,3) の内積 a・b は？",
+   "id": "english-057",
+   "subject": "english",
+   "difficulty": 6,
+   "q": "「adhere to」の意味は？",
    "choices": [
-    "5",
-    "7",
-    "−1",
-    "1"
+    "〜を疑う",
+    "〜を放棄する",
+    "〜を交換する",
+    "〜を固守する"
    ],
    "answer": 3,
-   "explain": "a・b = 2×(−1) + 1×3 = 1。"
+   "explain": "adhere to＝（規則・信念などに）従う、固守する。"
   },
   {
-   "id": "math-01",
+   "id": "english-058",
+   "subject": "english",
+   "difficulty": 6,
+   "q": "「obsolete」の意味は？",
+   "choices": [
+    "高額な",
+    "時代遅れの",
+    "普遍的な",
+    "最新の"
+   ],
+   "answer": 1,
+   "explain": "obsolete＝廃れた、時代遅れの。"
+  },
+  {
+   "id": "english-059",
+   "subject": "english",
+   "difficulty": 6,
+   "q": "Had it not been for the storm, we ( ) earlier.",
+   "choices": [
+    "would arrive",
+    "would have arrived",
+    "arrived",
+    "had arrived"
+   ],
+   "answer": 1,
+   "explain": "仮定法過去完了。Had it not been for＝If it had not been for。"
+  },
+  {
+   "id": "english-060",
+   "subject": "english",
+   "difficulty": 6,
+   "q": "No sooner ( ) he left the room than it began to rain.",
+   "choices": [
+    "did",
+    "was",
+    "has",
+    "had"
+   ],
+   "answer": 3,
+   "explain": "No sooner had S p.p. than ...「〜するかしないうちに…」。"
+  },
+  {
+   "id": "math-061",
    "subject": "math",
    "difficulty": 4,
    "q": "sin 75° の値は？",
@@ -762,77 +888,7 @@
    "explain": "sin(45°+30°) = sin45°cos30° + cos45°sin30° = (√6+√2)/4。"
   },
   {
-   "id": "math-01",
-   "subject": "math",
-   "difficulty": 5,
-   "q": "(1+i)/(1−i) を簡単にすると？（i²=−1）",
-   "choices": [
-    "−1",
-    "1",
-    "i",
-    "−i"
-   ],
-   "answer": 2,
-   "explain": "分母分子に (1+i) をかけると (1+i)²/2 = 2i/2 = i。"
-  },
-  {
-   "id": "math-01",
-   "subject": "math",
-   "difficulty": 6,
-   "q": "関数 y=x³−3x の極大値は？",
-   "choices": [
-    "2",
-    "−2",
-    "0",
-    "1"
-   ],
-   "answer": 0,
-   "explain": "y'=3x²−3=3(x+1)(x−1)。x=−1で極大、y=2。"
-  },
-  {
-   "id": "math-02",
-   "subject": "math",
-   "difficulty": 1,
-   "q": "sin 30° の値は？",
-   "choices": [
-    "1/2",
-    "√3/2",
-    "√2/2",
-    "1"
-   ],
-   "answer": 0,
-   "explain": "sin 30° = 1/2。"
-  },
-  {
-   "id": "math-02",
-   "subject": "math",
-   "difficulty": 2,
-   "q": "6人の中から3人を選ぶ方法の総数は？",
-   "choices": [
-    "60",
-    "120",
-    "20",
-    "15"
-   ],
-   "answer": 2,
-   "explain": "6C3 = 6×5×4 / (3×2×1) = 20。"
-  },
-  {
-   "id": "math-02",
-   "subject": "math",
-   "difficulty": 3,
-   "q": "円 x²+y²=25 と直線 y=x+1 の共有点の個数は？",
-   "choices": [
-    "2個",
-    "1個",
-    "3個",
-    "0個"
-   ],
-   "answer": 0,
-   "explain": "代入すると x²+(x+1)²=25 より x²+x−12=0。異なる2つの実数解をもつので共有点は2個。"
-  },
-  {
-   "id": "math-02",
+   "id": "math-062",
    "subject": "math",
    "difficulty": 4,
    "q": "関数 f(x)=x³−3x²+2 のグラフ上の点 x=2 における接線の傾きは？",
@@ -846,77 +902,7 @@
    "explain": "f'(x)=3x²−6x より f'(2)=12−12=0。"
   },
   {
-   "id": "math-02",
-   "subject": "math",
-   "difficulty": 5,
-   "q": "Σ(k=1〜10) 1/(k(k+1)) の値は？",
-   "choices": [
-    "9/10",
-    "11/10",
-    "1/10",
-    "10/11"
-   ],
-   "answer": 3,
-   "explain": "1/(k(k+1)) = 1/k − 1/(k+1)。和は 1 − 1/11 = 10/11。"
-  },
-  {
-   "id": "math-02",
-   "subject": "math",
-   "difficulty": 6,
-   "q": "7で割ると3余り、5で割ると2余る自然数のうち、最小のものは？",
-   "choices": [
-    "12",
-    "24",
-    "10",
-    "17"
-   ],
-   "answer": 3,
-   "explain": "7で割って3余る数は3,10,17,...。17は5で割ると2余るので最小は17。"
-  },
-  {
-   "id": "math-03",
-   "subject": "math",
-   "difficulty": 1,
-   "q": "等差数列 3, 7, 11, … の第10項は？",
-   "choices": [
-    "39",
-    "37",
-    "43",
-    "40"
-   ],
-   "answer": 0,
-   "explain": "初項3、公差4。第10項 = 3 + 4×(10−1) = 39。"
-  },
-  {
-   "id": "math-03",
-   "subject": "math",
-   "difficulty": 2,
-   "q": "データ 2, 4, 6, 8, 10 の標準偏差は？",
-   "choices": [
-    "4",
-    "8",
-    "2√2",
-    "√10"
-   ],
-   "answer": 2,
-   "explain": "平均6、分散 = (16+4+0+4+16)/5 = 8、標準偏差 = √8 = 2√2。"
-  },
-  {
-   "id": "math-03",
-   "subject": "math",
-   "difficulty": 3,
-   "q": "赤玉3個、白玉2個が入った袋から同時に2個取り出すとき、2個とも赤玉である確率は？",
-   "choices": [
-    "3/10",
-    "1/2",
-    "1/10",
-    "3/5"
-   ],
-   "answer": 0,
-   "explain": "3C2 / 5C2 = 3/10。"
-  },
-  {
-   "id": "math-03",
+   "id": "math-063",
    "subject": "math",
    "difficulty": 4,
    "q": "定積分 ∫₀¹ (2x+1) dx の値は？",
@@ -930,77 +916,7 @@
    "explain": "x²+x を 0 から 1 まで評価して 2。"
   },
   {
-   "id": "math-03",
-   "subject": "math",
-   "difficulty": 5,
-   "q": "2つの円 x²+y²=9 と (x−4)²+y²=1 の位置関係は？",
-   "choices": [
-    "内接する",
-    "外接する",
-    "2点で交わる",
-    "離れている"
-   ],
-   "answer": 1,
-   "explain": "中心間の距離が4で、半径の和 3+1=4 と等しいので外接する。"
-  },
-  {
-   "id": "math-03",
-   "subject": "math",
-   "difficulty": 6,
-   "q": "0≤θ<2π のとき、不等式 2sinθ > 1 の解は？",
-   "choices": [
-    "0 < θ < π/6",
-    "π/3 < θ < 2π/3",
-    "5π/6 < θ < π",
-    "π/6 < θ < 5π/6"
-   ],
-   "answer": 3,
-   "explain": "sinθ > 1/2 より π/6 < θ < 5π/6。"
-  },
-  {
-   "id": "math-04",
-   "subject": "math",
-   "difficulty": 1,
-   "q": "集合 A={1,2,3}, B={2,3,4} のとき、A∩B は？",
-   "choices": [
-    "{2,3}",
-    "{1,4}",
-    "{1,2,3,4}",
-    "空集合"
-   ],
-   "answer": 0,
-   "explain": "A∩B は両方に含まれる要素の集合なので {2,3}。"
-  },
-  {
-   "id": "math-04",
-   "subject": "math",
-   "difficulty": 2,
-   "q": "不等式 x² − x − 6 < 0 の解は？",
-   "choices": [
-    "x < −2, 3 < x",
-    "x < −3, 2 < x",
-    "−2 < x < 3",
-    "−3 < x < 2"
-   ],
-   "answer": 2,
-   "explain": "(x−3)(x+2)<0 より −2<x<3。"
-  },
-  {
-   "id": "math-04",
-   "subject": "math",
-   "difficulty": 3,
-   "q": "等比数列 2, 6, 18, … の第5項は？",
-   "choices": [
-    "486",
-    "54",
-    "162",
-    "243"
-   ],
-   "answer": 2,
-   "explain": "公比3。第5項 = 2×3⁴ = 162。"
-  },
-  {
-   "id": "math-04",
+   "id": "math-064",
    "subject": "math",
    "difficulty": 4,
    "q": "三角形ABCで a=3, b=4, C=60° のとき、面積は？",
@@ -1014,7 +930,133 @@
    "explain": "面積 = 1/2 × 3 × 4 × sin60° = 3√3。"
   },
   {
-   "id": "math-04",
+   "id": "math-065",
+   "subject": "math",
+   "difficulty": 4,
+   "q": "2次不等式 x² − 2x − 3 ≥ 0 の解は？",
+   "choices": [
+    "x ≤ −1, 3 ≤ x",
+    "−3 ≤ x ≤ 1",
+    "x ≤ −3, 1 ≤ x",
+    "−1 ≤ x ≤ 3"
+   ],
+   "answer": 0,
+   "explain": "(x+1)(x−3)≥0 より x≤−1, 3≤x。"
+  },
+  {
+   "id": "math-066",
+   "subject": "math",
+   "difficulty": 4,
+   "q": "5人が円形に並ぶ方法の総数は？",
+   "choices": [
+    "60通り",
+    "20通り",
+    "24通り",
+    "120通り"
+   ],
+   "answer": 2,
+   "explain": "円順列 (5−1)! = 24通り。"
+  },
+  {
+   "id": "math-067",
+   "subject": "math",
+   "difficulty": 4,
+   "q": "0≤θ<2π のとき、cosθ = −1/2 を満たすθは？",
+   "choices": [
+    "2π/3, 4π/3",
+    "π/2, 3π/2",
+    "π/6, 11π/6",
+    "π/3, 5π/3"
+   ],
+   "answer": 0,
+   "explain": "cosθ=−1/2 より θ=2π/3, 4π/3。"
+  },
+  {
+   "id": "math-068",
+   "subject": "math",
+   "difficulty": 4,
+   "q": "log₂48 − log₂3 の値は？",
+   "choices": [
+    "3",
+    "5",
+    "4",
+    "2"
+   ],
+   "answer": 2,
+   "explain": "log₂(48/3)=log₂16=4。"
+  },
+  {
+   "id": "math-069",
+   "subject": "math",
+   "difficulty": 4,
+   "q": "等差数列 3, 7, 11, … の初項から第10項までの和は？",
+   "choices": [
+    "200",
+    "210",
+    "180",
+    "220"
+   ],
+   "answer": 1,
+   "explain": "S₁₀=10/2(2×3+9×4)=5×42=210。"
+  },
+  {
+   "id": "math-070",
+   "subject": "math",
+   "difficulty": 4,
+   "q": "5枚のカードから3枚を選んで一列に並べる方法は？",
+   "choices": [
+    "60通り",
+    "120通り",
+    "20通り",
+    "10通り"
+   ],
+   "answer": 0,
+   "explain": "5P3 = 5×4×3 = 60通り。"
+  },
+  {
+   "id": "math-071",
+   "subject": "math",
+   "difficulty": 5,
+   "q": "(1+i)/(1−i) を簡単にすると？（i²=−1）",
+   "choices": [
+    "−1",
+    "1",
+    "i",
+    "−i"
+   ],
+   "answer": 2,
+   "explain": "分母分子に (1+i) をかけると (1+i)²/2 = 2i/2 = i。"
+  },
+  {
+   "id": "math-072",
+   "subject": "math",
+   "difficulty": 5,
+   "q": "Σ(k=1〜10) 1/(k(k+1)) の値は？",
+   "choices": [
+    "9/10",
+    "11/10",
+    "1/10",
+    "10/11"
+   ],
+   "answer": 3,
+   "explain": "1/(k(k+1)) = 1/k − 1/(k+1)。和は 1 − 1/11 = 10/11。"
+  },
+  {
+   "id": "math-073",
+   "subject": "math",
+   "difficulty": 5,
+   "q": "2つの円 x²+y²=9 と (x−4)²+y²=1 の位置関係は？",
+   "choices": [
+    "内接する",
+    "外接する",
+    "2点で交わる",
+    "離れている"
+   ],
+   "answer": 1,
+   "explain": "中心間の距離が4で、半径の和 3+1=4 と等しいので外接する。"
+  },
+  {
+   "id": "math-074",
    "subject": "math",
    "difficulty": 5,
    "q": "大小2個のサイコロを振る。出た目の和が4以上であるとき、少なくとも1つのサイコロの目が1である条件付き確率は？",
@@ -1028,7 +1070,133 @@
    "explain": "和が4以上は36−3=33通り。そのうち少なくとも一方が1なのは8通り（和が3以下の(1,1),(1,2),(2,1)を除く）。8/33。"
   },
   {
-   "id": "math-04",
+   "id": "math-075",
+   "subject": "math",
+   "difficulty": 5,
+   "q": "(1+i)⁸ の値は？（i²=−1）",
+   "choices": [
+    "8i",
+    "−8i",
+    "16",
+    "−16"
+   ],
+   "answer": 2,
+   "explain": "(1+i)=√2(cosπ/4+i sinπ/4) より8乗は16(cos2π+i sin2π)=16。"
+  },
+  {
+   "id": "math-076",
+   "subject": "math",
+   "difficulty": 5,
+   "q": "f(x)=x³−6x²+9x の極小値は？",
+   "choices": [
+    "0",
+    "4",
+    "2",
+    "−2"
+   ],
+   "answer": 0,
+   "explain": "f'(x)=3(x−1)(x−3)。x=3で極小、f(3)=27−54+27=0。"
+  },
+  {
+   "id": "math-077",
+   "subject": "math",
+   "difficulty": 5,
+   "q": "∫₀² (x²−2x) dx の値は？",
+   "choices": [
+    "0",
+    "8/3",
+    "4/3",
+    "−4/3"
+   ],
+   "answer": 3,
+   "explain": "x³/3−x² を0から2まで評価して 8/3−4=−4/3。"
+  },
+  {
+   "id": "math-078",
+   "subject": "math",
+   "difficulty": 5,
+   "q": "点(1,2)から直線 y=2x+3 までの距離は？",
+   "choices": [
+    "5/3",
+    "√5/5",
+    "3√5/5",
+    "3/5"
+   ],
+   "answer": 2,
+   "explain": "2x−y+3=0 との距離 |2−2+3|/√5=3/√5=3√5/5。"
+  },
+  {
+   "id": "math-079",
+   "subject": "math",
+   "difficulty": 5,
+   "q": "a₁=2, a_{n+1}=3a_n−2 で定まる数列の第5項は？",
+   "choices": [
+    "242",
+    "82",
+    "80",
+    "62"
+   ],
+   "answer": 1,
+   "explain": "a_n=1+3^{n−1}。a₅=1+3⁴=82。"
+  },
+  {
+   "id": "math-080",
+   "subject": "math",
+   "difficulty": 5,
+   "q": "袋Aに赤2・白3、袋Bに赤3・白1。袋を等確率で選び赤を取り出したとき、それが袋Aの赤である確率は？",
+   "choices": [
+    "2/5",
+    "8/23",
+    "8/15",
+    "3/8"
+   ],
+   "answer": 1,
+   "explain": "P(A|赤)= (1/2×2/5)/(1/2×2/5+1/2×3/4)=0.2/0.575=8/23。"
+  },
+  {
+   "id": "math-081",
+   "subject": "math",
+   "difficulty": 6,
+   "q": "関数 y=x³−3x の極大値は？",
+   "choices": [
+    "2",
+    "−2",
+    "0",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "y'=3x²−3=3(x+1)(x−1)。x=−1で極大、y=2。"
+  },
+  {
+   "id": "math-082",
+   "subject": "math",
+   "difficulty": 6,
+   "q": "7で割ると3余り、5で割ると2余る自然数のうち、最小のものは？",
+   "choices": [
+    "12",
+    "24",
+    "10",
+    "17"
+   ],
+   "answer": 3,
+   "explain": "7で割って3余る数は3,10,17,...。17は5で割ると2余るので最小は17。"
+  },
+  {
+   "id": "math-083",
+   "subject": "math",
+   "difficulty": 6,
+   "q": "0≤θ<2π のとき、不等式 2sinθ > 1 の解は？",
+   "choices": [
+    "0 < θ < π/6",
+    "π/3 < θ < 2π/3",
+    "5π/6 < θ < π",
+    "π/6 < θ < 5π/6"
+   ],
+   "answer": 3,
+   "explain": "sinθ > 1/2 より π/6 < θ < 5π/6。"
+  },
+  {
+   "id": "math-084",
    "subject": "math",
    "difficulty": 6,
    "q": "a₁=1, a_{n+1}=2a_n+1 で定まる数列の第5項 a₅ は？",
@@ -1042,49 +1210,91 @@
    "explain": "a₂=3, a₃=7, a₄=15, a₅=31（一般項は 2ⁿ−1）。"
   },
   {
-   "id": "geography-01",
-   "subject": "geography",
-   "difficulty": 1,
-   "q": "地球上の緯度0度の線を何というか？",
+   "id": "math-085",
+   "subject": "math",
+   "difficulty": 6,
+   "q": "3sinθ+4cosθ の最大値は？",
    "choices": [
-    "本初子午線",
-    "日付変更線",
-    "赤道",
-    "回帰線"
+    "7",
+    "3",
+    "5",
+    "4"
    ],
    "answer": 2,
-   "explain": "緯度0度の線は赤道。本初子午線は経度0度。"
+   "explain": "合成すると5sin(θ+α)なので最大値5。"
   },
   {
-   "id": "geography-01",
-   "subject": "geography",
-   "difficulty": 2,
-   "q": "日本の日本海側で冬に雪が多い主な理由は？",
+   "id": "math-086",
+   "subject": "math",
+   "difficulty": 6,
+   "q": "|a|=2, |b|=3, a・b=3 のとき |a−b| は？",
    "choices": [
-    "夏に高気圧に覆われるから",
-    "南東の季節風が太平洋から湿った空気を運ぶから",
-    "台風が多く通過するから",
-    "北西の季節風が暖流の対馬海流の上を通り、水蒸気を含んで山にぶつかるから"
+    "√7",
+    "√5",
+    "√13",
+    "1"
    ],
-   "answer": 3,
-   "explain": "冬の北西季節風が暖流の対馬海流で水蒸気を含み、山地にぶつかって雪を降らせる。"
+   "answer": 0,
+   "explain": "|a−b|²=4+9−2×3=7。"
   },
   {
-   "id": "geography-01",
-   "subject": "geography",
-   "difficulty": 3,
-   "q": "排他的経済水域（EEZ）の説明として正しいものは？",
+   "id": "math-087",
+   "subject": "math",
+   "difficulty": 6,
+   "q": "∫₀¹ x e^{x²} dx の値は？",
    "choices": [
-    "公海で誰も利用できない水域",
-    "上空の空域",
-    "領海の外側で、沿岸国が資源開発や漁業などの権利を持つ水域",
-    "領海そのもの"
+    "(e−1)/2",
+    "(e+1)/2",
+    "e/2",
+    "e−1"
+   ],
+   "answer": 0,
+   "explain": "t=x² と置換すると ∫₀¹ (1/2)e^t dt=(e−1)/2。"
+  },
+  {
+   "id": "math-088",
+   "subject": "math",
+   "difficulty": 6,
+   "q": "Σ(k=1〜4) k·2^k の値は？",
+   "choices": [
+    "98",
+    "130",
+    "64",
+    "82"
+   ],
+   "answer": 0,
+   "explain": "2+8+24+64=98。"
+  },
+  {
+   "id": "math-089",
+   "subject": "math",
+   "difficulty": 6,
+   "q": "3で割ると1余り、5で割ると2余り、7で割ると3余る最小の自然数は？",
+   "choices": [
+    "52",
+    "37",
+    "67",
+    "22"
+   ],
+   "answer": 0,
+   "explain": "条件を満たす最小の数は52（52=3×17+1=5×10+2=7×7+3）。"
+  },
+  {
+   "id": "math-090",
+   "subject": "math",
+   "difficulty": 6,
+   "q": "z=1+√3i のとき z⁶ の値は？",
+   "choices": [
+    "−32",
+    "32",
+    "64",
+    "−64"
    ],
    "answer": 2,
-   "explain": "EEZは基線から200海里までの範囲で、沿岸国が水産資源や鉱産資源の探査・開発などを行える水域。"
+   "explain": "|z|=2、偏角π/3。z⁶=2⁶(cos2π+i sin2π)=64。"
   },
   {
-   "id": "geography-01",
+   "id": "geography-091",
    "subject": "geography",
    "difficulty": 4,
    "q": "石灰岩が雨水などに溶かされてできるカルスト地形の特徴は？",
@@ -1098,77 +1308,7 @@
    "explain": "カルスト地形は石灰岩が雨水や地下水に溶かされて形成される。"
   },
   {
-   "id": "geography-01",
-   "subject": "geography",
-   "difficulty": 5,
-   "q": "フェーン現象の説明として正しいものは？",
-   "choices": [
-    "海から吹く湿った風が内陸へ入る現象",
-    "季節風の別名",
-    "風が山を越えるとき、風下側で高温・乾燥になる現象",
-    "風が山を越えるとき、風上側で高温になる現象"
-   ],
-   "answer": 2,
-   "explain": "湿った風が山を越えると、風下側で乾燥した高温の風になる。"
-  },
-  {
-   "id": "geography-01",
-   "subject": "geography",
-   "difficulty": 6,
-   "q": "ロサンゼルス（西経120度）が1月1日午前8時のとき、日本（東経135度）は何時か？",
-   "choices": [
-    "1月1日 午後5時",
-    "1月2日 午前1時",
-    "1月2日 午後5時",
-    "1月1日 午前1時"
-   ],
-   "answer": 1,
-   "explain": "経度差は255度なので時差は17時間。日本が17時間進んでいる。8時＋17時間は翌日の午前1時。"
-  },
-  {
-   "id": "geography-02",
-   "subject": "geography",
-   "difficulty": 1,
-   "q": "日本の標準時子午線が通る位置は？",
-   "choices": [
-    "兵庫県明石市（東経135度）",
-    "福岡県福岡市（東経130度）",
-    "北海道札幌市（東経141度）",
-    "東京都千代田区（東経140度）"
-   ],
-   "answer": 0,
-   "explain": "日本の標準時は東経135度の子午線で、兵庫県明石市を通る。"
-  },
-  {
-   "id": "geography-02",
-   "subject": "geography",
-   "difficulty": 2,
-   "q": "世界で人口が特に少ない地域はどれか？",
-   "choices": [
-    "温暖な沿岸の平野",
-    "火山のふもとの台地",
-    "大河の下流に広がる平野",
-    "砂漠や極地など居住に適さない地域"
-   ],
-   "answer": 3,
-   "explain": "乾燥した砂漠や寒冷な極地は農業や居住に適さず、人口が少ない。"
-  },
-  {
-   "id": "geography-02",
-   "subject": "geography",
-   "difficulty": 3,
-   "q": "東南アジアのインドネシアやマレーシアで多く信仰されている宗教は？",
-   "choices": [
-    "キリスト教",
-    "ユダヤ教",
-    "ヒンドゥー教",
-    "イスラム教"
-   ],
-   "answer": 3,
-   "explain": "インドネシアやマレーシアではイスラム教徒が多い。"
-  },
-  {
-   "id": "geography-02",
+   "id": "geography-092",
    "subject": "geography",
    "difficulty": 4,
    "q": "ブラジルの首都はどこか？",
@@ -1182,77 +1322,7 @@
    "explain": "ブラジルの首都は計画都市として建設されたブラジリア。"
   },
   {
-   "id": "geography-02",
-   "subject": "geography",
-   "difficulty": 5,
-   "q": "OPEC（石油輸出国機構）の説明として正しいものは？",
-   "choices": [
-    "石油を輸入する消費国中心の組織",
-    "アジア太平洋の自由貿易協定",
-    "石油の生産量や価格に影響力を持つ産油国中心の組織",
-    "ヨーロッパの通貨同盟"
-   ],
-   "answer": 2,
-   "explain": "OPECは石油輸出国が加盟する組織で、石油の生産量や価格に大きな影響を持つ。"
-  },
-  {
-   "id": "geography-02",
-   "subject": "geography",
-   "difficulty": 6,
-   "q": "ケッペンの気候区分で、一年中高温で降水量の多い気候は？",
-   "choices": [
-    "ツンドラ気候（ET）",
-    "熱帯雨林気候（Af）",
-    "地中海性気候（Cs）",
-    "ステップ気候（BS）"
-   ],
-   "answer": 1,
-   "explain": "熱帯雨林気候（Af）は赤道付近に分布し、一年中高温多雨。"
-  },
-  {
-   "id": "geography-03",
-   "subject": "geography",
-   "difficulty": 1,
-   "q": "季節風（モンスーン）の説明として正しいものは？",
-   "choices": [
-    "一年中同じ方向に吹く風",
-    "高緯度でだけ吹く風",
-    "季節によって風向きが変わる風",
-    "山を越えて吹く乾いた風"
-   ],
-   "answer": 2,
-   "explain": "モンスーンは季節によって風向きが変わる風。"
-  },
-  {
-   "id": "geography-03",
-   "subject": "geography",
-   "difficulty": 2,
-   "q": "EUで多くの加盟国が共通して使っている通貨は？",
-   "choices": [
-    "ユーロ",
-    "円",
-    "ドル",
-    "ポンド"
-   ],
-   "answer": 0,
-   "explain": "EUの多くの国では共通通貨ユーロが使われている。"
-  },
-  {
-   "id": "geography-03",
-   "subject": "geography",
-   "difficulty": 3,
-   "q": "日本の太平洋ベルトの説明として正しいものは？",
-   "choices": [
-    "離島に工業が集中している",
-    "太平洋沿岸に工業地帯や工業地域が連なっている",
-    "北海道に工業が集中している",
-    "日本海側にだけ工業が集まっている"
-   ],
-   "answer": 1,
-   "explain": "東京湾から関西・瀬戸内・北九州にかけて、太平洋沿岸に工業地帯・地域が連なる。"
-  },
-  {
-   "id": "geography-03",
+   "id": "geography-093",
    "subject": "geography",
    "difficulty": 4,
    "q": "日本の人口減少にともなって特に問題となることは？",
@@ -1266,77 +1336,7 @@
    "explain": "人口減少により、労働力不足や地域の過疎化・高齢化が課題になっている。"
   },
   {
-   "id": "geography-03",
-   "subject": "geography",
-   "difficulty": 5,
-   "q": "過疎地域に多い課題は？",
-   "choices": [
-    "人口の急激な増加",
-    "高齢化の進展と若年人口の流出",
-    "地価の急激な上昇",
-    "工場の過密"
-   ],
-   "answer": 1,
-   "explain": "過疎地域では若年層の流出が進み、高齢化が深刻になる。"
-  },
-  {
-   "id": "geography-03",
-   "subject": "geography",
-   "difficulty": 6,
-   "q": "円高が進んだとき、日本の輸出産業に一般的に与える影響は？",
-   "choices": [
-    "輸出製品の海外での価格が上がり、不利になる",
-    "海外旅行が高くつく",
-    "輸出製品の海外での価格が下がり、有利になる",
-    "輸入品の国内価格が上がる"
-   ],
-   "answer": 0,
-   "explain": "円高になると、同じ円建て価格でも外貨建ての価格が上がるため、輸出は不利になりやすい。"
-  },
-  {
-   "id": "geography-04",
-   "subject": "geography",
-   "difficulty": 1,
-   "q": "地図上で等高線の間隔が狭い場所の地形は？",
-   "choices": [
-    "傾斜がゆるやか",
-    "海面下",
-    "傾斜が急",
-    "平ら"
-   ],
-   "answer": 2,
-   "explain": "等高線の間隔が狭いほど標高差が急に変わるので、傾斜が急である。"
-  },
-  {
-   "id": "geography-04",
-   "subject": "geography",
-   "difficulty": 2,
-   "q": "日本が1月1日午前9時のとき、ロンドン（経度0度）は何時か？",
-   "choices": [
-    "12月31日 午後3時",
-    "1月2日 午前0時",
-    "1月1日 午後6時",
-    "1月1日 午前0時"
-   ],
-   "answer": 3,
-   "explain": "日本はUTC+9、ロンドンはUTC+0。時差は9時間なので、1月1日午前9時はロンドンでは1月1日午前0時。"
-  },
-  {
-   "id": "geography-04",
-   "subject": "geography",
-   "difficulty": 3,
-   "q": "地中海性気候の特徴は？",
-   "choices": [
-    "夏に雨が多く、冬に乾燥する",
-    "一年中高温で雨が多い",
-    "夏に乾燥し、冬に雨が多い",
-    "一年中寒冷で雪が多い"
-   ],
-   "answer": 2,
-   "explain": "地中海性気候は夏に乾燥し、冬に偏西風の影響で雨が降る。"
-  },
-  {
-   "id": "geography-04",
+   "id": "geography-094",
    "subject": "geography",
    "difficulty": 4,
    "q": "扇状地で、水が地下に浸透しやすく畑などに使われることが多い場所は？",
@@ -1350,7 +1350,133 @@
    "explain": "扇状地の扇央は水が地下に浸透しやすく、果樹園や畑に利用される。"
   },
   {
-   "id": "geography-04",
+   "id": "geography-095",
+   "subject": "geography",
+   "difficulty": 4,
+   "q": "瀬戸内地方で降水量が少ない主な理由は？",
+   "choices": [
+    "北からの寒気が強いから",
+    "台風が必ず通過するから",
+    "中国山地と四国山地に挟まれ、季節風の影響を受けにくいから",
+    "海流が暖かいから"
+   ],
+   "answer": 2,
+   "explain": "瀬戸内は両側の山地で季節風がさえぎられ、雨が少ない。"
+  },
+  {
+   "id": "geography-096",
+   "subject": "geography",
+   "difficulty": 4,
+   "q": "環太平洋造山帯に属する山脈は？",
+   "choices": [
+    "ヒマラヤ山脈",
+    "ウラル山脈",
+    "アンデス山脈",
+    "アルプス山脈"
+   ],
+   "answer": 2,
+   "explain": "アンデス山脈は環太平洋造山帯。ヒマラヤ・アルプスはアルプス・ヒマラヤ造山帯。"
+  },
+  {
+   "id": "geography-097",
+   "subject": "geography",
+   "difficulty": 4,
+   "q": "ヨーロッパの混合農業の特徴は？",
+   "choices": [
+    "放牧だけを行う",
+    "プランテーションで単一作物を作る",
+    "稲作だけを行う",
+    "穀物栽培と家畜飼育を組み合わせる"
+   ],
+   "answer": 3,
+   "explain": "混合農業は穀物と家畜を組み合わせた農業。"
+  },
+  {
+   "id": "geography-098",
+   "subject": "geography",
+   "difficulty": 4,
+   "q": "日本の四大工業地帯に含まれないのは？",
+   "choices": [
+    "北陸工業地域",
+    "中京工業地帯",
+    "北九州工業地帯",
+    "京浜工業地帯"
+   ],
+   "answer": 0,
+   "explain": "四大工業地帯は京浜・中京・阪神・北九州。北陸は工業地域。"
+  },
+  {
+   "id": "geography-099",
+   "subject": "geography",
+   "difficulty": 4,
+   "q": "2万5千分の1地形図で4cmは実際の何mか？",
+   "choices": [
+    "1000m",
+    "250m",
+    "4000m",
+    "2500m"
+   ],
+   "answer": 0,
+   "explain": "4cm×25000=100000cm=1000m。"
+  },
+  {
+   "id": "geography-100",
+   "subject": "geography",
+   "difficulty": 4,
+   "q": "日本（東経135度）とニューヨーク（西経75度）の時差は？",
+   "choices": [
+    "12時間",
+    "10時間",
+    "14時間",
+    "16時間"
+   ],
+   "answer": 2,
+   "explain": "経度差210度÷15=14時間。"
+  },
+  {
+   "id": "geography-101",
+   "subject": "geography",
+   "difficulty": 5,
+   "q": "フェーン現象の説明として正しいものは？",
+   "choices": [
+    "海から吹く湿った風が内陸へ入る現象",
+    "季節風の別名",
+    "風が山を越えるとき、風下側で高温・乾燥になる現象",
+    "風が山を越えるとき、風上側で高温になる現象"
+   ],
+   "answer": 2,
+   "explain": "湿った風が山を越えると、風下側で乾燥した高温の風になる。"
+  },
+  {
+   "id": "geography-102",
+   "subject": "geography",
+   "difficulty": 5,
+   "q": "OPEC（石油輸出国機構）の説明として正しいものは？",
+   "choices": [
+    "石油を輸入する消費国中心の組織",
+    "アジア太平洋の自由貿易協定",
+    "石油の生産量や価格に影響力を持つ産油国中心の組織",
+    "ヨーロッパの通貨同盟"
+   ],
+   "answer": 2,
+   "explain": "OPECは石油輸出国が加盟する組織で、石油の生産量や価格に大きな影響を持つ。"
+  },
+  {
+   "id": "geography-103",
+   "subject": "geography",
+   "difficulty": 5,
+   "q": "過疎地域に多い課題は？",
+   "choices": [
+    "人口の急激な増加",
+    "高齢化の進展と若年人口の流出",
+    "地価の急激な上昇",
+    "工場の過密"
+   ],
+   "answer": 1,
+   "explain": "過疎地域では若年層の流出が進み、高齢化が深刻になる。"
+  },
+  {
+   "id": "geography-104",
    "subject": "geography",
    "difficulty": 5,
    "q": "モンスーンアジアの稲作の特徴として正しいものは？",
@@ -1364,7 +1490,133 @@
    "explain": "モンスーンアジアでは、人口密度の高い地域で手間をかけた集約的な稲作が行われている。"
   },
   {
-   "id": "geography-04",
+   "id": "geography-105",
+   "subject": "geography",
+   "difficulty": 5,
+   "q": "西岸海洋性気候（Cfb）の特徴は？",
+   "choices": [
+    "冬に極端に寒くなる",
+    "年間を通じて気温の年較差が小さい",
+    "一年中高温多雨",
+    "夏に乾燥し冬に雨が多い"
+   ],
+   "answer": 1,
+   "explain": "西岸海洋性気候は偏西風の影響で年較差が小さい。"
+  },
+  {
+   "id": "geography-106",
+   "subject": "geography",
+   "difficulty": 5,
+   "q": "人口ピラミッドが「富士山型」を示す国は？",
+   "choices": [
+    "少子高齢化が進んだ国",
+    "発展途上国",
+    "先進国",
+    "人口が減少している国"
+   ],
+   "answer": 1,
+   "explain": "富士山型は多産多死の途上国に多い。"
+  },
+  {
+   "id": "geography-107",
+   "subject": "geography",
+   "difficulty": 5,
+   "q": "レアアースの産出量が特に多い国は？",
+   "choices": [
+    "ブラジル",
+    "カナダ",
+    "中国",
+    "オーストラリア"
+   ],
+   "answer": 2,
+   "explain": "中国はレアアースの産出・精錬で大きなシェアを持つ。"
+  },
+  {
+   "id": "geography-108",
+   "subject": "geography",
+   "difficulty": 5,
+   "q": "三角州が形成される場所は？",
+   "choices": [
+    "火山の火口",
+    "氷河が削った谷の奥",
+    "河川が運んだ土砂が河口に堆積する場所",
+    "砂漠の中央"
+   ],
+   "answer": 2,
+   "explain": "三角州は河口部に土砂が堆積してできる。"
+  },
+  {
+   "id": "geography-109",
+   "subject": "geography",
+   "difficulty": 5,
+   "q": "オーストラリアの先住民は？",
+   "choices": [
+    "ネイティブアメリカン",
+    "イヌイット",
+    "アボリジニ",
+    "マオリ"
+   ],
+   "answer": 2,
+   "explain": "オーストラリアの先住民はアボリジニ。"
+  },
+  {
+   "id": "geography-110",
+   "subject": "geography",
+   "difficulty": 5,
+   "q": "メルカトル図法の特徴は？",
+   "choices": [
+    "円錐形に投影する",
+    "方位が正確でない",
+    "面積が正確に表される",
+    "高緯度ほど面積が拡大して表される"
+   ],
+   "answer": 3,
+   "explain": "メルカトル図法は角度・方位は正確だが、高緯度ほど面積が拡大する。"
+  },
+  {
+   "id": "geography-111",
+   "subject": "geography",
+   "difficulty": 6,
+   "q": "ロサンゼルス（西経120度）が1月1日午前8時のとき、日本（東経135度）は何時か？",
+   "choices": [
+    "1月1日 午後5時",
+    "1月2日 午前1時",
+    "1月2日 午後5時",
+    "1月1日 午前1時"
+   ],
+   "answer": 1,
+   "explain": "経度差は255度なので時差は17時間。日本が17時間進んでいる。8時＋17時間は翌日の午前1時。"
+  },
+  {
+   "id": "geography-112",
+   "subject": "geography",
+   "difficulty": 6,
+   "q": "ケッペンの気候区分で、一年中高温で降水量の多い気候は？",
+   "choices": [
+    "ツンドラ気候（ET）",
+    "熱帯雨林気候（Af）",
+    "地中海性気候（Cs）",
+    "ステップ気候（BS）"
+   ],
+   "answer": 1,
+   "explain": "熱帯雨林気候（Af）は赤道付近に分布し、一年中高温多雨。"
+  },
+  {
+   "id": "geography-113",
+   "subject": "geography",
+   "difficulty": 6,
+   "q": "円高が進んだとき、日本の輸出産業に一般的に与える影響は？",
+   "choices": [
+    "輸出製品の海外での価格が上がり、不利になる",
+    "海外旅行が高くつく",
+    "輸出製品の海外での価格が下がり、有利になる",
+    "輸入品の国内価格が上がる"
+   ],
+   "answer": 0,
+   "explain": "円高になると、同じ円建て価格でも外貨建ての価格が上がるため、輸出は不利になりやすい。"
+  },
+  {
+   "id": "geography-114",
    "subject": "geography",
    "difficulty": 6,
    "q": "地形図で、等高線が谷を横切るときの表れ方として正しいものは？",
@@ -1378,49 +1630,91 @@
    "explain": "等高線は谷では上流方向にV字（またはU字）に湾曲する。"
   },
   {
-   "id": "science-01",
-   "subject": "science",
-   "difficulty": 1,
-   "q": "力の大きさの単位は？",
+   "id": "geography-115",
+   "subject": "geography",
+   "difficulty": 6,
+   "q": "ツンドラ気候（ET）の特徴は？",
    "choices": [
-    "ワット",
-    "パスカル",
-    "ニュートン",
-    "ジュール"
+    "一年中30℃以上",
+    "最暖月の平均気温が0〜10℃",
+    "夏に乾燥し冬に雨が多い",
+    "降水がまったくない"
    ],
-   "answer": 2,
-   "explain": "力の単位はニュートン（N）。"
+   "answer": 1,
+   "explain": "ツンドラ気候は最暖月平均気温が0℃以上10℃未満。"
   },
   {
-   "id": "science-01",
-   "subject": "science",
-   "difficulty": 2,
-   "q": "質量 2.0kg の物体を高さ 1.0m までゆっくり持ち上げる仕事は？（g=9.8m/s²）",
+   "id": "geography-116",
+   "subject": "geography",
+   "difficulty": 6,
+   "q": "日付変更線を東から西へ越えると日付は？",
    "choices": [
-    "2.0J",
-    "196J",
-    "19.6J",
-    "9.8J"
-   ],
-   "answer": 2,
-   "explain": "W = mgh = 2.0×9.8×1.0 = 19.6J。"
-  },
-  {
-   "id": "science-01",
-   "subject": "science",
-   "difficulty": 3,
-   "q": "物体が落下するとき、空気抵抗がない場合に一定に保たれるものは？",
-   "choices": [
-    "力学的エネルギーの総和",
-    "位置エネルギーのみ",
-    "速度",
-    "運動エネルギーのみ"
+    "1日進む",
+    "変わらない",
+    "1日戻る",
+    "2日進む"
    ],
    "answer": 0,
-   "explain": "空気抵抗がなければ、運動エネルギーと位置エネルギーの和（力学的エネルギー）は一定。"
+   "explain": "東から西へ越えると日付が1日進む。"
   },
   {
-   "id": "science-01",
+   "id": "geography-117",
+   "subject": "geography",
+   "difficulty": 6,
+   "q": "地中海沿岸で栽培が盛んな果実は？",
+   "choices": [
+    "オリーブ・ぶどう",
+    "りんご・さくらんぼ",
+    "バナナ・パイナップル",
+    "茶・綿花"
+   ],
+   "answer": 0,
+   "explain": "地中海性気候ではオリーブやぶどうの栽培が盛ん。"
+  },
+  {
+   "id": "geography-118",
+   "subject": "geography",
+   "difficulty": 6,
+   "q": "中央高地の気候の特徴は？",
+   "choices": [
+    "冬に極端に雪が多い",
+    "一年中高温多雨",
+    "年較差が小さく降水量が多い",
+    "年較差が大きく降水量が少ない"
+   ],
+   "answer": 3,
+   "explain": "中央高地は内陸性気候で年較差が大きく、降水量は少ない。"
+  },
+  {
+   "id": "geography-119",
+   "subject": "geography",
+   "difficulty": 6,
+   "q": "2020年代に中国を抜いて世界最多の人口となった国は？",
+   "choices": [
+    "インドネシア",
+    "アメリカ",
+    "ナイジェリア",
+    "インド"
+   ],
+   "answer": 3,
+   "explain": "インドが2023年ごろに中国を抜いて世界最多となった。"
+  },
+  {
+   "id": "geography-120",
+   "subject": "geography",
+   "difficulty": 6,
+   "q": "等高線が標高の低い方へ張り出す地形は？",
+   "choices": [
+    "谷",
+    "崖",
+    "窪地",
+    "尾根"
+   ],
+   "answer": 3,
+   "explain": "等高線が低い方へ張り出すのは尾根。谷は高い方へ張り出す。"
+  },
+  {
+   "id": "science-121",
    "subject": "science",
    "difficulty": 4,
    "q": "電熱線に 10V の電圧を加え、2A の電流を 1分間流したときの電力量は？",
@@ -1434,77 +1728,7 @@
    "explain": "電力 P = VI = 20W、時間 60s なので W = Pt = 1200J。"
   },
   {
-   "id": "science-01",
-   "subject": "science",
-   "difficulty": 5,
-   "q": "質量 2.0kg、速さ 3.0m/s で進む物体が、静止している質量 1.0kg の物体に衝突して一体となった。衝突後の速さは？",
-   "choices": [
-    "2.0m/s",
-    "3.0m/s",
-    "1.0m/s",
-    "6.0m/s"
-   ],
-   "answer": 0,
-   "explain": "運動量保存より 2.0×3.0 = (2.0+1.0)×v、v = 2.0m/s。"
-  },
-  {
-   "id": "science-01",
-   "subject": "science",
-   "difficulty": 6,
-   "q": "初速度 20m/s で進んでいた物体が、一定の加速度 −4.0m/s² で減速して止まるまでに進む距離は？",
-   "choices": [
-    "25m",
-    "50m",
-    "5.0m",
-    "100m"
-   ],
-   "answer": 1,
-   "explain": "v² − v₀² = 2ax より 0 − 400 = 2×(−4.0)×x、x = 50m。"
-  },
-  {
-   "id": "science-02",
-   "subject": "science",
-   "difficulty": 1,
-   "q": "水酸化ナトリウム水溶液の性質は？",
-   "choices": [
-    "変わらない",
-    "アルカリ性",
-    "中性",
-    "酸性"
-   ],
-   "answer": 1,
-   "explain": "水酸化ナトリウムは水に溶けると水酸化物イオンを生じるのでアルカリ性。"
-  },
-  {
-   "id": "science-02",
-   "subject": "science",
-   "difficulty": 2,
-   "q": "標準状態（0℃、1.013×10⁵Pa）で 1mol の気体の体積はおよそいくらか？",
-   "choices": [
-    "約224L",
-    "約2.24L",
-    "約11.2L",
-    "約22.4L"
-   ],
-   "answer": 3,
-   "explain": "標準状態で気体1molの体積は約22.4L。"
-  },
-  {
-   "id": "science-02",
-   "subject": "science",
-   "difficulty": 3,
-   "q": "中和反応を表すイオン反応式は？",
-   "choices": [
-    "H⁺ + OH⁻ → H₂O",
-    "2H⁺ + O²⁻ → H₂O",
-    "H⁺ + Cl⁻ → HCl",
-    "Na⁺ + OH⁻ → NaOH"
-   ],
-   "answer": 0,
-   "explain": "中和では水素イオンと水酸化物イオンが反応して水ができる。"
-  },
-  {
-   "id": "science-02",
+   "id": "science-122",
    "subject": "science",
    "difficulty": 4,
    "q": "0.10mol/L の塩酸 500mL に含まれる塩化水素の物質量は？",
@@ -1518,77 +1742,7 @@
    "explain": "0.10mol/L × 0.500L = 0.050mol。"
   },
   {
-   "id": "science-02",
-   "subject": "science",
-   "difficulty": 5,
-   "q": "水 100g の温度を 20℃ から 80℃ に上げるのに必要な熱量は？（水の比熱 4.2J/(g·K)）",
-   "choices": [
-    "8.4×10³J",
-    "2.52×10⁴J",
-    "2.52×10³J",
-    "1.26×10⁴J"
-   ],
-   "answer": 1,
-   "explain": "Q = mcΔT = 100×4.2×60 = 25200 = 2.52×10⁴J。"
-  },
-  {
-   "id": "science-02",
-   "subject": "science",
-   "difficulty": 6,
-   "q": "6.0Ωと3.0Ωの抵抗を並列に接続し、9.0Vの電圧を加えた。6.0Ωの抵抗に流れる電流は？",
-   "choices": [
-    "3.0A",
-    "1.5A",
-    "0.67A",
-    "4.5A"
-   ],
-   "answer": 1,
-   "explain": "並列接続では各抵抗に9.0Vがかかるので、9.0/6.0 = 1.5A。"
-  },
-  {
-   "id": "science-03",
-   "subject": "science",
-   "difficulty": 1,
-   "q": "抵抗 10Ω の電熱線に 2A の電流を流したときの電圧は？",
-   "choices": [
-    "5V",
-    "12V",
-    "8V",
-    "20V"
-   ],
-   "answer": 3,
-   "explain": "オームの法則 V = RI = 10×2 = 20V。"
-  },
-  {
-   "id": "science-03",
-   "subject": "science",
-   "difficulty": 2,
-   "q": "水 18g の物質量は？",
-   "choices": [
-    "1.0mol",
-    "0.5mol",
-    "18mol",
-    "2.0mol"
-   ],
-   "answer": 0,
-   "explain": "水のモル質量は 18g/mol なので 18g は 1.0mol。"
-  },
-  {
-   "id": "science-03",
-   "subject": "science",
-   "difficulty": 3,
-   "q": "音の高さは何によって決まるか？",
-   "choices": [
-    "音を出す物体の質量",
-    "振動数",
-    "空気の温度",
-    "振幅"
-   ],
-   "answer": 1,
-   "explain": "音の高さは振動数で決まり、振動数が大きいほど高い音になる。"
-  },
-  {
-   "id": "science-03",
+   "id": "science-123",
    "subject": "science",
    "difficulty": 4,
    "q": "振動数 50Hz、波長 2.0m の波の速さは？",
@@ -1602,77 +1756,7 @@
    "explain": "v = fλ = 50×2.0 = 100m/s。"
   },
   {
-   "id": "science-03",
-   "subject": "science",
-   "difficulty": 5,
-   "q": "0.20mol/L の水酸化ナトリウム水溶液 20mL を中和するのに必要な 0.10mol/L の硫酸の体積は？",
-   "choices": [
-    "80mL",
-    "20mL",
-    "40mL",
-    "10mL"
-   ],
-   "answer": 1,
-   "explain": "OH⁻ は 0.20×0.020 = 0.004mol。硫酸は2価なので 0.002mol 必要。0.002/0.10 = 0.020L = 20mL。"
-  },
-  {
-   "id": "science-03",
-   "subject": "science",
-   "difficulty": 6,
-   "q": "化学平衡にある反応で、圧力を高めると平衡はどちらに移動するか（ルシャトリエの原理）？",
-   "choices": [
-    "温度が高い方向",
-    "移動しない",
-    "気体の分子数が少ない方向",
-    "気体の分子数が多い方向"
-   ],
-   "answer": 2,
-   "explain": "圧力を高めると、気体の分子数が少ない（体積が小さい）方向へ平衡が移動する。"
-  },
-  {
-   "id": "science-04",
-   "subject": "science",
-   "difficulty": 1,
-   "q": "水が氷に変化する現象は？",
-   "choices": [
-    "融解",
-    "凝固",
-    "昇華",
-    "蒸発"
-   ],
-   "answer": 1,
-   "explain": "液体が固体になることを凝固という。"
-  },
-  {
-   "id": "science-04",
-   "subject": "science",
-   "difficulty": 2,
-   "q": "銅板を硝酸銀水溶液に入れると銀が析出する。この反応の説明として正しいものは？",
-   "choices": [
-    "銅と銀が化合して新しい物質になる",
-    "銀が電子を失って陽イオンになる",
-    "銅が電子を失って陽イオンになり、銀イオンが電子を受け取って銀になる",
-    "水が分解して水素が発生する"
-   ],
-   "answer": 2,
-   "explain": "銅のほうがイオンになりやすく、銅が電子を放出して溶け、銀イオンが電子を受け取って銀として析出する。"
-  },
-  {
-   "id": "science-04",
-   "subject": "science",
-   "difficulty": 3,
-   "q": "10Ωと20Ωの抵抗を並列に接続したときの合成抵抗は？",
-   "choices": [
-    "約6.7Ω",
-    "15Ω",
-    "30Ω",
-    "10Ω"
-   ],
-   "answer": 0,
-   "explain": "1/R = 1/10 + 1/20 = 3/20 より R = 20/3 ≈ 6.7Ω。"
-  },
-  {
-   "id": "science-04",
+   "id": "science-124",
    "subject": "science",
    "difficulty": 4,
    "q": "酸化銅と炭素の混合物を加熱すると、銅と二酸化炭素が生じる。このように酸化物から酸素を奪う反応を何というか？",
@@ -1686,7 +1770,133 @@
    "explain": "酸化物から酸素を奪う反応を還元という。"
   },
   {
-   "id": "science-04",
+   "id": "science-125",
+   "subject": "science",
+   "difficulty": 4,
+   "q": "小球を初速度19.6m/sで真上に投げ上げたとき、最高点の高さは？（g=9.8m/s²）",
+   "choices": [
+    "9.8m",
+    "4.9m",
+    "19.6m",
+    "39.2m"
+   ],
+   "answer": 2,
+   "explain": "v²=2gh より h=19.6²/(2×9.8)=19.6m。"
+  },
+  {
+   "id": "science-126",
+   "subject": "science",
+   "difficulty": 4,
+   "q": "3Ωと6Ωの抵抗を直列に接続し、9Vの電圧を加えた。3Ωの抵抗にかかる電圧は？",
+   "choices": [
+    "3V",
+    "9V",
+    "1V",
+    "6V"
+   ],
+   "answer": 0,
+   "explain": "合成抵抗9Ω、電流1A。3Ωの電圧は3V。"
+  },
+  {
+   "id": "science-127",
+   "subject": "science",
+   "difficulty": 4,
+   "q": "0.20mol/L の硫酸 100mL に含まれる水素イオンの物質量は？",
+   "choices": [
+    "0.020mol",
+    "0.20mol",
+    "0.040mol",
+    "0.010mol"
+   ],
+   "answer": 2,
+   "explain": "硫酸は2価。0.20×0.100×2=0.040mol。"
+  },
+  {
+   "id": "science-128",
+   "subject": "science",
+   "difficulty": 4,
+   "q": "炭酸カルシウム10gを完全に加熱分解すると、酸化カルシウム5.6gと二酸化炭素が生じた。二酸化炭素の質量は？",
+   "choices": [
+    "5.6g",
+    "2.2g",
+    "4.4g",
+    "10g"
+   ],
+   "answer": 2,
+   "explain": "質量保存より 10−5.6=4.4g。"
+  },
+  {
+   "id": "science-129",
+   "subject": "science",
+   "difficulty": 4,
+   "q": "ばね定数20N/mのばねを0.10m伸ばすのに必要な力は？",
+   "choices": [
+    "20N",
+    "0.20N",
+    "200N",
+    "2.0N"
+   ],
+   "answer": 3,
+   "explain": "F=kx=20×0.10=2.0N。"
+  },
+  {
+   "id": "science-130",
+   "subject": "science",
+   "difficulty": 4,
+   "q": "pH2の塩酸の水素イオン濃度は？",
+   "choices": [
+    "2.0mol/L",
+    "1.0×10⁻¹²mol/L",
+    "1.0×10⁻⁷mol/L",
+    "1.0×10⁻²mol/L"
+   ],
+   "answer": 3,
+   "explain": "pH=−log[H⁺] より [H⁺]=10⁻²mol/L。"
+  },
+  {
+   "id": "science-131",
+   "subject": "science",
+   "difficulty": 5,
+   "q": "質量 2.0kg、速さ 3.0m/s で進む物体が、静止している質量 1.0kg の物体に衝突して一体となった。衝突後の速さは？",
+   "choices": [
+    "2.0m/s",
+    "3.0m/s",
+    "1.0m/s",
+    "6.0m/s"
+   ],
+   "answer": 0,
+   "explain": "運動量保存より 2.0×3.0 = (2.0+1.0)×v、v = 2.0m/s。"
+  },
+  {
+   "id": "science-132",
+   "subject": "science",
+   "difficulty": 5,
+   "q": "水 100g の温度を 20℃ から 80℃ に上げるのに必要な熱量は？（水の比熱 4.2J/(g·K)）",
+   "choices": [
+    "8.4×10³J",
+    "2.52×10⁴J",
+    "2.52×10³J",
+    "1.26×10⁴J"
+   ],
+   "answer": 1,
+   "explain": "Q = mcΔT = 100×4.2×60 = 25200 = 2.52×10⁴J。"
+  },
+  {
+   "id": "science-133",
+   "subject": "science",
+   "difficulty": 5,
+   "q": "0.20mol/L の水酸化ナトリウム水溶液 20mL を中和するのに必要な 0.10mol/L の硫酸の体積は？",
+   "choices": [
+    "80mL",
+    "20mL",
+    "40mL",
+    "10mL"
+   ],
+   "answer": 1,
+   "explain": "OH⁻ は 0.20×0.020 = 0.004mol。硫酸は2価なので 0.002mol 必要。0.002/0.10 = 0.020L = 20mL。"
+  },
+  {
+   "id": "science-134",
    "subject": "science",
    "difficulty": 5,
    "q": "陽子の数が同じで中性子の数が異なる原子どうしを何と呼ぶか？",
@@ -1700,7 +1910,133 @@
    "explain": "同じ元素で陽子数が同じ、中性子数が異なる原子を同位体という。"
   },
   {
-   "id": "science-04",
+   "id": "science-135",
+   "subject": "science",
+   "difficulty": 5,
+   "q": "質量0.50kgの球が速さ4.0m/sで壁に垂直に当たり、同じ速さで跳ね返った。運動量の変化の大きさは？",
+   "choices": [
+    "4.0kg·m/s",
+    "8.0kg·m/s",
+    "2.0kg·m/s",
+    "0kg·m/s"
+   ],
+   "answer": 0,
+   "explain": "0.50×(4.0−(−4.0))=4.0kg·m/s。"
+  },
+  {
+   "id": "science-136",
+   "subject": "science",
+   "difficulty": 5,
+   "q": "水200gを20℃から60℃に上げるのに必要な熱量は？（比熱4.2J/(g·K)）",
+   "choices": [
+    "8.4×10³J",
+    "6.72×10⁴J",
+    "1.68×10⁴J",
+    "3.36×10⁴J"
+   ],
+   "answer": 3,
+   "explain": "Q=200×4.2×40=33600J。"
+  },
+  {
+   "id": "science-137",
+   "subject": "science",
+   "difficulty": 5,
+   "q": "0.10mol/L の酢酸水溶液 20mL を中和するのに必要な 0.10mol/L 水酸化ナトリウム水溶液は？",
+   "choices": [
+    "40mL",
+    "5mL",
+    "20mL",
+    "10mL"
+   ],
+   "answer": 2,
+   "explain": "酢酸と水酸化ナトリウムは1:1で中和。同濃度・同体積。"
+  },
+  {
+   "id": "science-138",
+   "subject": "science",
+   "difficulty": 5,
+   "q": "酸性溶液中で過マンガン酸カリウムのマンガンは酸化数がどう変化するか？",
+   "choices": [
+    "+2から+7へ増加する",
+    "変化しない",
+    "+7から+4へ減少する",
+    "+7から+2へ減少する"
+   ],
+   "answer": 3,
+   "explain": "酸性では MnO₄⁻（Mnは+7）が Mn²⁺（+2）へ還元され、5個の電子を受け取る。"
+  },
+  {
+   "id": "science-139",
+   "subject": "science",
+   "difficulty": 5,
+   "q": "振動数500Hz、波長0.68mの音の速さは？",
+   "choices": [
+    "170m/s",
+    "340m/s",
+    "680m/s",
+    "500m/s"
+   ],
+   "answer": 1,
+   "explain": "v=fλ=500×0.68=340m/s。"
+  },
+  {
+   "id": "science-140",
+   "subject": "science",
+   "difficulty": 5,
+   "q": "塩化ナトリウムが水に溶ける主な理由は？",
+   "choices": [
+    "塩化ナトリウムが分子結晶だから",
+    "イオン結合が共有結合に変わるから",
+    "水分子がイオンを水和して安定化するから",
+    "水が酸性だから"
+   ],
+   "answer": 2,
+   "explain": "水分子の極性が Na⁺・Cl⁻ を水和し、イオンとして安定化する。"
+  },
+  {
+   "id": "science-141",
+   "subject": "science",
+   "difficulty": 6,
+   "q": "初速度 20m/s で進んでいた物体が、一定の加速度 −4.0m/s² で減速して止まるまでに進む距離は？",
+   "choices": [
+    "25m",
+    "50m",
+    "5.0m",
+    "100m"
+   ],
+   "answer": 1,
+   "explain": "v² − v₀² = 2ax より 0 − 400 = 2×(−4.0)×x、x = 50m。"
+  },
+  {
+   "id": "science-142",
+   "subject": "science",
+   "difficulty": 6,
+   "q": "6.0Ωと3.0Ωの抵抗を並列に接続し、9.0Vの電圧を加えた。6.0Ωの抵抗に流れる電流は？",
+   "choices": [
+    "3.0A",
+    "1.5A",
+    "0.67A",
+    "4.5A"
+   ],
+   "answer": 1,
+   "explain": "並列接続では各抵抗に9.0Vがかかるので、9.0/6.0 = 1.5A。"
+  },
+  {
+   "id": "science-143",
+   "subject": "science",
+   "difficulty": 6,
+   "q": "化学平衡にある反応で、圧力を高めると平衡はどちらに移動するか（ルシャトリエの原理）？",
+   "choices": [
+    "温度が高い方向",
+    "移動しない",
+    "気体の分子数が少ない方向",
+    "気体の分子数が多い方向"
+   ],
+   "answer": 2,
+   "explain": "圧力を高めると、気体の分子数が少ない（体積が小さい）方向へ平衡が移動する。"
+  },
+  {
+   "id": "science-144",
    "subject": "science",
    "difficulty": 6,
    "q": "ダニエル電池の負極で起こる反応は？",
@@ -1714,49 +2050,91 @@
    "explain": "ダニエル電池では亜鉛が負極となり、Zn → Zn²⁺ + 2e⁻ の反応が起こる。"
   },
   {
-   "id": "it-01",
-   "subject": "it",
-   "difficulty": 1,
-   "q": "2進数 1010 を10進数で表すと？",
+   "id": "science-145",
+   "subject": "science",
+   "difficulty": 6,
+   "q": "電気容量2.0μFのコンデンサーに100Vの電圧を加えたとき、蓄えられるエネルギーは？",
    "choices": [
-    "10",
-    "8",
-    "12",
-    "1010"
+    "1.0×10⁻⁴J",
+    "2.0×10⁻⁴J",
+    "1.0×10⁻²J",
+    "2.0×10⁻²J"
    ],
-   "answer": 0,
-   "explain": "1010₂ = 1×8 + 0×4 + 1×2 + 0×1 = 10。"
+   "answer": 2,
+   "explain": "U=1/2 CV²=0.5×2.0×10⁻⁶×100²=1.0×10⁻²J。"
   },
   {
-   "id": "it-01",
-   "subject": "it",
-   "difficulty": 2,
-   "q": "16進数 2F を10進数で表すと？",
+   "id": "science-146",
+   "subject": "science",
+   "difficulty": 6,
+   "q": "半径2.0mの円周上を速さ4.0m/sで等速円運動する物体の向心加速度は？",
    "choices": [
-    "215",
-    "47",
-    "31",
-    "46"
+    "2.0m/s²",
+    "4.0m/s²",
+    "8.0m/s²",
+    "16m/s²"
    ],
-   "answer": 1,
-   "explain": "2F₁₆ = 2×16 + 15 = 47。"
+   "answer": 2,
+   "explain": "a=v²/r=16/2.0=8.0m/s²。"
   },
   {
-   "id": "it-01",
-   "subject": "it",
-   "difficulty": 3,
-   "q": "整列済みの配列から目的の値を探すとき、調べる範囲を半分に絞りながら探すアルゴリズムは？",
+   "id": "science-147",
+   "subject": "science",
+   "difficulty": 6,
+   "q": "N₂+3H₂⇌2NH₃ の平衡で、圧力を高めると平衡はどちらへ移動するか？",
    "choices": [
-    "幅優先探索",
-    "二分探索",
-    "バブルソート",
-    "線形探索"
+    "N₂・H₂側（分子数が多い方）",
+    "移動しない",
+    "温度が高い方",
+    "NH₃側（気体の分子数が少ない方）"
    ],
-   "answer": 1,
-   "explain": "中央の値と比較して探す範囲を半分にしていくのが二分探索。"
+   "answer": 3,
+   "explain": "圧力を高めると気体の分子数が少ない方向へ平衡が移動する。"
   },
   {
-   "id": "it-01",
+   "id": "science-148",
+   "subject": "science",
+   "difficulty": 6,
+   "q": "硫酸銅(II)水溶液を白金電極で電気分解したとき、陰極で析出する物質は？",
+   "choices": [
+    "水素",
+    "酸素",
+    "銅",
+    "硫酸"
+   ],
+   "answer": 2,
+   "explain": "陰極では Cu²⁺ が電子を受け取り銅が析出する。"
+  },
+  {
+   "id": "science-149",
+   "subject": "science",
+   "difficulty": 6,
+   "q": "光電効果で、光電子の最大運動エネルギーを表す式は？（振動数ν、限界振動数ν₀、プランク定数h）",
+   "choices": [
+    "h(ν₀−ν)",
+    "hν₀",
+    "hν−hν₀",
+    "hν+hν₀"
+   ],
+   "answer": 2,
+   "explain": "アインシュタインの光電方程式 Kmax=hν−hν₀。"
+  },
+  {
+   "id": "science-150",
+   "subject": "science",
+   "difficulty": 6,
+   "q": "エタノールを穏やかに酸化して得られる化合物は？",
+   "choices": [
+    "酢酸",
+    "メタン",
+    "アセトアルデヒド",
+    "エチレン"
+   ],
+   "answer": 2,
+   "explain": "エタノールを穏やかに酸化するとアセトアルデヒド、さらに酸化すると酢酸。"
+  },
+  {
+   "id": "it-151",
    "subject": "it",
    "difficulty": 4,
    "q": "2進数 0.101 を10進数で表すと？",
@@ -1770,77 +2148,7 @@
    "explain": "0.101₂ = 1/2 + 0/4 + 1/8 = 0.625。"
   },
   {
-   "id": "it-01",
-   "subject": "it",
-   "difficulty": 5,
-   "q": "サンプリング周波数 44.1kHz、量子化ビット数 16ビット、2チャンネル（ステレオ）で録音したとき、1秒あたりのデータ量はおよそいくらか？",
-   "choices": [
-    "約44KB",
-    "約176KB",
-    "約88KB",
-    "約1.4MB"
-   ],
-   "answer": 1,
-   "explain": "44,100×2バイト×2ch = 176,400バイト ≈ 172KiB。"
-  },
-  {
-   "id": "it-01",
-   "subject": "it",
-   "difficulty": 6,
-   "q": "可変長の符号で、ある文字の符号が別の文字の符号の先頭部分にならないようにした符号を何というか？",
-   "choices": [
-    "接頭語符号（プレフィックスコード）",
-    "ハッシュ値",
-    "チェックサム",
-    "固定長符号"
-   ],
-   "answer": 0,
-   "explain": "接頭語符号は、どの符号も他の符号の接頭部分にならないため、区切りがなくても一意に復号できる。"
-  },
-  {
-   "id": "it-02",
-   "subject": "it",
-   "difficulty": 1,
-   "q": "1バイトは何ビットか？",
-   "choices": [
-    "4ビット",
-    "10ビット",
-    "8ビット",
-    "16ビット"
-   ],
-   "answer": 2,
-   "explain": "1バイト = 8ビット。"
-  },
-  {
-   "id": "it-02",
-   "subject": "it",
-   "difficulty": 2,
-   "q": "論理演算 1 AND 0 の結果は？",
-   "choices": [
-    "2",
-    "0",
-    "1",
-    "不定"
-   ],
-   "answer": 1,
-   "explain": "AND は両方が1のときだけ1。1 AND 0 = 0。"
-  },
-  {
-   "id": "it-02",
-   "subject": "it",
-   "difficulty": 3,
-   "q": "1024×768ピクセルで、1ピクセルあたり24ビットの色情報をもつ画像のデータ量はおよそいくらか？",
-   "choices": [
-    "約18MB",
-    "約2.25KB",
-    "約786KB",
-    "約2.25MB"
-   ],
-   "answer": 3,
-   "explain": "1024×768×3バイト = 2,359,296バイト ≈ 2.25MiB。"
-  },
-  {
-   "id": "it-02",
+   "id": "it-152",
    "subject": "it",
    "difficulty": 4,
    "q": "確率 1/8 で起こる事象の情報量は何ビットか？",
@@ -1854,77 +2162,7 @@
    "explain": "情報量 = log₂(1/p) = log₂8 = 3ビット。"
   },
   {
-   "id": "it-02",
-   "subject": "it",
-   "difficulty": 5,
-   "q": "2の補数で表した8ビットの2進数 11111111 を10進数で表すと？",
-   "choices": [
-    "−128",
-    "255",
-    "128",
-    "−1"
-   ],
-   "answer": 3,
-   "explain": "8ビットの2の補数で11111111は−1を表す。"
-  },
-  {
-   "id": "it-02",
-   "subject": "it",
-   "difficulty": 6,
-   "q": "クイックソートの平均的な時間計算量は？",
-   "choices": [
-    "O(n log n)",
-    "O(n²)",
-    "O(n)",
-    "O(log n)"
-   ],
-   "answer": 0,
-   "explain": "クイックソートの平均計算量は O(n log n)、最悪は O(n²)。"
-  },
-  {
-   "id": "it-03",
-   "subject": "it",
-   "difficulty": 1,
-   "q": "Webページの構造を記述するための言語は？",
-   "choices": [
-    "HTTP",
-    "CPU",
-    "HTML",
-    "SQL"
-   ],
-   "answer": 2,
-   "explain": "HTML（HyperText Markup Language）がWebページの構造を記述する。"
-  },
-  {
-   "id": "it-03",
-   "subject": "it",
-   "difficulty": 2,
-   "q": "ネットワーク上でデータを小さな単位に分割して送る仕組みは？",
-   "choices": [
-    "キャッシュ",
-    "ストリーミング",
-    "パケット通信",
-    "コンプライアンス"
-   ],
-   "answer": 2,
-   "explain": "データをパケットという小さな単位に分けて送る方式をパケット通信という。"
-  },
-  {
-   "id": "it-03",
-   "subject": "it",
-   "difficulty": 3,
-   "q": "関係データベースの表で、行を一意に識別するための列（属性）を何というか？",
-   "choices": [
-    "外部キー",
-    "インデックス",
-    "ビュー",
-    "主キー"
-   ],
-   "answer": 3,
-   "explain": "主キー（プライマリキー）は表の各行を一意に識別する列。"
-  },
-  {
-   "id": "it-03",
+   "id": "it-153",
    "subject": "it",
    "difficulty": 4,
    "q": "IPv4のIPアドレスは何ビットで表されるか？",
@@ -1938,77 +2176,7 @@
    "explain": "IPv4は32ビット、IPv6は128ビット。"
   },
   {
-   "id": "it-03",
-   "subject": "it",
-   "difficulty": 5,
-   "q": "5個のデータをバブルソートで整列するとき、最悪の場合の比較回数は？",
-   "choices": [
-    "5回",
-    "25回",
-    "10回",
-    "4回"
-   ],
-   "answer": 2,
-   "explain": "バブルソートの最悪の比較回数は n(n−1)/2 = 5×4/2 = 10回。"
-  },
-  {
-   "id": "it-03",
-   "subject": "it",
-   "difficulty": 6,
-   "q": "半加算器で、2つのビットの和（下位ビット）を出力する論理回路は？",
-   "choices": [
-    "NOT",
-    "OR",
-    "AND",
-    "XOR"
-   ],
-   "answer": 3,
-   "explain": "半加算器の和は XOR、桁上がりは AND で求める。"
-  },
-  {
-   "id": "it-04",
-   "subject": "it",
-   "difficulty": 1,
-   "q": "コンピュータの処理の流れとして正しい順序は？",
-   "choices": [
-    "演算 → 入力 → 出力",
-    "入力 → 演算 → 出力",
-    "出力 → 入力 → 演算",
-    "入力 → 出力 → 演算"
-   ],
-   "answer": 1,
-   "explain": "データを入力し、演算・処理して、結果を出力する。"
-  },
-  {
-   "id": "it-04",
-   "subject": "it",
-   "difficulty": 2,
-   "q": "本物の銀行や企業を装い、偽のWebサイトに誘導してIDやパスワードなどを盗む攻撃は？",
-   "choices": [
-    "フィッシング詐欺",
-    "サービス妨害攻撃",
-    "バッファオーバーフロー攻撃",
-    "総当たり攻撃"
-   ],
-   "answer": 0,
-   "explain": "偽のサイトやメールで情報をだまし取る攻撃をフィッシング詐欺という。"
-  },
-  {
-   "id": "it-04",
-   "subject": "it",
-   "difficulty": 3,
-   "q": "公開鍵暗号方式で、送信者が暗号化に使う鍵は？",
-   "choices": [
-    "受信者の公開鍵",
-    "送信者の公開鍵",
-    "共通鍵",
-    "受信者の秘密鍵"
-   ],
-   "answer": 0,
-   "explain": "受信者の公開鍵で暗号化し、受信者が自分の秘密鍵で復号する。"
-  },
-  {
-   "id": "it-04",
+   "id": "it-154",
    "subject": "it",
    "difficulty": 4,
    "q": "次の手順を実行したとき、変数 sum の値はいくらか。「i=1, sum=0 とし、iが4以下の間、sumにiを加え、iを1増やす」",
@@ -2022,7 +2190,133 @@
    "explain": "1+2+3+4 = 10。"
   },
   {
-   "id": "it-04",
+   "id": "it-155",
+   "subject": "it",
+   "difficulty": 4,
+   "q": "16進数 FF を10進数で表すと？",
+   "choices": [
+    "240",
+    "255",
+    "256",
+    "15"
+   ],
+   "answer": 1,
+   "explain": "FF₁₆=15×16+15=255。"
+  },
+  {
+   "id": "it-156",
+   "subject": "it",
+   "difficulty": 4,
+   "q": "NAND回路の出力が0になるのは？",
+   "choices": [
+    "2つの入力がともに0のとき",
+    "2つの入力がともに1のとき",
+    "入力にかかわらず常に0",
+    "どちらか一方が1のとき"
+   ],
+   "answer": 1,
+   "explain": "NANDはANDの否定。両方1のときだけ0。"
+  },
+  {
+   "id": "it-157",
+   "subject": "it",
+   "difficulty": 4,
+   "q": "24ビットカラーで表現できる色数はおよそ？",
+   "choices": [
+    "約256色",
+    "約1677万色",
+    "約1億色",
+    "約6万5千色"
+   ],
+   "answer": 1,
+   "explain": "2²⁴=16,777,216色。"
+  },
+  {
+   "id": "it-158",
+   "subject": "it",
+   "difficulty": 4,
+   "q": "LANとWANの違いは？",
+   "choices": [
+    "LANは暗号化しない、WANは必ず暗号化する",
+    "LANは限られた範囲、WANは広い範囲のネットワーク",
+    "LANはインターネット、WANは社内ネットワーク",
+    "LANは無線、WANは有線"
+   ],
+   "answer": 1,
+   "explain": "LANは建物内など狭い範囲、WANは拠点間など広い範囲。"
+  },
+  {
+   "id": "it-159",
+   "subject": "it",
+   "difficulty": 4,
+   "q": "SQLの「SELECT 名前 FROM 生徒 WHERE 学年=2」の意味は？",
+   "choices": [
+    "生徒表から学年が2の行の名前を取得する",
+    "名前を学年に変換する",
+    "生徒表の名前をすべて削除する",
+    "学年2の生徒表を作る"
+   ],
+   "answer": 0,
+   "explain": "SELECTで列、FROMで表、WHEREで条件を指定する。"
+  },
+  {
+   "id": "it-160",
+   "subject": "it",
+   "difficulty": 4,
+   "q": "配列 a=[3,1,4,1,5] のとき、a[2] の値は？（添字は0から始まる）",
+   "choices": [
+    "5",
+    "1",
+    "3",
+    "4"
+   ],
+   "answer": 3,
+   "explain": "a[0]=3, a[1]=1, a[2]=4。"
+  },
+  {
+   "id": "it-161",
+   "subject": "it",
+   "difficulty": 5,
+   "q": "サンプリング周波数 44.1kHz、量子化ビット数 16ビット、2チャンネル（ステレオ）で録音したとき、1秒あたりのデータ量はおよそいくらか？",
+   "choices": [
+    "約44KB",
+    "約176KB",
+    "約88KB",
+    "約1.4MB"
+   ],
+   "answer": 1,
+   "explain": "44,100×2バイト×2ch = 176,400バイト ≈ 172KiB。"
+  },
+  {
+   "id": "it-162",
+   "subject": "it",
+   "difficulty": 5,
+   "q": "2の補数で表した8ビットの2進数 11111111 を10進数で表すと？",
+   "choices": [
+    "−128",
+    "255",
+    "128",
+    "−1"
+   ],
+   "answer": 3,
+   "explain": "8ビットの2の補数で11111111は−1を表す。"
+  },
+  {
+   "id": "it-163",
+   "subject": "it",
+   "difficulty": 5,
+   "q": "5個のデータをバブルソートで整列するとき、最悪の場合の比較回数は？",
+   "choices": [
+    "5回",
+    "25回",
+    "10回",
+    "4回"
+   ],
+   "answer": 2,
+   "explain": "バブルソートの最悪の比較回数は n(n−1)/2 = 5×4/2 = 10回。"
+  },
+  {
+   "id": "it-164",
    "subject": "it",
    "difficulty": 5,
    "q": "関係データベースを正規化する主な目的は？",
@@ -2036,7 +2330,133 @@
    "explain": "正規化はデータの重複を排除し、矛盾や更新時の不整合を防ぐために行う。"
   },
   {
-   "id": "it-04",
+   "id": "it-165",
+   "subject": "it",
+   "difficulty": 5,
+   "q": "8ビットの2の補数で−5を表すと？",
+   "choices": [
+    "10000101",
+    "00000101",
+    "11111011",
+    "11111010"
+   ],
+   "answer": 2,
+   "explain": "5=00000101、反転して11111010、+1で11111011。"
+  },
+  {
+   "id": "it-166",
+   "subject": "it",
+   "difficulty": 5,
+   "q": "確率1/32で起こる事象の情報量は？",
+   "choices": [
+    "4ビット",
+    "5ビット",
+    "1/5ビット",
+    "32ビット"
+   ],
+   "answer": 1,
+   "explain": "log₂32=5ビット。"
+  },
+  {
+   "id": "it-167",
+   "subject": "it",
+   "difficulty": 5,
+   "q": "サンプリング周波数44.1kHz、16ビット、モノラルで1秒録音したデータ量はおよそ？",
+   "choices": [
+    "約44KB",
+    "約1.4MB",
+    "約176KB",
+    "約88KB"
+   ],
+   "answer": 3,
+   "explain": "44,100×2バイト=88,200バイト≈88KB。"
+  },
+  {
+   "id": "it-168",
+   "subject": "it",
+   "difficulty": 5,
+   "q": "1000個の整列済みデータを二分探索するとき、最大比較回数はおよそ？",
+   "choices": [
+    "100回",
+    "10回",
+    "1000回",
+    "500回"
+   ],
+   "answer": 1,
+   "explain": "log₂1000≈10回。"
+  },
+  {
+   "id": "it-169",
+   "subject": "it",
+   "difficulty": 5,
+   "q": "共通鍵暗号方式の課題は？",
+   "choices": [
+    "暗号化に時間がかかりすぎること",
+    "復号ができないこと",
+    "鍵を安全に相手へ配送すること",
+    "鍵が公開されること"
+   ],
+   "answer": 2,
+   "explain": "共通鍵暗号は同じ鍵を使うため、鍵の配送が課題。"
+  },
+  {
+   "id": "it-170",
+   "subject": "it",
+   "difficulty": 5,
+   "q": "関係データベースで外部キーを使う目的は？",
+   "choices": [
+    "データを暗号化すること",
+    "行を一意に識別すること",
+    "処理を高速化すること",
+    "表と表を関連づけること"
+   ],
+   "answer": 3,
+   "explain": "外部キーは他の表の主キーを参照し、表同士を関連づける。"
+  },
+  {
+   "id": "it-171",
+   "subject": "it",
+   "difficulty": 6,
+   "q": "可変長の符号で、ある文字の符号が別の文字の符号の先頭部分にならないようにした符号を何というか？",
+   "choices": [
+    "接頭語符号（プレフィックスコード）",
+    "ハッシュ値",
+    "チェックサム",
+    "固定長符号"
+   ],
+   "answer": 0,
+   "explain": "接頭語符号は、どの符号も他の符号の接頭部分にならないため、区切りがなくても一意に復号できる。"
+  },
+  {
+   "id": "it-172",
+   "subject": "it",
+   "difficulty": 6,
+   "q": "クイックソートの平均的な時間計算量は？",
+   "choices": [
+    "O(n log n)",
+    "O(n²)",
+    "O(n)",
+    "O(log n)"
+   ],
+   "answer": 0,
+   "explain": "クイックソートの平均計算量は O(n log n)、最悪は O(n²)。"
+  },
+  {
+   "id": "it-173",
+   "subject": "it",
+   "difficulty": 6,
+   "q": "半加算器で、2つのビットの和（下位ビット）を出力する論理回路は？",
+   "choices": [
+    "NOT",
+    "OR",
+    "AND",
+    "XOR"
+   ],
+   "answer": 3,
+   "explain": "半加算器の和は XOR、桁上がりは AND で求める。"
+  },
+  {
+   "id": "it-174",
    "subject": "it",
    "difficulty": 6,
    "q": "ディジタル署名を作成するときに使う鍵は？",
@@ -2048,6 +2468,90 @@
    ],
    "answer": 1,
    "explain": "署名者は自分の秘密鍵で署名し、検証者は署名者の公開鍵で検証する。"
+  },
+  {
+   "id": "it-175",
+   "subject": "it",
+   "difficulty": 6,
+   "q": "ハフマン符号の特徴は？",
+   "choices": [
+    "出現頻度が高い文字に短い符号を割り当てる",
+    "すべての文字に同じ長さの符号を割り当てる",
+    "データを必ず圧縮できない",
+    "文字を暗号化して復号できなくする"
+   ],
+   "answer": 0,
+   "explain": "ハフマン符号は頻度に応じた可変長符号で、平均符号長を短くする。"
+  },
+  {
+   "id": "it-176",
+   "subject": "it",
+   "difficulty": 6,
+   "q": "マージソートの平均時間計算量は？",
+   "choices": [
+    "O(n)",
+    "O(n²)",
+    "O(n log n)",
+    "O(log n)"
+   ],
+   "answer": 2,
+   "explain": "マージソートは分割統治でO(n log n)。"
+  },
+  {
+   "id": "it-177",
+   "subject": "it",
+   "difficulty": 6,
+   "q": "半加算器で桁上がりを出力する論理回路は？",
+   "choices": [
+    "AND",
+    "OR",
+    "NOT",
+    "XOR"
+   ],
+   "answer": 0,
+   "explain": "半加算器の和はXOR、桁上がりはAND。"
+  },
+  {
+   "id": "it-178",
+   "subject": "it",
+   "difficulty": 6,
+   "q": "ディジタル署名の検証に使う鍵は？",
+   "choices": [
+    "署名者の公開鍵",
+    "共通鍵",
+    "署名者の秘密鍵",
+    "検証者の秘密鍵"
+   ],
+   "answer": 0,
+   "explain": "署名者の公開鍵で検証する。"
+  },
+  {
+   "id": "it-179",
+   "subject": "it",
+   "difficulty": 6,
+   "q": "f(0)=0, f(1)=1, f(n)=f(n−1)+f(n−2) のとき f(6) は？",
+   "choices": [
+    "13",
+    "8",
+    "6",
+    "5"
+   ],
+   "answer": 1,
+   "explain": "0,1,1,2,3,5,8 より f(6)=8。"
+  },
+  {
+   "id": "it-180",
+   "subject": "it",
+   "difficulty": 6,
+   "q": "TCP/IPの説明として正しいものは？",
+   "choices": [
+    "TCPは信頼性のある通信、IPは経路選択を担当する",
+    "どちらも暗号化を担当する",
+    "TCPは経路選択、IPは信頼性を担当する",
+    "どちらも画面表示を担当する"
+   ],
+   "answer": 0,
+   "explain": "TCPはコネクション型で信頼性を確保し、IPはパケットの経路選択を行う。"
   }
  ]
 }

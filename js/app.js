@@ -152,12 +152,10 @@
   function cracksOfSubject(subject) { return state.review.filter(id => D.qMap[id] && D.qMap[id].subject === subject).length; }
   function expNeeded(level) { return Math.max(1, Math.ceil(level / 10)); }
   function difficultyRangeOfRarity(rarity) {
-    return rarity === 'SR' ? { min: 5, max: 6 } : rarity === 'R' ? { min: 3, max: 4 } : { min: 1, max: 2 };
+    return rarity === 'SR' ? { min: 6, max: 6 } : rarity === 'R' ? { min: 5, max: 5 } : { min: 4, max: 4 };
   }
-  function difficultyOfRarity(rarity, level) {
-    const r = difficultyRangeOfRarity(rarity);
-    // 同じレア度でも、レベル31以上は上の難易度帯に上がる
-    return (level || 1) >= 31 ? r.max : r.min;
+  function difficultyOfRarity(rarity) {
+    return difficultyRangeOfRarity(rarity).min;
   }
 
   function artStageOf(level) {
@@ -344,7 +342,7 @@
     const def = cardDef(cardId);
     let q;
     if (battle.reviewQueue && battle.reviewQueue.length) q = D.qMap[battle.reviewQueue.pop()];
-    else q = pickQuestionForSubject(def.subject, battle.usedQuestions, difficultyOfRarity(def.rarity, ownLevelOf(cardId)));
+    else q = pickQuestionForSubject(def.subject, battle.usedQuestions, difficultyOfRarity(def.rarity));
     battle.phase = 'question';
     battle.float = null;
     modal = { type: 'question', mode: 'battle', cardId, q, chosen: null, outcome: null };
@@ -504,7 +502,7 @@
   function startTraining(cardId) {
     if (!state.owned[cardId]) return;
     const def = cardDef(cardId);
-    const q = pickQuestionForSubject(def.subject, new Set(), difficultyOfRarity(def.rarity, ownLevelOf(cardId)));
+    const q = pickQuestionForSubject(def.subject, new Set(), difficultyOfRarity(def.rarity));
     modal = { type: 'question', mode: 'training', cardId, q, chosen: null, outcome: null };
     render();
   }
@@ -704,7 +702,7 @@
       <ol class="tutorial__steps">
         <li><span class="tutorial__num">1</span><div><b>絵札で出陣</b>ダンジョンで札をタップすると問題が出る。正解で攻撃、まちがえると被ダメージ。</div></li>
         <li><span class="tutorial__num">2</span><div><b>踏破で仲間を増やす</b>階をクリアすると知識の石と新しい絵札が手に入る。</div></li>
-        <li><span class="tutorial__num">3</span><div><b>育てて組む</b>正解で経験値が入り、最大Lv.60まで強化。レア度が高い札ほど難しい問題が出る（Nは易しめ、SRは超難関）。デッキを組んで次の階へ。</div></li>
+        <li><span class="tutorial__num">3</span><div><b>育てて組む</b>正解で経験値が入り、最大Lv.60まで強化。レア度が高い札ほど難しい問題が出る（Nは難関、Rは超難関、SRは最難関）。デッキを組んで次の階へ。</div></li>
       </ol>
       <button type="button" class="btn btn--gold btn--block" data-action="dismiss-tutorial">わかった、はじめる</button>
     </div>`;

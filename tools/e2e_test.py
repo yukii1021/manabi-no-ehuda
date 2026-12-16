@@ -8,7 +8,7 @@
   pip install playwright        # 初回のみ
   python3 tools/e2e_test.py     # CHROME_PATH で Chrome のパスを指定可（既定: /usr/bin/google-chrome）
 
-通る内容: ホーム（ロビー）→ つぎの挑戦で第1階踏破 → 報酬で絵札獲得 → 修行（Lv.4で姿が変化）→ デッキ編成 →
+通る内容: ホーム（ロビー）→ つぎの挑戦で第1階踏破 → 報酬で絵札獲得 → 修行（Lv.2）→ デッキ編成 →
 召喚（10連のSR確定）→ まちがえて復習 → 復習ダンジョンでひびを消す → 日替わりダンジョン →
 スマホ幅での表示崩れチェック。docs/screenshots/ に画面写真を保存する。
 """
@@ -86,9 +86,9 @@ def main():
 
         # 絵札帖
         goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
-        assert pg.locator(".cards-grid .ehuda").count() == 18
+        assert pg.locator(".cards-grid .ehuda").count() == 36
         shot(pg, "02-cards.png")
-        results.append("絵札帖 OK（絵札18枚が並ぶ・全カードにイラスト）")
+        results.append("絵札帖 OK（絵札36枚が並ぶ・画像は差し替え待ちの仮枠）")
 
         # ホームの「つぎの挑戦」から第1階へ
         goto_tab(pg, "home"); pg.wait_for_selector(".quest")

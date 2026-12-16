@@ -199,6 +199,186 @@
       "power": 26,
       "flavor": "情報の奔流を手なずける。",
       "hint": "IT用語の札"
+    },
+    {
+      "id": "en-n2",
+      "name": "綴りの見習い",
+      "subject": "english",
+      "rarity": "N",
+      "glyph": "英",
+      "power": 8,
+      "flavor": "難問に挑む札。",
+      "hint": "英語の札"
+    },
+    {
+      "id": "en-r2",
+      "name": "文法の騎士",
+      "subject": "english",
+      "rarity": "R",
+      "glyph": "文",
+      "power": 16,
+      "flavor": "難問に挑む札。",
+      "hint": "英語の札"
+    },
+    {
+      "id": "en-sr2",
+      "name": "千語の賢者",
+      "subject": "english",
+      "rarity": "R",
+      "glyph": "賢",
+      "power": 26,
+      "flavor": "難問に挑む札。",
+      "hint": "英語の札"
+    },
+    {
+      "id": "ja-n2",
+      "name": "言葉の書き手",
+      "subject": "japanese",
+      "rarity": "N",
+      "glyph": "言",
+      "power": 8,
+      "flavor": "難問に挑む札。",
+      "hint": "国語の札"
+    },
+    {
+      "id": "ja-r2",
+      "name": "漢字の騎士",
+      "subject": "japanese",
+      "rarity": "R",
+      "glyph": "漢",
+      "power": 16,
+      "flavor": "難問に挑む札。",
+      "hint": "国語の札"
+    },
+    {
+      "id": "ja-sr2",
+      "name": "歌の賢者",
+      "subject": "japanese",
+      "rarity": "R",
+      "glyph": "歌",
+      "power": 26,
+      "flavor": "難問に挑む札。",
+      "hint": "国語の札"
+    },
+    {
+      "id": "math-n2",
+      "name": "図形の見習い",
+      "subject": "math",
+      "rarity": "N",
+      "glyph": "図",
+      "power": 8,
+      "flavor": "難問に挑む札。",
+      "hint": "数学の札"
+    },
+    {
+      "id": "math-r2",
+      "name": "関数の騎士",
+      "subject": "math",
+      "rarity": "R",
+      "glyph": "関",
+      "power": 16,
+      "flavor": "難問に挑む札。",
+      "hint": "数学の札"
+    },
+    {
+      "id": "math-sr2",
+      "name": "解析の賢者",
+      "subject": "math",
+      "rarity": "R",
+      "glyph": "析",
+      "power": 26,
+      "flavor": "難問に挑む札。",
+      "hint": "数学の札"
+    },
+    {
+      "id": "geo-n2",
+      "name": "地図の旅人",
+      "subject": "geography",
+      "rarity": "N",
+      "glyph": "旅",
+      "power": 8,
+      "flavor": "難問に挑む札。",
+      "hint": "地理の札"
+    },
+    {
+      "id": "geo-r2",
+      "name": "気候の騎士",
+      "subject": "geography",
+      "rarity": "R",
+      "glyph": "候",
+      "power": 16,
+      "flavor": "難問に挑む札。",
+      "hint": "地理の札"
+    },
+    {
+      "id": "geo-sr2",
+      "name": "地球の賢者",
+      "subject": "geography",
+      "rarity": "R",
+      "glyph": "球",
+      "power": 26,
+      "flavor": "難問に挑む札。",
+      "hint": "地理の札"
+    },
+    {
+      "id": "sci-n2",
+      "name": "実験の見習い",
+      "subject": "science",
+      "rarity": "N",
+      "glyph": "験",
+      "power": 8,
+      "flavor": "難問に挑む札。",
+      "hint": "理科の札"
+    },
+    {
+      "id": "sci-r2",
+      "name": "反応の騎士",
+      "subject": "science",
+      "rarity": "R",
+      "glyph": "反",
+      "power": 16,
+      "flavor": "難問に挑む札。",
+      "hint": "理科の札"
+    },
+    {
+      "id": "sci-sr2",
+      "name": "法則の賢者",
+      "subject": "science",
+      "rarity": "R",
+      "glyph": "則",
+      "power": 26,
+      "flavor": "難問に挑む札。",
+      "hint": "理科の札"
+    },
+    {
+      "id": "it-n2",
+      "name": "ビットの見習い",
+      "subject": "it",
+      "rarity": "N",
+      "glyph": "電",
+      "power": 8,
+      "flavor": "難問に挑む札。",
+      "hint": "情報Iの札"
+    },
+    {
+      "id": "it-r2",
+      "name": "回路の騎士",
+      "subject": "it",
+      "rarity": "R",
+      "glyph": "回",
+      "power": 16,
+      "flavor": "難問に挑む札。",
+      "hint": "情報Iの札"
+    },
+    {
+      "id": "it-sr2",
+      "name": "情報の賢者",
+      "subject": "it",
+      "rarity": "R",
+      "glyph": "賢",
+      "power": 26,
+      "flavor": "難問に挑む札。",
+      "hint": "情報Iの札"
     }
   ]
 }
