@@ -1,5 +1,7 @@
 # 学びの絵札 ～知識のダンジョン～
 
+**公開ページ： https://yukii1021.github.io/manabi-no-ehuda/**
+
 問題を解いた「絵札」で敵を倒し、階を下って絵札を集める、勉強×カードバトルのダンジョンRPGです。
 HTML / CSS / JavaScript だけで動く静的サイト（ビルド不要）。GitHub Pages にそのまま置けます。
 
