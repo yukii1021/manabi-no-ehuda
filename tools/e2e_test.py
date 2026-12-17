@@ -45,12 +45,21 @@ def answer(pg, correct=True):
     return q
 
 
+def open_hand_card(pg):
+    """手札の絵札をタップ → レベルと能力の画面 → 「問題を解く」で問題へ。"""
+    pg.wait_for_selector(".battle .hand .ehuda")
+    pg.locator(".hand .ehuda").first.click()
+    pg.wait_for_selector('[data-action="play-card-confirm"]')
+    sheet = pg.locator(".sheet").inner_text()
+    assert "能力" in sheet and "Lv." in sheet and "体力" in sheet
+    pg.click('[data-action="play-card-confirm"]')
+    pg.wait_for_selector(".qtext")
+
+
 def play_until_result(pg, correct=True, max_answers=40):
     n = 0
     while pg.locator(".result").count() == 0 and n < max_answers:
-        pg.wait_for_selector(".battle .hand .ehuda")
-        pg.locator(".hand .ehuda").first.click()
-        pg.wait_for_selector(".qtext")
+        open_hand_card(pg)
         answer(pg, correct)
         pg.click('[data-action="continue-question"]')
         n += 1
@@ -79,7 +88,8 @@ def main():
             pg.click('.sheet [data-action="dismiss-tutorial"]')
         pg.wait_for_timeout(300)
         assert pg.locator(".lobby-icon").count() == 6 and pg.locator(".quest").count() == 1
-        assert pg.locator(".lobby__char img").count() == 1
+        assert pg.locator(".home-bg img").count() == 1
+        assert pg.locator(".lobby--photo").count() == 1
         assert pg.locator(".tab").count() == 4
         assert "学習預金" not in pg.content() and "コイン" not in pg.content()
         shot(pg, "01-home.png")
@@ -89,14 +99,16 @@ def main():
         goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
         assert pg.locator(".cards-grid .ehuda").count() == 36
         assert pg.locator(".cards-grid .ehuda.has-art img").count() >= 1
+        assert pg.locator(".cards-grid .ehuda__vname").count() == 36
+        assert pg.locator(".cards-grid .ehuda__stat--hp").count() >= 4
         shot(pg, "02-cards.png")
-        results.append("絵札帖 OK（絵札36枚が並ぶ・画像入りの札あり、未設定は仮枠）")
+        results.append("絵札帖 OK（絵札36枚・縦書きの名前・左下に攻撃力／右下に体力・画像入りの札あり）")
 
         # ホームの「つぎの挑戦」から第1階へ
         goto_tab(pg, "home"); pg.wait_for_selector(".quest")
         pg.click(".quest"); pg.wait_for_selector(".battle")
         shot(pg, "04-battle.png")
-        pg.locator(".hand .ehuda").first.click(); pg.wait_for_selector(".qtext")
+        open_hand_card(pg)
         shot(pg, "05-question.png")
         answer(pg, True)
         shot(pg, "06-feedback.png")
@@ -116,6 +128,7 @@ def main():
         # 絵札の修行（1回正解で Lv.2）
         goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
         pg.click('.cards-grid [data-action="open-card"][data-id="en-r"]'); pg.wait_for_selector(".card-detail")
+        assert pg.locator(".card-detail .ability-box").count() == 1
         shot(pg, "08-card-detail.png")
         pg.click('[data-action="train"]'); pg.wait_for_selector(".qtext")
         answer(pg, True); pg.click('[data-action="continue-question"]'); pg.wait_for_selector(".card-detail")
@@ -148,7 +161,7 @@ def main():
         # わざと間違える → ひび → 復習で消す
         goto_tab(pg, "dungeon"); pg.wait_for_selector(".floor-list")
         pg.click('[data-action="start-floor"][data-floor="2"]'); pg.wait_for_selector(".battle")
-        pg.locator(".hand .ehuda").first.click(); pg.wait_for_selector(".qtext")
+        open_hand_card(pg)
         qwrong = answer(pg, False)
         pg.click('[data-action="continue-question"]'); pg.wait_for_selector(".battle")
         assert "60/60" not in pg.locator(".player-row").inner_text().replace("\n", " ")
@@ -186,7 +199,7 @@ def main():
         goto_tab(mp, "dungeon"); mp.wait_for_selector(".floor-list")
         mp.click('[data-action="start-floor"][data-floor="2"]'); mp.wait_for_selector(".battle")
         shot(mp, "12-mobile-battle.png")
-        mp.locator(".hand .ehuda").first.click(); mp.wait_for_selector(".qtext")
+        open_hand_card(mp)
         assert not mp.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
         shot(mp, "13-mobile-question.png")
         results.append("スマホ幅（390px）OK（横スクロールなし・ロビー/バトル/問題の表示確認）")

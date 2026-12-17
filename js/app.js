@@ -275,11 +275,14 @@
     const deck = state.deck.filter(id => state.owned[id]);
     if (!deck.length) { toast('デッキに絵札がありません'); return; }
     const rooms = cfg.rooms.map(r => Object.assign({}, r, { maxHp: r.hp }));
+    const cardHp = {};
+    deck.forEach(id => { const d = cardDef(id); cardHp[id] = (d && d.hp) || 20; });
     battle = {
       kind: cfg.kind, setup: cfg.setup, floor: cfg.floor || null, title: cfg.title, theme: cfg.theme || null,
       rooms, roomIndex: 0,
       player: { hp: g.maxHp, maxHp: g.maxHp }, combo: 0,
       drawPile: shuffle(deck), discard: [], hand: [], usedQuestions: new Set(),
+      cardHp, broken: new Set(),
       reviewQueue: cfg.reviewQueue ? [...cfg.reviewQueue] : null,
       rewards: cfg.rewards || { stones: 0 }, firstClearCard: cfg.firstClearCard || null,
       phase: 'choose', stats: { correct: 0, wrong: 0 }, note: '',
@@ -294,12 +297,18 @@
   function refillHand() {
     const maxHand = Math.min(D.game.player.handSize, state.deck.length);
     while (battle.hand.length < maxHand) {
-      if (!battle.drawPile.length) {
+      let next = null;
+      while (battle.drawPile.length) {
+        const id = battle.drawPile.pop();
+        if (!battle.broken.has(id)) { next = id; break; }
+      }
+      if (!next) {
         if (!battle.discard.length) break;
         battle.drawPile = shuffle(battle.discard);
         battle.discard = [];
+        continue;
       }
-      battle.hand.push(battle.drawPile.pop());
+      battle.hand.push(next);
     }
   }
   function curEnemy() { return battle.rooms[battle.roomIndex]; }
@@ -349,6 +358,20 @@
     render();
   }
 
+  // 手札の絵札をタップしたら、まずレベルと能力を見せてから問題へ進む
+  function openBattleCard(cardId) {
+    if (!battle || battle.phase !== 'choose') return;
+    if (!battle.hand.includes(cardId)) return;
+    modal = { type: 'card', cardId, battle: true };
+    render();
+  }
+  function confirmBattleCard(cardId) {
+    if (!battle || battle.phase !== 'choose') return;
+    if (!battle.hand.includes(cardId)) return;
+    modal = null;
+    chooseBattleCard(cardId);
+  }
+
   function handleAnswer(idx) {
     if (!modal || modal.type !== 'question' || modal.chosen != null) return;
     const m = modal, q = m.q;
@@ -381,9 +404,15 @@
         battle.combo = 0;
         battle.stats.wrong += 1;
         battle.player.hp = Math.max(0, battle.player.hp - dmg);
+        // 使った札の体力も敵の攻撃で減る。0になると「撃破」されてこのバトルでは使えない
+        const before = battle.cardHp[m.cardId] != null ? battle.cardHp[m.cardId] : (def.hp || 20);
+        const after = Math.max(0, before - dmg);
+        battle.cardHp[m.cardId] = after;
+        const cardDown = after <= 0;
+        if (cardDown) battle.broken.add(m.cardId);
         applyWrong(q);
         battle.pendingFloat = null;
-        m.outcome = { correct: false, dmg, answerText: q.choices[q.answer] };
+        m.outcome = { correct: false, dmg, answerText: q.choices[q.answer], cardDown, cardHpAfter: after };
       }
       save();
       render();
@@ -413,10 +442,11 @@
       battle.pendingFloat = null;
       modal = null;
       battle.hand = battle.hand.filter(id => id !== cardId);
-      battle.discard.push(cardId);
+      if (!battle.broken.has(cardId)) battle.discard.push(cardId);
       refillHand();
       const enemy = curEnemy();
       if (battle.player.hp <= 0) { battle.phase = 'defeat'; battle.note = ''; battle.float = null; render(); return; }
+      if (!battle.hand.length) { battle.phase = 'defeat'; battle.note = '使える絵札がなくなった…'; battle.float = null; render(); return; }
       if (enemy.hp <= 0) {
         if (battle.roomIndex >= battle.rooms.length - 1) { finishVictory(); render(); return; }
         battle.roomIndex += 1;
@@ -546,7 +576,8 @@
       case 'start-floor': startFloorBattle(parseInt(t.dataset.floor, 10)); break;
       case 'start-daily': startDailyBattle(); break;
       case 'start-review': startReviewBattle(null); break;
-      case 'play-card': chooseBattleCard(t.dataset.id); break;
+      case 'play-card': openBattleCard(t.dataset.id); break;
+      case 'play-card-confirm': confirmBattleCard(t.dataset.id); break;
       case 'answer': handleAnswer(parseInt(t.dataset.idx, 10)); break;
       case 'continue-question': handleContinueQuestion(); break;
       case 'flee': fleeBattle(); break;
@@ -666,10 +697,13 @@
     const attrs = [];
     if (isBtn) attrs.push('type="button"', action);
     if (opts.i !== undefined) attrs.push(`style="--i:${opts.i}"`);
-    const label = locked ? `${d.hint}（未所持）` : `${d.name} Lv.${own.level} 攻撃力${cardPower(d, own.level)}`;
-    if (isBtn) attrs.push(`aria-label="${esc(label)}"`);
     const name = locked ? d.hint : d.name;
     const pw = own ? cardPower(d, own.level) : null;
+    const hpMax = d.hp || 0;
+    const hpVal = opts.hp !== undefined ? opts.hp : hpMax;
+    const hpHurt = opts.hp !== undefined && opts.hp < hpMax;
+    const label = locked ? `${d.hint}（未所持）` : `${d.name} Lv.${own.level} 攻撃力${cardPower(d, own.level)} 体力${hpVal}`;
+    if (isBtn) attrs.push(`aria-label="${esc(label)}"`);
     const stars = '★'.repeat(d.rarity === 'SR' ? 3 : d.rarity === 'R' ? 2 : 1);
     const artHTML = art
       ? `<img src="${art}" alt="" loading="lazy">`
@@ -682,11 +716,11 @@
       <span class="ehuda__rar">${locked ? '？' : d.rarity}</span>
       ${(own && inDeck && !opts.lg && !opts.noDeckMark) ? '<span class="ehuda__deckmark">デッキ</span>' : ''}
       ${(!locked && cracks > 0) ? `<span class="ehuda__crack">ひび${cracks}</span>` : ''}
-      <span class="ehuda__plaque"><span class="ehuda__name">${esc(name)}</span></span>
+      <span class="ehuda__vname">${esc(name)}</span>
       ${own ? `<span class="ehuda__emblem" aria-hidden="true">${esc(d.glyph)}</span>
       <span class="ehuda__stats" aria-hidden="true">
         <span class="ehuda__stat ehuda__stat--atk"><small>攻</small><b>${pw}</b></span>
-        <span class="ehuda__stat ehuda__stat--lv"><small>Lv</small><b>${own.level}</b></span>
+        <span class="ehuda__stat ehuda__stat--hp${hpHurt ? ' is-hurt' : ''}"><small>体</small><b>${hpVal}</b></span>
       </span>` : ''}
     </${tag}>`;
   }
@@ -754,17 +788,17 @@
   function homeHTML() {
     const gs = girlState();
     const ownedCount = Object.keys(state.owned).length;
+    const moodKey = ASSETS.character[gs.mood] ? gs.mood : (ASSETS.character.normal ? 'normal' : null);
+    const photo = moodKey ? ASSETS.character[moodKey] : null;
     const fallback = '<div class="char-fallback"><span>絵札師の立ち絵<br><small>画像をお待ち中</small></span></div>';
-    const mood = ASSETS.character[gs.mood] ? gs.mood : (ASSETS.character.normal ? 'normal' : null);
-    const charHTML = mood
-      ? `<img src="${ASSETS.character[mood]}" alt="絵札師の女の子" onerror="this.parentNode.classList.add('is-empty');this.remove();">${fallback}`
-      : fallback;
     const rv = state.review.length;
     const dailyDone = state.daily === todayKey();
     const nf = floorDef(state.unlockedFloor);
     const bgImg = ASSETS.homeBg ? `<img class="lobby__bgimg" src="${ASSETS.homeBg}" alt="">` : '';
     const avatar = ASSETS.character.normal ? `<img src="${ASSETS.character.normal}" alt="">` : '<span class="profile__seal" aria-hidden="true">札</span>';
-    return `<section class="lobby" aria-label="絵札師の部屋">
+    const photoBg = photo ? `<div class="home-bg" aria-hidden="true"><img src="${photo}" alt="絵札師の女の子"></div>` : '';
+    const charHTML = photo ? '' : `<div class="lobby__char is-empty">${fallback}</div>`;
+    return `${photoBg}<section class="lobby${photo ? ' lobby--photo' : ''}" aria-label="絵札師の部屋">
       <div class="lobby__bg" aria-hidden="true">${bgImg}</div>
       <div class="lobby__top">
         <div class="profile">
@@ -787,7 +821,7 @@
         ${lobbyIconHTML('deck', '組', 'デッキ', 'data-action="open-deck"')}
         ${lobbyIconHTML('summon', '召', '召喚', 'data-action="tab" data-tab="gacha"')}
       </div>
-      <div class="lobby__char ${mood ? '' : 'is-empty'}">${charHTML}</div>
+      ${charHTML}
       <div class="lobby__bubble"><span class="lobby__bubble-name">絵札師</span><p>${esc(gs.line)}</p></div>
     </section>`;
   }
@@ -903,7 +937,7 @@
     const hpPct = Math.max(0, Math.min(100, Math.round(enemy.hp / enemy.maxHp * 100)));
     const phpPct = Math.max(0, Math.min(100, Math.round(battle.player.hp / battle.player.maxHp * 100)));
     const comboMult = 1 + Math.min(battle.combo * g.comboStep, g.comboCap);
-    const handHTML = battle.hand.map((id, i) => ehudaHTML(id, { i, noDeckMark: true, action: `data-action="play-card" data-id="${id}"` })).join('');
+    const handHTML = battle.hand.map((id, i) => ehudaHTML(id, { i, noDeckMark: true, hp: battle.cardHp[id], action: `data-action="play-card" data-id="${id}"` })).join('');
     const floatHTML = battle.float
       ? `<span class="float-num ${battle.float.crit ? 'is-crit' : ''}" aria-hidden="true">-${battle.float.amount}</span>`
       : '';
@@ -935,7 +969,7 @@
         <span class="combo-badge ${battle.combo > 0 ? '' : 'is-none'}">${battle.combo > 0 ? `${battle.combo}連続正解 ×${comboMult.toFixed(1)}` : '連続正解 0'}</span>
       </div>
       <div class="hand">${handHTML}</div>
-      <p class="hand-hint">使う絵札をタップすると、その札の問題が出ます</p>
+      <p class="hand-hint">絵札をタップするとレベルと能力が見られます。そのまま問題へ進めます</p>
     </div>`;
   }
 
@@ -990,6 +1024,7 @@
     const inDeck = state.deck.includes(def.id);
     const cracks = cracksOfSubject(def.subject);
     const setDone = subjectSetComplete(def.subject);
+    if (m.battle) return battleCardModalHTML(def);
     let body;
     if (!own) {
       body = `<div class="card-detail">
@@ -1008,8 +1043,8 @@
       const expPct = Math.min(100, Math.round(own.exp / need * 100));
       const diffRange = difficultyRangeOfRarity(def.rarity);
       const actions = [];
-      actions.push(`<button type="button" class="btn btn--block ${inDeck ? '' : 'btn--gold'}" data-action="deck-toggle" data-id="${def.id}">${inDeck ? 'デッキから外す' : 'デッキに入れる'}</button>`);
-      actions.push(`<button type="button" class="btn btn--block" data-action="train" data-id="${def.id}">修行する（正解で経験値+1）</button>`);
+      actions.push(`<button type="button" class="btn btn--block btn--gold" data-action="train" data-id="${def.id}">問題を解く（修行・正解で経験値+1）</button>`);
+      actions.push(`<button type="button" class="btn btn--block" data-action="deck-toggle" data-id="${def.id}">${inDeck ? 'デッキから外す' : 'デッキに入れる'}</button>`);
       if (cracks > 0) actions.push(`<button type="button" class="btn btn--block" data-action="review-card" data-subject="${def.subject}">${esc(subj.name)}の復習ダンジョンへ（ひび ${cracks}問）</button>`);
       body = `<div class="card-detail">
           ${ehudaHTML(def.id, { lg: true, action: '', asButton: false })}
@@ -1018,13 +1053,15 @@
             <div class="card-detail__stats">
               <span class="chip sub-${def.subject}">${esc(subj.name)}</span>
               <span class="chip ${def.rarity === 'SR' ? 'chip--gold' : 'chip--plain'}">${def.rarity}</span>
+              <span class="chip chip--gold">Lv.${own.level}</span>
               <span class="chip chip--plain">会心 ${Math.round((rar.crit || 0) * 100)}%</span>
             </div>
+            ${abilityBoxHTML(def)}
             <p class="card-detail__flavor">${esc(def.flavor)}</p>
             <div class="ability-grid">
               <span><small>攻撃力</small><b>${pw}</b></span>
+              <span><small>体力</small><b>${def.hp || 0}</b></span>
               <span><small>レベル</small><b>Lv.${own.level}</b></span>
-              <span><small>会心</small><b>${Math.round((rar.crit || 0) * 100)}%</b></span>
               <span><small>出題難易度</small><b>${diffRange.min}/6</b></span>
             </div>
             <div class="card-detail__note">攻撃力 <b style="color:var(--gold-strong)">${pw}</b>${nextPw ? `（次のLvで ${nextPw}）` : '（最大Lv）'} ・ Lv.${own.level}/${D.cardsCfg.maxLevel}</div>
@@ -1033,12 +1070,55 @@
           </div>
         </div>
         <div class="action-stack">${actions.join('')}</div>
-        <p class="action-note">修行はこの札の教科（${esc(subj.name)}）の問題に正解すると経験値が入り、溜まるとレベルアップ。まちがえた問題はこの教科の札に「ひび」として残り、復習で正解すると消えます。</p>
+        <p class="action-note">問題を解いて正解すると経験値が入り、溜まるとレベルアップ。まちがえた問題はこの教科の札に「ひび」として残り、復習で正解すると消えます。バトルでまちがえると、使った札の体力も敵の攻撃ぶん減り、0になるとそのバトルでは使えなくなります。</p>
         <div class="sheet__close-row"><button type="button" class="btn btn--block btn--ghost" data-action="close-modal">とじる</button></div>`;
     }
     return `<div class="sheet" role="dialog" aria-modal="true" aria-label="絵札の詳細">
       <div class="sheet__head"><span class="sheet__title">絵札</span><button type="button" class="icon-btn" data-action="close-modal" aria-label="とじる">×</button></div>
       ${body}
+    </div>`;
+  }
+
+  function abilityBoxHTML(def) {
+    return `<div class="ability-box">
+      <span class="ability-box__label">能力</span>
+      <p class="ability-box__text">${esc(def.ability || '—')}</p>
+    </div>`;
+  }
+
+  // バトルで手札の絵札をタップしたときのカード画面（レベルと能力を見せて、それから問題へ）
+  function battleCardModalHTML(def) {
+    const own = state.owned[def.id];
+    const subj = D.subjectMap[def.subject];
+    const pw = cardPower(def, own ? own.level : 1);
+    const hpMax = def.hp || 0;
+    const hpNow = (battle && battle.cardHp && battle.cardHp[def.id] != null) ? battle.cardHp[def.id] : hpMax;
+    const diffRange = difficultyRangeOfRarity(def.rarity);
+    return `<div class="sheet card-play" role="dialog" aria-modal="true" aria-label="絵札">
+      <div class="sheet__head"><span class="sheet__title">絵札</span><button type="button" class="icon-btn" data-action="close-modal" aria-label="とじる">×</button></div>
+      <div class="card-detail">
+        ${ehudaHTML(def.id, { lg: true, action: '', asButton: false, hp: hpNow })}
+        <div class="card-detail__info">
+          <h2 class="card-detail__name">${esc(def.name)}</h2>
+          <div class="card-detail__stats">
+            <span class="chip sub-${def.subject}">${esc(subj.name)}</span>
+            <span class="chip ${def.rarity === 'SR' ? 'chip--gold' : 'chip--plain'}">${def.rarity}</span>
+            <span class="chip chip--gold">Lv.${own ? own.level : 1}</span>
+          </div>
+          ${abilityBoxHTML(def)}
+          <div class="ability-grid">
+            <span><small>攻撃力</small><b>${pw}</b></span>
+            <span><small>体力</small><b>${hpNow}${hpNow < hpMax ? `/${hpMax}` : ''}</b></span>
+            <span><small>レベル</small><b>Lv.${own ? own.level : 1}</b></span>
+            <span><small>出題難易度</small><b>${diffRange.min}/6</b></span>
+          </div>
+          <p class="card-detail__note">正解するとこの攻撃力で攻撃。まちがえると敵の攻撃でこの札の体力も減り、0になるとこのバトルでは使えなくなります。</p>
+        </div>
+      </div>
+      <div class="action-stack">
+        <button type="button" class="btn btn--gold btn--block" data-action="play-card-confirm" data-id="${def.id}">問題を解く</button>
+        <button type="button" class="btn btn--block btn--ghost" data-action="close-modal">やめる</button>
+      </div>
     </div>`;
   }
 
@@ -1101,7 +1181,10 @@
         if (m.mode === 'battle' && out.expGain) lines.push(`<li><span>絵札の経験値</span><b class="plus">+1${out.expGain.leveled ? ` → Lv.${out.expGain.newLevel}` : out.expGain.maxed ? '（最大Lv）' : ''}${out.expGain.evolved ? ' ・ 姿が変わった！' : ''}</b></li>`);
         if (m.mode === 'training' && out.gain) lines.push(`<li><span>絵札の経験値</span><b class="plus">+1${out.gain.leveled ? ` → Lv.${out.gain.newLevel} に上がった！${out.gain.evolved ? ' 姿が変わった！' : ''}` : out.gain.maxed ? '（最大Lv）' : ''}</b></li>`);
       } else {
-        if (m.mode === 'battle') lines.push(`<li><span>敵の攻撃</span><b class="minus">${out.dmg} ダメージ</b></li>`);
+        if (m.mode === 'battle') {
+          lines.push(`<li><span>敵の攻撃</span><b class="minus">${out.dmg} ダメージ</b></li>`);
+          lines.push(`<li><span>「${esc(def.name)}」の体力</span><b class="minus">${out.cardDown ? `${out.dmg} ダメージ → 撃破` : `${out.dmg} ダメージ（残り ${out.cardHpAfter}）`}</b></li>`);
+        }
         lines.push(`<li><span>正解</span><b>${esc(out.answerText)}</b></li>`);
         lines.push(`<li><span>この問題は復習に追加</span><b class="minus">ひび +1</b></li>`);
       }

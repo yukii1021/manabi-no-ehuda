@@ -6,8 +6,7 @@
   python3 tools/optimize_images.py
 
 - assets/cards: 5:7にセンタークロップして 480x672 / WebP品質76（元ファイルは削除）
-- assets/character: 最大 800x1300 / WebP品質82（透過を保持）
-  背景が塗りつぶしの画像（透過なし）は、OpenCVのGrabCutで背景を切り抜いてから軽量化します
+- assets/character: 最大 800x1300 / WebP品質82（背景ごと。透過があれば透過を保持）
 - assets/home: 最大 1200x2000 / WebP品質80
 - assets/icons: 最大 320x320 / WebP品質82
 """
@@ -34,7 +33,10 @@ def optimize_cards():
     folder = ROOT / "assets" / "cards"
     total = 0
     for src in files_in(folder):
-        im = Image.open(src).convert("RGB")
+        im = Image.open(src)
+        if src.suffix.lower() == ".webp" and im.size == (480, 672):
+            continue  # 前回の実行で軽量化済み
+        im = im.convert("RGB")
         im = ImageOps.fit(im, (480, 672), method=Image.Resampling.LANCZOS, centering=(0.5, 0.35))
         dest = folder / (src.stem + ".webp")
         save_webp(im, dest, 76)
@@ -54,39 +56,13 @@ def has_transparency(im):
     return lo < 250
 
 
-def cutout_plain_bg(im):
-    """背景が単色〜グラデーションの全身立ち絵を切り抜いて透過RGBAにする。
-
-    OpenCV（cv2）と numpy があるときだけ実行。無い場合は透過なしのまま返す。
-    """
-    try:
-        import cv2
-        import numpy as np
-    except ImportError:
-        return im.convert("RGBA")
-    arr = cv2.cvtColor(np.asarray(im.convert("RGB")), cv2.COLOR_RGB2BGR)
-    h, w = arr.shape[:2]
-    mask = np.full((h, w), cv2.GC_PR_FGD, np.uint8)
-    b = max(4, int(min(h, w) * 0.008))
-    mask[:b, :] = 0; mask[-b:, :] = 0; mask[:, :b] = 0; mask[:, -b:] = 0
-    bg_model = np.zeros((1, 65), np.float64)
-    fg_model = np.zeros((1, 65), np.float64)
-    cv2.grabCut(arr, mask, None, bg_model, fg_model, 6, cv2.GC_INIT_WITH_MASK)
-    fg = np.where((mask == 1) | (mask == 3), 255, 0).astype(np.uint8)
-    alpha = cv2.GaussianBlur(fg, (5, 5), 0)
-    rgb = cv2.cvtColor(arr, cv2.COLOR_BGR2RGB)
-    return Image.fromarray(np.dstack([rgb, alpha]), "RGBA")
-
-
 def optimize_character():
     folder = ROOT / "assets" / "character"
     for src in files_in(folder):
         raw = Image.open(src)
-        if has_transparency(raw):
-            im = raw.convert("RGBA")
-        else:
-            im = cutout_plain_bg(raw)
-            print(f"char  {src.name}: 背景を切り抜きました（GrabCut）")
+        if src.suffix.lower() == ".webp" and raw.width <= 800 and raw.height <= 1300:
+            continue  # 前回の実行で軽量化済み
+        im = raw.convert("RGBA") if has_transparency(raw) else raw.convert("RGB")
         im.thumbnail((800, 1300), Image.Resampling.LANCZOS)
         dest = folder / (src.stem + ".webp")
         save_webp(im, dest, 82)
@@ -98,7 +74,10 @@ def optimize_character():
 def optimize_home():
     folder = ROOT / "assets" / "home"
     for src in files_in(folder):
-        im = Image.open(src).convert("RGB")
+        im = Image.open(src)
+        if src.suffix.lower() == ".webp" and im.width <= 1200 and im.height <= 2000:
+            continue  # 前回の実行で軽量化済み
+        im = im.convert("RGB")
         im.thumbnail((1200, 2000), Image.Resampling.LANCZOS)
         dest = folder / (src.stem + ".webp")
         save_webp(im, dest, 76)
@@ -110,7 +89,10 @@ def optimize_home():
 def optimize_icons():
     folder = ROOT / "assets" / "icons"
     for src in files_in(folder):
-        im = Image.open(src).convert("RGB")
+        im = Image.open(src)
+        if src.suffix.lower() == ".webp" and im.width <= 320 and im.height <= 320:
+            continue  # 前回の実行で軽量化済み
+        im = im.convert("RGB")
         im.thumbnail((320, 320), Image.Resampling.LANCZOS)
         dest = folder / (src.stem + ".webp")
         save_webp(im, dest, 82)
