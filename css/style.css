@@ -67,7 +67,13 @@ img { max-width: 100%; }
 .sub-it      { --sub: #ad9ce4; --sub-soft: rgba(173, 156, 228, 0.15); --sub-line: rgba(173, 156, 228, 0.42); }
 
 /* ---------- shell ---------- */
+#bg-root {
+  position: fixed; inset: 0; z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
 #app {
+  position: relative; z-index: 1;
   max-width: 940px;
   margin: 0 auto;
   padding: 0 16px 104px;
@@ -1435,7 +1441,7 @@ img { max-width: 100%; }
 
 /* ---------- ホーム：絵札師の絵を背景ごと全画面に ---------- */
 .home-bg {
-  position: fixed; inset: 0; z-index: -1;
+  position: absolute; inset: 0;
   overflow: hidden;
   pointer-events: none;
   background: #0c1324;
@@ -1450,8 +1456,8 @@ img { max-width: 100%; }
   content: "";
   position: absolute; inset: 0;
   background:
-    radial-gradient(92% 72% at 50% 46%, rgba(8, 12, 24, 0.14), rgba(8, 12, 24, 0.46) 100%),
-    linear-gradient(180deg, rgba(8, 12, 24, 0.88) 0%, rgba(8, 12, 24, 0.36) 16%, rgba(8, 12, 24, 0.04) 36%, rgba(8, 12, 24, 0.22) 62%, rgba(8, 12, 24, 0.9) 100%);
+    radial-gradient(92% 72% at 50% 46%, rgba(8, 12, 24, 0.22), rgba(8, 12, 24, 0.56) 100%),
+    linear-gradient(180deg, rgba(8, 12, 24, 0.92) 0%, rgba(8, 12, 24, 0.5) 15%, rgba(8, 12, 24, 0.16) 34%, rgba(8, 12, 24, 0.3) 62%, rgba(8, 12, 24, 0.92) 100%);
 }
 .lobby--photo {
   background: none;
@@ -1459,6 +1465,11 @@ img { max-width: 100%; }
   box-shadow: none;
 }
 .lobby--photo .lobby__bg { display: none; }
+.lobby--photo .lobby-icon__l {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(8, 12, 24, 0.62);
+}
 
 .ability-box {
   display: flex; align-items: flex-start; gap: 8px;

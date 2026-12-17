@@ -7,6 +7,12 @@
   const appEl = document.getElementById('app');
   const modalEl = document.getElementById('modal-root');
   const toastEl = document.getElementById('toast-root');
+  const bgRootEl = document.getElementById('bg-root') || (() => {
+    const el = document.createElement('div');
+    el.id = 'bg-root'; el.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(el, appEl);
+    return el;
+  })();
 
   const ICON = {
     stone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 18 8.5 12 20.5 6 8.5Z"/><path d="M6 8.5h12"/></svg>',
@@ -609,16 +615,18 @@
   function paint() {
     const sheet = modalEl.querySelector('.sheet');
     const sheetScroll = sheet ? sheet.scrollTop : 0;
+    let photo = null;
     if (view === 'battle' && battle) {
       appEl.innerHTML = battleHTML();
     } else {
       let body = '';
-      if (view === 'home') body = homeHTML();
+      if (view === 'home') { body = homeHTML(); photo = homePhoto(); }
       else if (view === 'cards') body = cardsHTML();
       else if (view === 'dungeon') body = dungeonHTML();
       else if (view === 'gacha') body = gachaHTML();
       appEl.innerHTML = headerHTML() + `<main class="main">${body}</main>` + tabbarHTML();
     }
+    bgRootEl.innerHTML = photo ? `<div class="home-bg"><img src="${photo}" alt=""></div>` : '';
     renderModal();
     const sheet2 = modalEl.querySelector('.sheet');
     if (sheet2 && sheetScroll) sheet2.scrollTop = sheetScroll;
@@ -785,20 +793,24 @@
     return html + `</div>`;
   }
 
+  function homePhoto() {
+    const gs = girlState();
+    const moodKey = ASSETS.character[gs.mood] ? gs.mood : (ASSETS.character.normal ? 'normal' : null);
+    return moodKey ? ASSETS.character[moodKey] : null;
+  }
+
   function homeHTML() {
     const gs = girlState();
     const ownedCount = Object.keys(state.owned).length;
-    const moodKey = ASSETS.character[gs.mood] ? gs.mood : (ASSETS.character.normal ? 'normal' : null);
-    const photo = moodKey ? ASSETS.character[moodKey] : null;
+    const photo = homePhoto();
     const fallback = '<div class="char-fallback"><span>絵札師の立ち絵<br><small>画像をお待ち中</small></span></div>';
     const rv = state.review.length;
     const dailyDone = state.daily === todayKey();
     const nf = floorDef(state.unlockedFloor);
     const bgImg = ASSETS.homeBg ? `<img class="lobby__bgimg" src="${ASSETS.homeBg}" alt="">` : '';
     const avatar = ASSETS.character.normal ? `<img src="${ASSETS.character.normal}" alt="">` : '<span class="profile__seal" aria-hidden="true">札</span>';
-    const photoBg = photo ? `<div class="home-bg" aria-hidden="true"><img src="${photo}" alt="絵札師の女の子"></div>` : '';
     const charHTML = photo ? '' : `<div class="lobby__char is-empty">${fallback}</div>`;
-    return `${photoBg}<section class="lobby${photo ? ' lobby--photo' : ''}" aria-label="絵札師の部屋">
+    return `<section class="lobby${photo ? ' lobby--photo' : ''}" aria-label="絵札師の部屋">
       <div class="lobby__bg" aria-hidden="true">${bgImg}</div>
       <div class="lobby__top">
         <div class="profile">

@@ -99,8 +99,8 @@ const favicon = existsSync(path.join(root, 'assets/favicon.svg'))
   : null;
 
 let out = html
-  .replace(/<link rel="stylesheet" href="css\/style\.css">/, `<style>\n${css}\n</style>`)
-  .replace('<script src="js/app.js"></script>', `<script>\n${inline}\n</script>\n<script>\n${jsInline}\n</script>`);
+  .replace(/<link rel="stylesheet" href="css\/style\.css(\?[^"]*)?">/, () => `<style>\n${css}\n</style>`)
+  .replace(/<script src="js\/app\.js(\?[^"]*)?"><\/script>/, () => `<script>\n${inline}\n</script>\n<script>\n${jsInline}\n</script>`);
 if (favicon) out = out.replace('href="assets/favicon.svg"', `href="${favicon}"`);
 
 await mkdir(path.join(root, 'dist'), { recursive: true });
