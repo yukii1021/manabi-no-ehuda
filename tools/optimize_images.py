@@ -7,6 +7,7 @@
 
 - assets/cards: 5:7にセンタークロップして 480x672 / WebP品質76（元ファイルは削除）
 - assets/character: 最大 800x1300 / WebP品質82（透過を保持）
+  背景が塗りつぶしの画像（透過なし）は、OpenCVのGrabCutで背景を切り抜いてから軽量化します
 - assets/home: 最大 1200x2000 / WebP品質80
 - assets/icons: 最大 320x320 / WebP品質82
 """
@@ -44,10 +45,48 @@ def optimize_cards():
     return total
 
 
+def has_transparency(im):
+    """すでに透過（アルファ）がある画像か。"""
+    if im.mode not in ("RGBA", "LA", "PA"):
+        return False
+    alpha = im.getchannel("A")
+    lo, _ = alpha.getextrema()
+    return lo < 250
+
+
+def cutout_plain_bg(im):
+    """背景が単色〜グラデーションの全身立ち絵を切り抜いて透過RGBAにする。
+
+    OpenCV（cv2）と numpy があるときだけ実行。無い場合は透過なしのまま返す。
+    """
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return im.convert("RGBA")
+    arr = cv2.cvtColor(np.asarray(im.convert("RGB")), cv2.COLOR_RGB2BGR)
+    h, w = arr.shape[:2]
+    mask = np.full((h, w), cv2.GC_PR_FGD, np.uint8)
+    b = max(4, int(min(h, w) * 0.008))
+    mask[:b, :] = 0; mask[-b:, :] = 0; mask[:, :b] = 0; mask[:, -b:] = 0
+    bg_model = np.zeros((1, 65), np.float64)
+    fg_model = np.zeros((1, 65), np.float64)
+    cv2.grabCut(arr, mask, None, bg_model, fg_model, 6, cv2.GC_INIT_WITH_MASK)
+    fg = np.where((mask == 1) | (mask == 3), 255, 0).astype(np.uint8)
+    alpha = cv2.GaussianBlur(fg, (5, 5), 0)
+    rgb = cv2.cvtColor(arr, cv2.COLOR_BGR2RGB)
+    return Image.fromarray(np.dstack([rgb, alpha]), "RGBA")
+
+
 def optimize_character():
     folder = ROOT / "assets" / "character"
     for src in files_in(folder):
-        im = Image.open(src).convert("RGBA")
+        raw = Image.open(src)
+        if has_transparency(raw):
+            im = raw.convert("RGBA")
+        else:
+            im = cutout_plain_bg(raw)
+            print(f"char  {src.name}: 背景を切り抜きました（GrabCut）")
         im.thumbnail((800, 1300), Image.Resampling.LANCZOS)
         dest = folder / (src.stem + ".webp")
         save_webp(im, dest, 82)

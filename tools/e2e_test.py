@@ -79,6 +79,7 @@ def main():
             pg.click('.sheet [data-action="dismiss-tutorial"]')
         pg.wait_for_timeout(300)
         assert pg.locator(".lobby-icon").count() == 6 and pg.locator(".quest").count() == 1
+        assert pg.locator(".lobby__char img").count() == 1
         assert pg.locator(".tab").count() == 4
         assert "学習預金" not in pg.content() and "コイン" not in pg.content()
         shot(pg, "01-home.png")
@@ -87,8 +88,9 @@ def main():
         # 絵札帖
         goto_tab(pg, "cards"); pg.wait_for_selector(".cards-grid")
         assert pg.locator(".cards-grid .ehuda").count() == 36
+        assert pg.locator(".cards-grid .ehuda.has-art img").count() >= 1
         shot(pg, "02-cards.png")
-        results.append("絵札帖 OK（絵札36枚が並ぶ・画像は差し替え待ちの仮枠）")
+        results.append("絵札帖 OK（絵札36枚が並ぶ・画像入りの札あり、未設定は仮枠）")
 
         # ホームの「つぎの挑戦」から第1階へ
         goto_tab(pg, "home"); pg.wait_for_selector(".quest")
